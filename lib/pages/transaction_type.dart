@@ -63,7 +63,7 @@ class _TransactionsTypeState extends State<TransactionsType> {
           crossAxisSpacing: 14,
           mainAxisSpacing: 14,
 
-          childAspectRatio: .88,
+          childAspectRatio: 0.98,
         ),
 
         itemBuilder: (context, index) {
@@ -154,133 +154,139 @@ class _TransactionsTypeState extends State<TransactionsType> {
     return GestureDetector(
       onTap: onTap,
 
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(28),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(28),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(28),
 
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
 
-            colors: [Color(0xff0B2A66), Color(0xff04163E)],
+              colors: [Color(0xff0B2A66), Color(0xff04163E)],
+            ),
+
+            border: Border.all(color: Colors.white.withOpacity(.08)),
+
+            boxShadow: [
+              BoxShadow(
+                color: color.withOpacity(.20),
+
+                blurRadius: 14,
+                spreadRadius: 1,
+
+                offset: const Offset(0, 6),
+              ),
+            ],
           ),
 
-          border: Border.all(color: Colors.white.withOpacity(.08)),
+          child: Stack(
+            children: [
+              /// GLOW EFFECT
+              // Positioned(
+              //   top: -25,
+              //   right: -20,
 
-          boxShadow: [
-            BoxShadow(
-              color: color.withOpacity(.20),
+              //   child: Container(
+              //     height: 90,
+              //     width: 90,
 
-              blurRadius: 14,
-              spreadRadius: 1,
+              //     decoration: BoxDecoration(
+              //       shape: BoxShape.circle,
 
-              offset: const Offset(0, 6),
-            ),
-          ],
-        ),
+              //       color: color.withOpacity(.12),
+              //     ),
+              //   ),
+              // ),
+              Padding(
+                padding: const EdgeInsets.all(14),
 
-        child: Stack(
-          children: [
-            /// GLOW EFFECT
-            Positioned(
-              top: -25,
-              right: -20,
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
 
-              child: Container(
-                height: 90,
-                width: 90,
-
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-
-                  color: color.withOpacity(.12),
-                ),
-              ),
-            ),
-
-            Padding(
-              padding: const EdgeInsets.all(14),
-
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-
-                children: [
-                  /// ICON BOX
-                  Container(
-                    height: 78,
-                    width: 78,
-
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24),
-
-                      gradient: LinearGradient(
-                        colors: [
-                          Colors.white.withOpacity(.10),
-
-                          Colors.white.withOpacity(.03),
-                        ],
-                      ),
-
-                      border: Border.all(color: Colors.white.withOpacity(.08)),
-                    ),
-
-                    child: Center(
-                      child: Container(
-                        height: 58,
-                        width: 58,
+                    children: [
+                      /// ICON BOX
+                      Container(
+                        height: 78,
+                        width: 78,
 
                         decoration: BoxDecoration(
-                          shape: BoxShape.circle,
+                          borderRadius: BorderRadius.circular(24),
 
-                          color: color.withOpacity(.12),
+                          gradient: LinearGradient(
+                            colors: [
+                              Colors.white.withOpacity(.10),
+
+                              Colors.white.withOpacity(.03),
+                            ],
+                          ),
+
+                          border: Border.all(
+                            color: Colors.white.withOpacity(.08),
+                          ),
                         ),
 
                         child: Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(2),
+                          child: Container(
+                            height: 58,
+                            width: 58,
 
-                            child: Image.asset(
-                              icon,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
 
-                              height: 26,
-                              width: 26,
+                              color: color.withOpacity(.12),
+                            ),
 
-                              fit: BoxFit.contain,
+                            child: Center(
+                              child: Padding(
+                                padding: const EdgeInsets.all(2),
 
-                              color: color,
+                                child: Image.asset(
+                                  icon,
+
+                                  height: 26,
+                                  width: 26,
+
+                                  fit: BoxFit.contain,
+
+                                  color: color,
+                                ),
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
+
+                      const SizedBox(height: 16),
+
+                      /// TITLE
+                      Text(
+                        title,
+
+                        textAlign: TextAlign.center,
+
+                        maxLines: 2,
+
+                        overflow: TextOverflow.ellipsis,
+
+                        style: const TextStyle(
+                          color: Colors.white,
+
+                          fontSize: 13,
+
+                          height: 1.35,
+
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                   ),
-
-                  const SizedBox(height: 16),
-
-                  /// TITLE
-                  Text(
-                    title,
-
-                    textAlign: TextAlign.center,
-
-                    maxLines: 2,
-
-                    overflow: TextOverflow.ellipsis,
-
-                    style: const TextStyle(
-                      color: Colors.white,
-
-                      fontSize: 13,
-
-                      height: 1.35,
-
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

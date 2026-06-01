@@ -70,117 +70,122 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                 ? Column(
                     children: [
                       /// PROFILE CARD
-                      Container(
-                        width: screenWidth,
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(28),
+                        child: Container(
+                          width: screenWidth,
 
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(28),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(28),
 
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
 
-                            colors: [Color(0xff0B2A66), Color(0xff04163E)],
-                          ),
-
-                          border: Border.all(
-                            color: Colors.white.withOpacity(.08),
-                          ),
-
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.blue.withOpacity(.20),
-
-                              blurRadius: 12,
-                              spreadRadius: 1,
-
-                              offset: Offset(0, 5),
+                              colors: [Color(0xff0B2A66), Color(0xff04163E)],
                             ),
-                          ],
-                        ),
 
-                        child: Stack(
-                          children: [
-                            Positioned(
-                              top: -20,
-                              right: -20,
+                            border: Border.all(
+                              color: Colors.white.withOpacity(.08),
+                            ),
 
-                              child: Container(
-                                height: 90,
-                                width: 90,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.blue.withOpacity(.20),
 
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
+                                blurRadius: 12,
+                                spreadRadius: 1,
 
-                                  color: Colors.white.withOpacity(.04),
+                                offset: Offset(0, 5),
+                              ),
+                            ],
+                          ),
+
+                          child: Stack(
+                            children: [
+                              Positioned(
+                                top: -20,
+                                right: -20,
+
+                                child: Container(
+                                  height: 90,
+                                  width: 90,
+
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+
+                                    color: Colors.white.withOpacity(.04),
+                                  ),
                                 ),
                               ),
-                            ),
 
-                            Padding(
-                              padding: EdgeInsets.all(18),
+                              Padding(
+                                padding: EdgeInsets.all(18),
 
-                              child: Column(
-                                children: [
-                                  CircleAvatar(
-                                    radius: 48,
+                                child: Column(
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 48,
 
-                                    backgroundColor: Colors.transparent,
+                                      backgroundColor: Colors.transparent,
 
-                                    child: ClipOval(child: _buildUserProfile()),
-                                  ),
-
-                                  const SizedBox(height: 12),
-
-                                  Text(
-                                    dashboardController
-                                        .alldashboardData
-                                        .value
-                                        .data!
-                                        .userInfo!
-                                        .resellerName
-                                        .toString(),
-
-                                    textAlign: TextAlign.center,
-
-                                    style: GoogleFonts.rubik(
-                                      color: Colors.white,
-
-                                      fontSize: 19,
-
-                                      fontWeight: FontWeight.w600,
+                                      child: ClipOval(
+                                        child: _buildUserProfile(),
+                                      ),
                                     ),
-                                  ),
 
-                                  const SizedBox(height: 4),
+                                    const SizedBox(height: 12),
 
-                                  Text(
-                                    dashboardController
-                                        .alldashboardData
-                                        .value
-                                        .data!
-                                        .userInfo!
-                                        .email
-                                        .toString(),
+                                    Text(
+                                      dashboardController
+                                          .alldashboardData
+                                          .value
+                                          .data!
+                                          .userInfo!
+                                          .resellerName
+                                          .toString(),
 
-                                    textAlign: TextAlign.center,
+                                      textAlign: TextAlign.center,
 
-                                    style: GoogleFonts.rubik(
-                                      color: Colors.white70,
+                                      style: GoogleFonts.rubik(
+                                        color: Colors.white,
 
-                                      fontSize: 13,
+                                        fontSize: 19,
 
-                                      fontWeight: FontWeight.w400,
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
-                                  ),
-                                ],
+
+                                    const SizedBox(height: 4),
+
+                                    Text(
+                                      dashboardController
+                                          .alldashboardData
+                                          .value
+                                          .data!
+                                          .userInfo!
+                                          .email
+                                          .toString(),
+
+                                      textAlign: TextAlign.center,
+
+                                      style: GoogleFonts.rubik(
+                                        color: Colors.white70,
+
+                                        fontSize: 13,
+
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
 
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 5),
 
                       /// MENU LIST
                       Expanded(
@@ -1409,7 +1414,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
           boxShadow: [
             BoxShadow(
               color: Colors.blue.withOpacity(.15),
-              blurRadius: 10,
+              blurRadius: 5,
               spreadRadius: 1,
               offset: Offset(0, 4),
             ),

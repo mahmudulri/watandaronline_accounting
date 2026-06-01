@@ -5,12 +5,14 @@ import '../utils/colors.dart';
 class AuthTextField extends StatelessWidget {
   String? hintText;
   int? length;
+  Color? hintColor;
   final TextEditingController? controller;
   AuthTextField({
     super.key,
     this.hintText,
     this.controller,
     this.length,
+    this.hintColor,
   });
 
   final _formKey = GlobalKey<FormState>();
@@ -24,25 +26,21 @@ class AuthTextField extends StatelessWidget {
       width: screenWidth,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          width: 1,
-          color: AppColors.borderColor,
-        ),
+        border: Border.all(width: 1, color: AppColors.borderColor),
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 15),
         child: Center(
           child: TextField(
             maxLength: length,
-            keyboardType: hintText == "Enter your amount"
-                ? TextInputType.phone
-                : TextInputType.name,
+
             controller: controller,
             decoration: InputDecoration(
               border: InputBorder.none,
               hintText: hintText,
               hintStyle: TextStyle(
                 fontWeight: FontWeight.w300,
+                color: hintColor ?? null,
               ),
             ),
           ),

@@ -23,41 +23,36 @@ class MyprofileScreen extends StatelessWidget {
     var screenHeight = MediaQuery.of(context).size.height;
     var screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xff010E2A),
       appBar: AppBar(
-        leading: GestureDetector(
-          onTap: () {
+        backgroundColor: const Color(0xff010E2A),
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+
+        leading: IconButton(
+          onPressed: () {
             // historyController.finalList.clear();
             // historyController.initialpage = 1;
             Get.back();
           },
-          child: Icon(Icons.arrow_back, color: Colors.black),
-        ),
-        backgroundColor: Colors.white,
-        elevation: 1.0,
-        centerTitle: true,
-        title: Text(
-          languagesController.tr("PERSONAL_INFO"),
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: Color(0xffF0B953),
+            size: 20,
           ),
         ),
-        // actions: [
-        //   GestureDetector(
-        //     onTap: () {
-        //       Get.to(() => EditProfileScreen());
-        //     },
-        //     child: Icon(
-        //       FontAwesomeIcons.penToSquare,
-        //       color: Colors.black,
-        //     ),
-        //   ),
-        //   SizedBox(
-        //     width: 15,
-        //   ),
-        // ],
+
+        title: Text(
+          languagesController.tr("PERSONAL_INFO"),
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+            letterSpacing: .3,
+          ),
+        ),
       ),
       body: Container(
         height: screenHeight,
@@ -67,33 +62,50 @@ class MyprofileScreen extends StatelessWidget {
           child: Column(
             children: [
               SizedBox(height: 20),
-              CircleAvatar(
-                radius: 55,
-                backgroundColor: AppColors.defaultColor,
-                child: ClipOval(
-                  child: Image.network(
-                    dashboardController
-                        .alldashboardData
-                        .value
-                        .data!
-                        .userInfo!
-                        .profileImageUrl
-                        .toString(),
-                    height: 110,
-                    width: 110,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        height: 110,
-                        width: 110,
-                        color: Colors.grey,
-                        child: Icon(
-                          Icons.person,
-                          color: Colors.white,
-                          size: 80,
-                        ),
-                      );
-                    },
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: const Color(0xffF0B953), width: 2),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xffF0B953).withOpacity(.18),
+                      blurRadius: 12,
+                      spreadRadius: 1,
+                    ),
+                  ],
+                ),
+                child: CircleAvatar(
+                  radius: 55,
+                  backgroundColor: const Color(0xff04163E),
+                  child: ClipOval(
+                    child: Image.network(
+                      dashboardController
+                          .alldashboardData
+                          .value
+                          .data!
+                          .userInfo!
+                          .profileImageUrl
+                          .toString(),
+                      height: 110,
+                      width: 110,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          height: 110,
+                          width: 110,
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Color(0xff04163E),
+                          ),
+                          child: const Icon(
+                            Icons.person_rounded,
+                            color: Color(0xffF0B953),
+                            size: 55,
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),

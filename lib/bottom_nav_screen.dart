@@ -194,7 +194,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
 
                 bottomItem(
                   image: "assets/icons/sub_reseller.png",
-                  title: languagesController.tr("RESELLER"),
+                  title: languagesController.tr("SUB_RESELLER"),
                   index: 3,
                 ),
               ],

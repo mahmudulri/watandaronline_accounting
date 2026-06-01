@@ -111,32 +111,73 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
     var screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xff010E2A),
       appBar: AppBar(
-        surfaceTintColor: Colors.white,
-        leading: GestureDetector(
-          onTap: () {
-            Get.back();
-          },
-          child: Icon(Icons.arrow_back, color: Colors.black),
-        ),
-        backgroundColor: Colors.white,
-        elevation: 0.0,
+        backgroundColor: const Color(0xff010E2A),
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
         centerTitle: true,
-        title: Text(
-          languagesController.tr("DIRECT_RECHARGE"),
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
+
+        leading: IconButton(
+          onPressed: () => Get.back(),
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: Color(0xffF0B953),
+            size: 20,
           ),
         ),
+
+        title: Text(
+          languagesController.tr("DIRECT_RECHARGE"),
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+
+        // actions: [
+        //   Container(
+        //     margin: const EdgeInsets.only(right: 15),
+        //     child: Stack(
+        //       children: [
+        //         Container(
+        //           height: 40,
+        //           width: 40,
+        //           decoration: BoxDecoration(
+        //             shape: BoxShape.circle,
+        //             color: const Color(0xff0B2A66),
+        //             border: Border.all(color: Colors.white.withOpacity(.08)),
+        //           ),
+        //           child: const Icon(
+        //             Icons.notifications_none_rounded,
+        //             color: Color(0xffF0B953),
+        //           ),
+        //         ),
+
+        //         Positioned(
+        //           right: 4,
+        //           top: 4,
+        //           child: Container(
+        //             height: 10,
+        //             width: 10,
+        //             decoration: const BoxDecoration(
+        //               color: Color(0xffF0B953),
+        //               shape: BoxShape.circle,
+        //             ),
+        //           ),
+        //         ),
+        //       ],
+        //     ),
+        //   ),
+        // ],
       ),
       body: Container(
         height: screenHeight,
         width: screenWidth,
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 0),
           child: Column(
             children: [
               Container(
@@ -144,344 +185,190 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                 width: screenWidth,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(24),
-                  gradient: LinearGradient(
+                  gradient: const LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [
-                      AppColors.defaultColor.withOpacity(0.15),
-                      AppColors.defaultColor.withOpacity(0.05),
-                      Colors.white.withOpacity(0.9),
-                    ],
+                    colors: [Color(0xff0B2A66), Color(0xff04163E)],
                   ),
+                  border: Border.all(color: Colors.white.withOpacity(.08)),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.defaultColor.withOpacity(0.2),
-                      blurRadius: 20,
-                      offset: Offset(0, 8),
-                      spreadRadius: -5,
-                    ),
-                    BoxShadow(
-                      color: Colors.white.withOpacity(0.9),
-                      blurRadius: 10,
-                      offset: Offset(-5, -5),
+                      color: Colors.blue.withOpacity(.22),
+                      blurRadius: 16,
+                      spreadRadius: 1,
+                      offset: const Offset(0, 6),
                     ),
                   ],
                 ),
                 child: Padding(
-                  padding: EdgeInsets.all(12.0),
+                  padding: const EdgeInsets.all(12.0),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Container(
-                        height: 62,
-                        width: screenWidth,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [
-                              Colors.white.withOpacity(0.95),
-                              Colors.white.withOpacity(0.85),
-                            ],
-                          ),
-                          border: Border.all(
-                            width: 2,
-                            color: Colors.white.withOpacity(0.5),
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.defaultColor.withOpacity(0.15),
-                              blurRadius: 12,
-                              offset: Offset(0, 4),
+                      _premiumInputBox(
+                        child: Row(
+                          children: [
+                            _premiumCircleIcon(
+                              icon: "assets/icons/phone.png",
+                              color: const Color(0xffF0B953),
                             ),
-                          ],
-                        ),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16),
-                          child: Row(
-                            children: [
-                              Container(
-                                padding: EdgeInsets.all(10),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: TextField(
+                                controller:
+                                    customrechargeController.numberController,
+                                keyboardType: TextInputType.phone,
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                    int.parse(box.read("maxlength")),
+                                  ),
+                                  FilteringTextInputFormatter.digitsOnly,
+                                ],
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  letterSpacing: 0.5,
+                                ),
+                                decoration: InputDecoration(
+                                  border: InputBorder.none,
+                                  hintText: languagesController.tr(
+                                    "PHONE_NUMBER",
+                                  ),
+                                  hintStyle: TextStyle(
+                                    color: Colors.white.withOpacity(.55),
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Obx(() {
+                              final company =
+                                  companyController.matchedCompany.value;
+
+                              return AnimatedContainer(
+                                duration: const Duration(milliseconds: 400),
+                                curve: Curves.easeInOut,
+                                width: 45,
+                                height: 45,
                                 decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      AppColors.defaultColor.withOpacity(0.2),
-                                      AppColors.defaultColor.withOpacity(0.1),
-                                    ],
+                                  borderRadius: BorderRadius.circular(14),
+                                  color: Colors.white.withOpacity(.08),
+                                  border: Border.all(
+                                    color: Colors.white.withOpacity(.10),
                                   ),
-                                  borderRadius: BorderRadius.circular(12),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: AppColors.defaultColor.withOpacity(
-                                        0.2,
-                                      ),
-                                      blurRadius: 8,
-                                      offset: Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: Image.asset(
-                                  "assets/icons/phone.png",
-                                  height: 22,
-                                  color: AppColors.defaultColor,
-                                ),
-                              ),
-                              SizedBox(width: 14),
-                              Expanded(
-                                child: TextField(
-                                  controller:
-                                      customrechargeController.numberController,
-                                  keyboardType: TextInputType.phone,
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                      int.parse(box.read("maxlength")),
-                                    ),
-                                    FilteringTextInputFormatter.digitsOnly,
-                                  ],
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    letterSpacing: 0.5,
-                                  ),
-                                  decoration: InputDecoration(
-                                    contentPadding: EdgeInsets.symmetric(
-                                      vertical: 5,
-                                    ),
-                                    border: InputBorder.none,
-                                    hintText: languagesController.tr(
-                                      "PHONE_NUMBER",
-                                    ),
-                                    hintStyle: TextStyle(
-                                      color: Colors.grey[400],
-                                      fontWeight: FontWeight.w400,
-                                      letterSpacing: 0.3,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              Obx(() {
-                                final company =
-                                    companyController.matchedCompany.value;
-                                return AnimatedContainer(
-                                  duration: Duration(milliseconds: 400),
-                                  curve: Curves.easeInOut,
-                                  width: 50,
-                                  height: 50,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(14),
-                                    gradient: company == null
-                                        ? LinearGradient(
-                                            colors: [
-                                              Colors.grey[100]!,
-                                              Colors.grey[50]!,
-                                            ],
-                                          )
-                                        : null,
-                                    color: company != null
-                                        ? Colors.white
-                                        : null,
-                                    border: Border.all(
-                                      color: company == null
-                                          ? Colors.grey[200]!
-                                          : AppColors.defaultColor.withOpacity(
-                                              0.3,
-                                            ),
-                                      width: 2,
-                                    ),
-                                    boxShadow: company != null
-                                        ? [
-                                            BoxShadow(
-                                              color: AppColors.defaultColor
-                                                  .withOpacity(0.2),
-                                              blurRadius: 8,
-                                              offset: Offset(0, 3),
-                                            ),
-                                          ]
-                                        : null,
-                                    image: company != null
-                                        ? DecorationImage(
-                                            image: NetworkImage(
-                                              company.companyLogo ?? '',
-                                            ),
-                                            fit: BoxFit.contain,
-                                          )
-                                        : null,
-                                  ),
-                                  child: company == null
-                                      ? Icon(
-                                          Icons.sim_card_rounded,
-                                          color: Colors.grey[300],
-                                          size: 28,
+                                  image: company != null
+                                      ? DecorationImage(
+                                          image: NetworkImage(
+                                            company.companyLogo ?? '',
+                                          ),
+                                          fit: BoxFit.contain,
                                         )
                                       : null,
-                                );
-                              }),
-                            ],
-                          ),
+                                ),
+                                child: company == null
+                                    ? Icon(
+                                        Icons.sim_card_rounded,
+                                        color: Colors.white.withOpacity(.45),
+                                        size: 26,
+                                      )
+                                    : null,
+                              );
+                            }),
+                          ],
+                        ),
+                      ),
+
+                      _premiumInputBox(
+                        child: Row(
+                          children: [
+                            _premiumCircleIcon(
+                              icon: "assets/icons/money.png",
+                              color: const Color(0xffF0B953),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: TextField(
+                                onChanged: (value) {
+                                  conversationController.inputAmount.value =
+                                      double.tryParse(value) ?? 0.0;
+                                },
+                                controller:
+                                    customrechargeController.amountController,
+                                keyboardType: TextInputType.number,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.digitsOnly,
+                                  CustomAmountFormatter(),
+                                ],
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  letterSpacing: 0.5,
+                                ),
+                                decoration: InputDecoration(
+                                  border: InputBorder.none,
+                                  hintText: languagesController.tr("AMOUNT"),
+                                  hintStyle: TextStyle(
+                                    color: Colors.white.withOpacity(.55),
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
 
                       Container(
                         height: 62,
-                        width: screenWidth,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [
-                              Colors.white.withOpacity(0.95),
-                              Colors.white.withOpacity(0.85),
-                            ],
-                          ),
-                          border: Border.all(
-                            width: 2,
-                            color: Colors.white.withOpacity(0.5),
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.defaultColor.withOpacity(0.15),
-                              blurRadius: 12,
-                              offset: Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16),
-                          child: Row(
-                            children: [
-                              Container(
-                                padding: EdgeInsets.all(10),
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      Colors.green[400]!.withOpacity(0.2),
-                                      Colors.green[300]!.withOpacity(0.1),
-                                    ],
-                                  ),
-                                  borderRadius: BorderRadius.circular(12),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.green.withOpacity(0.2),
-                                      blurRadius: 8,
-                                      offset: Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: Image.asset(
-                                  "assets/icons/money.png",
-                                  height: 22,
-                                  color: Colors.green[700],
-                                ),
-                              ),
-                              SizedBox(width: 14),
-                              Expanded(
-                                child: TextField(
-                                  onChanged: (value) {
-                                    conversationController.inputAmount.value =
-                                        double.tryParse(value) ?? 0.0;
-                                  },
-                                  controller:
-                                      customrechargeController.amountController,
-                                  keyboardType: TextInputType.number,
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly,
-                                    CustomAmountFormatter(),
-                                  ],
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    letterSpacing: 0.5,
-                                  ),
-                                  decoration: InputDecoration(
-                                    contentPadding: EdgeInsets.symmetric(
-                                      vertical: 5,
-                                    ),
-                                    border: InputBorder.none,
-                                    hintText: languagesController.tr("AMOUNT"),
-                                    hintStyle: TextStyle(
-                                      color: Colors.grey[400],
-                                      fontWeight: FontWeight.w400,
-                                      letterSpacing: 0.3,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-
-                      Container(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(18),
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [
-                              AppColors.defaultColor.withOpacity(0.08),
-                              Colors.white,
-                              Colors.grey[50]!,
-                            ],
-                          ),
+                          color: Colors.white.withOpacity(.04),
                           border: Border.all(
-                            width: 2,
-                            color: Colors.white.withOpacity(0.7),
+                            color: Colors.white.withOpacity(.08),
                           ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.defaultColor.withOpacity(0.12),
-                              blurRadius: 15,
-                              offset: Offset(0, 5),
-                            ),
-                          ],
                         ),
-                        height: 80,
                         child: Obx(() {
                           final convertedList = conversationController
                               .getConvertedValues();
 
                           if (convertedList.isEmpty) {
                             return Center(
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.info_outline_rounded,
-                                    color: Colors.grey[400],
-                                    size: 20,
-                                  ),
-                                  SizedBox(width: 8),
-                                  Text(
-                                    "Enter amount to see conversion",
-                                    style: TextStyle(
-                                      color: Colors.grey[400],
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ],
+                              child: Text(
+                                "Enter amount to see conversion",
+                                style: TextStyle(
+                                  color: Colors.white.withOpacity(.55),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
                             );
                           }
 
                           final item = convertedList.first;
                           double baseValue = item['value'];
+
                           final configData =
                               configController.allsettings.value.data;
+
                           double adjustPercent =
                               double.tryParse(configData?.adjustValue ?? "0") ??
                               0;
+
                           bool isIncrease =
                               configData?.adjustType == "increase";
+
                           double buyingPrice = baseValue;
+
                           double adjustedPrice = isIncrease
                               ? baseValue + (baseValue * adjustPercent / 100)
                               : baseValue - (baseValue * adjustPercent / 100);
+
                           final sellingType = configData?.sellingAdjustType;
                           final sellingValueStr =
                               configData?.sellingAdjustValue;
+
                           double sellingPrice;
 
                           if (sellingValueStr == null ||
@@ -492,6 +379,7 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                             double sellingPercent =
                                 double.tryParse(sellingValueStr) ?? 0;
                             bool sellingIncrease = sellingType == "increase";
+
                             sellingPrice = sellingIncrease
                                 ? adjustedPrice +
                                       (adjustedPrice * sellingPercent / 100)
@@ -500,167 +388,26 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                           }
 
                           return Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 5,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
                             child: Row(
                               children: [
-                                // Buying Price
                                 Expanded(
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                        begin: Alignment.topLeft,
-                                        end: Alignment.bottomRight,
-                                        colors: [
-                                          Colors.orange[50]!,
-                                          Colors.orange[50]!.withOpacity(0.3),
-                                        ],
-                                      ),
-                                      borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(
-                                        color: Colors.orange[200]!,
-                                        width: 1.5,
-                                      ),
-                                    ),
-                                    padding: EdgeInsets.all(10),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Container(
-                                              padding: EdgeInsets.all(4),
-                                              decoration: BoxDecoration(
-                                                color: Colors.orange[100],
-                                                borderRadius:
-                                                    BorderRadius.circular(6),
-                                              ),
-                                              child: Icon(
-                                                Icons.arrow_downward_rounded,
-                                                size: 12,
-                                                color: Colors.orange[700],
-                                              ),
-                                            ),
-                                            SizedBox(width: 6),
-                                            Text(
-                                              "Buying",
-                                              style: TextStyle(
-                                                fontSize: 11,
-                                                color: Colors.orange[700],
-                                                fontWeight: FontWeight.w600,
-                                                letterSpacing: 0.5,
-                                              ),
-                                            ),
-                                            SizedBox(width: 4),
-                                            Text(
-                                              "${item['symbol']}",
-                                              style: TextStyle(
-                                                fontSize: 9,
-                                                color: Colors.orange[400],
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-
-                                        Text(
-                                          buyingPrice.toStringAsFixed(2),
-                                          style: TextStyle(
-                                            fontSize: 17,
-                                            fontWeight: FontWeight.w800,
-                                            color: Colors.orange[800],
-                                            letterSpacing: 0.5,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
+                                  child: _premiumPriceText(
+                                    label: "Buying",
+                                    symbol: "${item['symbol']}",
+                                    price: buyingPrice.toStringAsFixed(2),
                                   ),
                                 ),
-
-                                SizedBox(width: 12),
-
-                                // Selling Price
+                                Container(
+                                  height: 30,
+                                  width: 1,
+                                  color: Colors.white.withOpacity(.10),
+                                ),
                                 Expanded(
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                        begin: Alignment.topLeft,
-                                        end: Alignment.bottomRight,
-                                        colors: [
-                                          Colors.green[50]!,
-                                          Colors.green[50]!.withOpacity(0.3),
-                                        ],
-                                      ),
-                                      borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(
-                                        color: Colors.green[200]!,
-                                        width: 1.5,
-                                      ),
-                                    ),
-                                    padding: EdgeInsets.all(10),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Container(
-                                              padding: EdgeInsets.all(4),
-                                              decoration: BoxDecoration(
-                                                color: Colors.green[100],
-                                                borderRadius:
-                                                    BorderRadius.circular(6),
-                                              ),
-                                              child: Icon(
-                                                Icons.arrow_upward_rounded,
-                                                size: 12,
-                                                color: Colors.green[700],
-                                              ),
-                                            ),
-                                            SizedBox(width: 6),
-                                            Text(
-                                              "Selling",
-                                              style: TextStyle(
-                                                fontSize: 11,
-                                                color: Colors.green[700],
-                                                fontWeight: FontWeight.w600,
-                                                letterSpacing: 0.5,
-                                              ),
-                                            ),
-                                            SizedBox(width: 4),
-                                            Text(
-                                              "${item['symbol']}",
-                                              style: TextStyle(
-                                                fontSize: 9,
-                                                color: Colors.green[400],
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-
-                                        Text(
-                                          sellingPrice.toStringAsFixed(2),
-                                          style: TextStyle(
-                                            fontSize: 17,
-                                            fontWeight: FontWeight.w800,
-                                            color: Colors.green[800],
-                                            letterSpacing: 0.5,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
+                                  child: _premiumPriceText(
+                                    label: "Selling",
+                                    symbol: "${item['symbol']}",
+                                    price: sellingPrice.toStringAsFixed(2),
                                   ),
                                 ),
                               ],
@@ -668,184 +415,210 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                           );
                         }),
                       ),
-                      DefaultButton(
-                        buttonName: languagesController.tr("RECHARGE_NOW"),
-                        onPressed: () {
-                          if (customrechargeController
-                                  .numberController
-                                  .text
-                                  .isNotEmpty &&
-                              customrechargeController
-                                  .amountController
-                                  .text
-                                  .isNotEmpty) {
+
+                      SizedBox(
+                        height: 50,
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xffF0B953),
+                            foregroundColor: const Color(0xff010E2A),
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                          ),
+                          onPressed: () {
                             if (customrechargeController
                                     .numberController
                                     .text
-                                    .length
-                                    .toString() !=
-                                box.read("maxlength")) {
-                              Get.snackbar(
-                                languagesController.tr("LENGTH_ERROR"),
-                                languagesController.tr(
-                                  "DO_NOT_MATCH_THE_NUMBER_LENGTH",
-                                ),
-                              );
-                            } else {
-                              showDialog(
-                                context: context,
-                                builder: (context) {
-                                  return AlertDialog(
-                                    contentPadding: EdgeInsets.all(0.0),
-                                    content: Container(
-                                      height: 250,
-                                      width: screenWidth,
-                                      child: Obx(() {
-                                        if (customrechargeController
-                                            .isLoading
-                                            .value) {
-                                          return Center(
-                                            child: Container(
-                                              height: 220,
-                                              width: 220,
-                                              child: Lottie.asset(
-                                                'assets/loties/loading-01.json',
-                                              ),
-                                            ),
-                                          );
-                                        } else if (customrechargeController
-                                            .loadsuccess
-                                            .value) {
-                                          Future.delayed(
-                                            Duration(seconds: 2),
-                                            () {
-                                              Navigator.of(
-                                                context,
-                                              ).pop(); // Close the dialog
-                                            },
-                                          );
-                                          return Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                height: 180,
-                                                width: 180,
+                                    .isNotEmpty &&
+                                customrechargeController
+                                    .amountController
+                                    .text
+                                    .isNotEmpty) {
+                              if (customrechargeController
+                                      .numberController
+                                      .text
+                                      .length
+                                      .toString() !=
+                                  box.read("maxlength")) {
+                                Get.snackbar(
+                                  languagesController.tr("LENGTH_ERROR"),
+                                  languagesController.tr(
+                                    "DO_NOT_MATCH_THE_NUMBER_LENGTH",
+                                  ),
+                                );
+                              } else {
+                                showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                      backgroundColor: const Color(0xff04163E),
+                                      contentPadding: EdgeInsets.zero,
+                                      content: Container(
+                                        height: 250,
+                                        width: screenWidth,
+                                        child: Obx(() {
+                                          if (customrechargeController
+                                              .isLoading
+                                              .value) {
+                                            return Center(
+                                              child: SizedBox(
+                                                height: 220,
+                                                width: 220,
                                                 child: Lottie.asset(
-                                                  'assets/loties/loadsuccess.json',
+                                                  'assets/loties/loading-01.json',
                                                 ),
                                               ),
-                                              SizedBox(height: 20),
-                                              ElevatedButton(
-                                                style: ElevatedButton.styleFrom(
-                                                  backgroundColor:
-                                                      AppColors.defaultColor,
-                                                ),
-                                                onPressed: () {
-                                                  customrechargeController
-                                                          .loadsuccess
-                                                          .value =
-                                                      false; // Reset success state
-                                                  Navigator.pop(context);
-                                                },
-                                                child: Text(
-                                                  languagesController.tr(
-                                                    "CLOSE",
+                                            );
+                                          } else if (customrechargeController
+                                              .loadsuccess
+                                              .value) {
+                                            Future.delayed(
+                                              const Duration(seconds: 2),
+                                              () {
+                                                Navigator.of(context).pop();
+                                              },
+                                            );
+
+                                            return Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                SizedBox(
+                                                  height: 180,
+                                                  width: 180,
+                                                  child: Lottie.asset(
+                                                    'assets/loties/loadsuccess.json',
                                                   ),
-                                                  style: TextStyle(
+                                                ),
+                                                const SizedBox(height: 20),
+                                                ElevatedButton(
+                                                  style:
+                                                      ElevatedButton.styleFrom(
+                                                        backgroundColor:
+                                                            const Color(
+                                                              0xffF0B953,
+                                                            ),
+                                                      ),
+                                                  onPressed: () {
+                                                    customrechargeController
+                                                            .loadsuccess
+                                                            .value =
+                                                        false;
+                                                    Navigator.pop(context);
+                                                  },
+                                                  child: Text(
+                                                    languagesController.tr(
+                                                      "CLOSE",
+                                                    ),
+                                                    style: const TextStyle(
+                                                      color: Color(0xff010E2A),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            );
+                                          } else {
+                                            return Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                Text(
+                                                  languagesController.tr(
+                                                    "DO_YOU_WANT_TO_CONFIRM",
+                                                  ),
+                                                  textAlign: TextAlign.center,
+                                                  style: const TextStyle(
+                                                    fontWeight: FontWeight.w500,
+                                                    fontSize: 17,
                                                     color: Colors.white,
                                                   ),
                                                 ),
-                                              ),
-                                            ],
-                                          );
-                                        } else {
-                                          return Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              Text(
-                                                languagesController.tr(
-                                                  "DO_YOU_WANT_TO_CONFIRM",
-                                                ),
-                                                style: TextStyle(
-                                                  fontWeight: FontWeight.w400,
-                                                  fontSize: 17,
-                                                ),
-                                              ),
-                                              SizedBox(height: 40),
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                children: [
-                                                  ElevatedButton(
-                                                    style:
-                                                        ElevatedButton.styleFrom(
-                                                          backgroundColor:
-                                                              AppColors
-                                                                  .defaultColor,
+                                                const SizedBox(height: 40),
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: [
+                                                    ElevatedButton(
+                                                      style:
+                                                          ElevatedButton.styleFrom(
+                                                            backgroundColor:
+                                                                Colors
+                                                                    .redAccent,
+                                                          ),
+                                                      onPressed: () {
+                                                        customrechargeController
+                                                                .loadsuccess
+                                                                .value =
+                                                            false;
+                                                        Navigator.pop(context);
+                                                      },
+                                                      child: Text(
+                                                        languagesController.tr(
+                                                          "CANCEL",
                                                         ),
-                                                    onPressed: () {
-                                                      customrechargeController
-                                                              .loadsuccess
-                                                              .value =
-                                                          false; // Reset success state
-                                                      Navigator.pop(context);
-                                                    },
-                                                    child: Text(
-                                                      languagesController.tr(
-                                                        "CANCEL",
-                                                      ),
-                                                      style: TextStyle(
-                                                        color: Colors.white,
+                                                        style: const TextStyle(
+                                                          color: Colors.white,
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
-                                                  SizedBox(width: 10),
-                                                  ElevatedButton(
-                                                    style:
-                                                        ElevatedButton.styleFrom(
-                                                          backgroundColor:
-                                                              Colors.green,
+                                                    const SizedBox(width: 10),
+                                                    ElevatedButton(
+                                                      style:
+                                                          ElevatedButton.styleFrom(
+                                                            backgroundColor:
+                                                                const Color(
+                                                                  0xffF0B953,
+                                                                ),
+                                                          ),
+                                                      onPressed: () {
+                                                        customrechargeController
+                                                            .placeOrder();
+                                                      },
+                                                      child: Text(
+                                                        languagesController.tr(
+                                                          "CONFIRM",
                                                         ),
-                                                    onPressed: () {
-                                                      customrechargeController
-                                                          .placeOrder();
-                                                    },
-                                                    child: Text(
-                                                      languagesController.tr(
-                                                        "CONFIRM",
-                                                      ),
-                                                      style: TextStyle(
-                                                        color: Colors.white,
+                                                        style: const TextStyle(
+                                                          color: Color(
+                                                            0xff010E2A,
+                                                          ),
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ],
-                                          );
-                                        }
-                                      }),
-                                    ),
-                                  );
-                                },
+                                                  ],
+                                                ),
+                                              ],
+                                            );
+                                          }
+                                        }),
+                                      ),
+                                    );
+                                  },
+                                );
+                              }
+                            } else {
+                              Get.snackbar(
+                                languagesController.tr("ERROR"),
+                                languagesController.tr("FILL_DATA_CORRECTLY"),
                               );
                             }
-                          } else {
-                            Get.snackbar(
-                              languagesController.tr("ERROR"),
-                              languagesController.tr("FILL_DATA_CORRECTLY"),
-                            );
-                          }
-                        },
+                          },
+                          child: Text(
+                            languagesController.tr("RECHARGE_NOW"),
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ),
               ),
-
-              SizedBox(height: 5),
 
               Obx(
                 () => customhistoryController.isLoading.value == false
@@ -875,6 +648,8 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                       )
                     : SizedBox(),
               ),
+
+              SizedBox(height: 8),
               Expanded(
                 child: Obx(
                   () =>
@@ -915,11 +690,8 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                         rechargebleAccount: data
                                             .rechargebleAccount!
                                             .toString(),
-                                        // validityType:
-                                        //     data.bundle!.validityType!.toString(),
                                         sellingPrice: data.bundle!.sellingPrice
                                             .toString(),
-                                        // amount: data.bundle!.amount.toString(),
                                         buyingPrice: data.bundle!.buyingPrice
                                             .toString(),
                                         orderID: data.id!.toString(),
@@ -948,156 +720,195 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                   );
                                 },
                                 child: Container(
-                                  height: 50,
+                                  height: 55,
                                   width: screenWidth,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                    color: AppColors.listbuilderboxColor,
+                                  margin: const EdgeInsets.only(bottom: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 2,
                                   ),
-                                  child: Padding(
-                                    padding: EdgeInsets.all(5.0),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          height: 40,
-                                          width: 40,
-                                          decoration: BoxDecoration(
-                                            image: DecorationImage(
-                                              fit: BoxFit.fill,
-                                              image: NetworkImage(
-                                                data
-                                                    .bundle!
-                                                    .service!
-                                                    .company!
-                                                    .companyLogo
-                                                    .toString(),
-                                              ),
-                                            ),
-                                            shape: BoxShape.circle,
-                                          ),
-                                        ),
-                                        SizedBox(width: 5),
-                                        Expanded(
-                                          flex: 2,
-                                          child: Padding(
-                                            padding: EdgeInsets.only(left: 5),
-                                            child: Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Flexible(
-                                                  child: Text(
-                                                    data.bundle!.bundleTitle
-                                                        .toString(),
-                                                    style: TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontSize: 14,
-                                                    ),
-                                                  ),
-                                                ),
-                                                Text(
-                                                  data.rechargebleAccount
-                                                      .toString(),
-                                                  style: TextStyle(
-                                                    fontWeight: FontWeight.w500,
-                                                    fontSize: 12,
-                                                    color: Colors.grey,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(width: 5),
-                                        Expanded(
-                                          flex: 2,
-                                          child: Row(
-                                            children: [
-                                              // Text(
-                                              //   NumberFormat.currency(
-                                              //     locale: 'en_US',
-                                              //     symbol: '',
-                                              //     decimalDigits: 2,
-                                              //   ).format(
-                                              //     double.parse(
-                                              //       data.bundle!.sellingPrice
-                                              //           .toString(),
-                                              //     ),
-                                              //   ),
-                                              //   style: TextStyle(
-                                              //     fontSize: 11,
-                                              //     fontWeight: FontWeight.w600,
-                                              //   ),
-                                              // ),
-                                              // SizedBox(
-                                              //   width: 2,
-                                              // ),
-                                              Text(
-                                                data.bundle!.amount.toString(),
-                                                style: TextStyle(
-                                                  fontWeight: FontWeight.w500,
-                                                  fontSize: 15,
-                                                  color: Colors.black,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        Expanded(
-                                          flex: 2,
-                                          child: Container(
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Text(
-                                                  data.status.toString() == "0"
-                                                      ? languagesController.tr(
-                                                          "PENDING",
-                                                        )
-                                                      : data.status
-                                                                .toString() ==
-                                                            "1"
-                                                      ? languagesController.tr(
-                                                          "CONFIRMED",
-                                                        )
-                                                      : languagesController.tr(
-                                                          "REJECTED",
-                                                        ),
-                                                  style: TextStyle(
-                                                    fontSize: 12,
-                                                    color: Colors.black,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(width: 5),
-                                        Container(
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            shape: BoxShape.circle,
-                                          ),
-                                          child: Padding(
-                                            padding: EdgeInsets.all(10.0),
-                                            child: Image.asset(
-                                              data.status.toString() == "0"
-                                                  ? "assets/icons/pending.png"
-                                                  : data.status.toString() ==
-                                                        "1"
-                                                  ? "assets/icons/success.png"
-                                                  : "assets/icons/reject.png",
-                                              height: 26,
-                                            ),
-                                          ),
-                                        ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(18),
+                                    gradient: const LinearGradient(
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                      colors: [
+                                        Color(0xff0B2A66),
+                                        Color(0xff04163E),
                                       ],
                                     ),
+                                    border: Border.all(
+                                      color: Colors.white.withOpacity(.08),
+                                      width: 1,
+                                    ),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.blue.withOpacity(.18),
+                                        blurRadius: 12,
+                                        spreadRadius: 1,
+                                        offset: const Offset(0, 5),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        height: 44,
+                                        width: 44,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: Colors.white.withOpacity(.08),
+                                          border: Border.all(
+                                            color: Colors.white.withOpacity(
+                                              .08,
+                                            ),
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: Container(
+                                            height: 34,
+                                            width: 34,
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              image: DecorationImage(
+                                                fit: BoxFit.cover,
+                                                image: NetworkImage(
+                                                  data
+                                                      .bundle!
+                                                      .service!
+                                                      .company!
+                                                      .companyLogo
+                                                      .toString(),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+
+                                      const SizedBox(width: 8),
+
+                                      Expanded(
+                                        flex: 3,
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              data.bundle!.bundleTitle
+                                                  .toString(),
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.w700,
+                                                fontSize: 13,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 3),
+                                            Text(
+                                              data.rechargebleAccount
+                                                  .toString(),
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                color: Colors.white.withOpacity(
+                                                  .60,
+                                                ),
+                                                fontWeight: FontWeight.w500,
+                                                fontSize: 11,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+
+                                      Expanded(
+                                        flex: 2,
+                                        child: Center(
+                                          child: Text(
+                                            data.bundle!.amount.toString(),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.w800,
+                                              fontSize: 14,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+
+                                      Expanded(
+                                        flex: 2,
+                                        child: Center(
+                                          child: Text(
+                                            data.status.toString() == "0"
+                                                ? languagesController.tr(
+                                                    "PENDING",
+                                                  )
+                                                : data.status.toString() == "1"
+                                                ? languagesController.tr(
+                                                    "CONFIRMED",
+                                                  )
+                                                : languagesController.tr(
+                                                    "REJECTED",
+                                                  ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              fontSize: 11,
+                                              color:
+                                                  data.status.toString() == "0"
+                                                  ? const Color(0xffF0B953)
+                                                  : data.status.toString() ==
+                                                        "1"
+                                                  ? const Color(0xff39D98A)
+                                                  : const Color(0xffFF5C5C),
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+
+                                      const SizedBox(width: 6),
+
+                                      Container(
+                                        height: 38,
+                                        width: 38,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: data.status.toString() == "0"
+                                              ? const Color(
+                                                  0xffF0B953,
+                                                ).withOpacity(.14)
+                                              : data.status.toString() == "1"
+                                              ? const Color(
+                                                  0xff39D98A,
+                                                ).withOpacity(.14)
+                                              : const Color(
+                                                  0xffFF5C5C,
+                                                ).withOpacity(.14),
+                                          border: Border.all(
+                                            color: Colors.white.withOpacity(
+                                              .08,
+                                            ),
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: Image.asset(
+                                            data.status.toString() == "0"
+                                                ? "assets/icons/pending.png"
+                                                : data.status.toString() == "1"
+                                                ? "assets/icons/success.png"
+                                                : "assets/icons/reject.png",
+                                            height: 22,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               );
@@ -1141,11 +952,8 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                         rechargebleAccount: data
                                             .rechargebleAccount!
                                             .toString(),
-                                        // validityType:
-                                        //     data.bundle!.validityType!.toString(),
                                         sellingPrice: data.bundle!.sellingPrice
                                             .toString(),
-                                        // amount: data.bundle!.amount.toString(),
                                         buyingPrice: data.bundle!.buyingPrice
                                             .toString(),
                                         orderID: data.id!.toString(),
@@ -1174,156 +982,195 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                   );
                                 },
                                 child: Container(
-                                  height: 50,
+                                  height: 55,
                                   width: screenWidth,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                    color: AppColors.listbuilderboxColor,
+                                  margin: const EdgeInsets.only(bottom: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 2,
                                   ),
-                                  child: Padding(
-                                    padding: EdgeInsets.all(5.0),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          height: 40,
-                                          width: 40,
-                                          decoration: BoxDecoration(
-                                            image: DecorationImage(
-                                              fit: BoxFit.fill,
-                                              image: NetworkImage(
-                                                data
-                                                    .bundle!
-                                                    .service!
-                                                    .company!
-                                                    .companyLogo
-                                                    .toString(),
-                                              ),
-                                            ),
-                                            shape: BoxShape.circle,
-                                          ),
-                                        ),
-                                        SizedBox(width: 5),
-                                        Expanded(
-                                          flex: 2,
-                                          child: Padding(
-                                            padding: EdgeInsets.only(left: 5),
-                                            child: Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Flexible(
-                                                  child: Text(
-                                                    data.bundle!.bundleTitle
-                                                        .toString(),
-                                                    style: TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontSize: 14,
-                                                    ),
-                                                  ),
-                                                ),
-                                                Text(
-                                                  data.rechargebleAccount
-                                                      .toString(),
-                                                  style: TextStyle(
-                                                    fontWeight: FontWeight.w500,
-                                                    fontSize: 12,
-                                                    color: Colors.grey,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(width: 5),
-                                        Expanded(
-                                          flex: 2,
-                                          child: Row(
-                                            children: [
-                                              // Text(
-                                              //   NumberFormat.currency(
-                                              //     locale: 'en_US',
-                                              //     symbol: '',
-                                              //     decimalDigits: 2,
-                                              //   ).format(
-                                              //     double.parse(
-                                              //       data.bundle!.sellingPrice
-                                              //           .toString(),
-                                              //     ),
-                                              //   ),
-                                              //   style: TextStyle(
-                                              //     fontSize: 11,
-                                              //     fontWeight: FontWeight.w600,
-                                              //   ),
-                                              // ),
-                                              // SizedBox(
-                                              //   width: 2,
-                                              // ),
-                                              Text(
-                                                data.bundle!.amount.toString(),
-                                                style: TextStyle(
-                                                  fontWeight: FontWeight.w500,
-                                                  fontSize: 15,
-                                                  color: Colors.black,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        Expanded(
-                                          flex: 2,
-                                          child: Container(
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Text(
-                                                  data.status.toString() == "0"
-                                                      ? languagesController.tr(
-                                                          "PENDING",
-                                                        )
-                                                      : data.status
-                                                                .toString() ==
-                                                            "1"
-                                                      ? languagesController.tr(
-                                                          "CONFIRMED",
-                                                        )
-                                                      : languagesController.tr(
-                                                          "REJECTED",
-                                                        ),
-                                                  style: TextStyle(
-                                                    fontSize: 12,
-                                                    color: Colors.black,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(width: 5),
-                                        Container(
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            shape: BoxShape.circle,
-                                          ),
-                                          child: Padding(
-                                            padding: EdgeInsets.all(10.0),
-                                            child: Image.asset(
-                                              data.status.toString() == "0"
-                                                  ? "assets/icons/pending.png"
-                                                  : data.status.toString() ==
-                                                        "1"
-                                                  ? "assets/icons/success.png"
-                                                  : "assets/icons/reject.png",
-                                              height: 26,
-                                            ),
-                                          ),
-                                        ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(18),
+                                    gradient: const LinearGradient(
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                      colors: [
+                                        Color(0xff0B2A66),
+                                        Color(0xff04163E),
                                       ],
                                     ),
+                                    border: Border.all(
+                                      color: Colors.white.withOpacity(.08),
+                                      width: 1,
+                                    ),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.blue.withOpacity(.18),
+                                        blurRadius: 12,
+                                        spreadRadius: 1,
+                                        offset: const Offset(0, 5),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        height: 44,
+                                        width: 44,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: Colors.white.withOpacity(.08),
+                                          border: Border.all(
+                                            color: Colors.white.withOpacity(
+                                              .08,
+                                            ),
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: Container(
+                                            height: 34,
+                                            width: 34,
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              image: DecorationImage(
+                                                fit: BoxFit.cover,
+                                                image: NetworkImage(
+                                                  data
+                                                      .bundle!
+                                                      .service!
+                                                      .company!
+                                                      .companyLogo
+                                                      .toString(),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+
+                                      const SizedBox(width: 8),
+
+                                      Expanded(
+                                        flex: 3,
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              data.bundle!.bundleTitle
+                                                  .toString(),
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.w700,
+                                                fontSize: 13,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 3),
+                                            Text(
+                                              data.rechargebleAccount
+                                                  .toString(),
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                color: Colors.white.withOpacity(
+                                                  .60,
+                                                ),
+                                                fontWeight: FontWeight.w500,
+                                                fontSize: 11,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+
+                                      Expanded(
+                                        flex: 2,
+                                        child: Center(
+                                          child: Text(
+                                            data.bundle!.amount.toString(),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.w800,
+                                              fontSize: 14,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+
+                                      Expanded(
+                                        flex: 2,
+                                        child: Center(
+                                          child: Text(
+                                            data.status.toString() == "0"
+                                                ? languagesController.tr(
+                                                    "PENDING",
+                                                  )
+                                                : data.status.toString() == "1"
+                                                ? languagesController.tr(
+                                                    "CONFIRMED",
+                                                  )
+                                                : languagesController.tr(
+                                                    "REJECTED",
+                                                  ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              fontSize: 11,
+                                              color:
+                                                  data.status.toString() == "0"
+                                                  ? const Color(0xffF0B953)
+                                                  : data.status.toString() ==
+                                                        "1"
+                                                  ? const Color(0xff39D98A)
+                                                  : const Color(0xffFF5C5C),
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+
+                                      const SizedBox(width: 6),
+
+                                      Container(
+                                        height: 38,
+                                        width: 38,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: data.status.toString() == "0"
+                                              ? const Color(
+                                                  0xffF0B953,
+                                                ).withOpacity(.14)
+                                              : data.status.toString() == "1"
+                                              ? const Color(
+                                                  0xff39D98A,
+                                                ).withOpacity(.14)
+                                              : const Color(
+                                                  0xffFF5C5C,
+                                                ).withOpacity(.14),
+                                          border: Border.all(
+                                            color: Colors.white.withOpacity(
+                                              .08,
+                                            ),
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: Image.asset(
+                                            data.status.toString() == "0"
+                                                ? "assets/icons/pending.png"
+                                                : data.status.toString() == "1"
+                                                ? "assets/icons/success.png"
+                                                : "assets/icons/reject.png",
+                                            height: 22,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               );
@@ -1362,4 +1209,68 @@ class CustomAmountFormatter extends TextInputFormatter {
     // Allow the new value if it's valid
     return newValue;
   }
+}
+
+Widget _premiumInputBox({required Widget child}) {
+  return Container(
+    height: 62,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(18),
+      color: Colors.white.withOpacity(.04),
+      border: Border.all(color: Colors.white.withOpacity(.08)),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withOpacity(.12),
+          blurRadius: 10,
+          offset: const Offset(0, 4),
+        ),
+      ],
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      child: child,
+    ),
+  );
+}
+
+Widget _premiumCircleIcon({required String icon, required Color color}) {
+  return Container(
+    height: 40,
+    width: 40,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: Colors.white.withOpacity(.08),
+      border: Border.all(color: Colors.white.withOpacity(.08)),
+    ),
+    child: Center(child: Image.asset(icon, height: 22, color: color)),
+  );
+}
+
+Widget _premiumPriceText({
+  required String label,
+  required String symbol,
+  required String price,
+}) {
+  return Column(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      Text(
+        "$label : $symbol",
+        style: TextStyle(
+          color: Colors.white.withOpacity(.65),
+          fontSize: 12,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+      const SizedBox(height: 4),
+      Text(
+        price,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 15,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+    ],
+  );
 }

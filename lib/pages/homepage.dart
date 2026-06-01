@@ -66,9 +66,37 @@ class _HomepageState extends State<Homepage> {
   CompanyController companyController = Get.put(CompanyController());
   CurrencyController currencyController = Get.put(CurrencyController());
 
+  int currentSliderindex = 0;
+  Timer? _timer;
+
+  void _startAutoSlide() {
+    _timer?.cancel();
+
+    _timer = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (!mounted) return;
+
+      final ads =
+          sliderController.allsliderlist.value.data?.advertisements ?? [];
+
+      if (ads.isEmpty) return;
+
+      setState(() {
+        currentSliderindex = (currentSliderindex + 1) % ads.length;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    scrollController.dispose();
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
+    _startAutoSlide();
     _checkforUpdate();
     currencyController.fetchCurrency();
     companyController.fetchCompany();
@@ -179,7 +207,7 @@ class _HomepageState extends State<Homepage> {
             physics: BouncingScrollPhysics(),
             children: [
               Container(
-                height: 200,
+                height: 170,
                 width: screenWidth,
                 decoration: BoxDecoration(
                   image: DecorationImage(
@@ -266,10 +294,7 @@ class _HomepageState extends State<Homepage> {
                             ),
                             Column(
                               children: [
-                                Icon(
-                                  Icons.notifications,
-                                  color: Colors.transparent,
-                                ),
+                                Icon(Icons.notifications, color: Colors.white),
                               ],
                             ),
                           ],
@@ -640,158 +665,239 @@ class _HomepageState extends State<Homepage> {
                         child: CircularProgressIndicator(color: Colors.white),
                       ),
               ),
-              SizedBox(height: 5),
+              SizedBox(height: 10),
               Container(
                 height: 100,
                 width: screenWidth,
 
-                child: Obx(
-                  () => sliderController.isLoading.value == false
-                      ? CarouselSlider.builder(
-                          itemCount: sliderController
-                              .allsliderlist
-                              .value
-                              .data!
-                              .advertisements
-                              .length,
+                child: Obx(() {
+                  if (sliderController.isLoading.value) {
+                    return const SizedBox();
+                  }
 
-                          itemBuilder: (context, index, realIndex) {
-                            final data = sliderController
-                                .allsliderlist
-                                .value
-                                .data!
-                                .advertisements[index];
+                  final ads =
+                      sliderController.allsliderlist.value.data!.advertisements;
 
-                            return Container(
-                              margin: const EdgeInsets.symmetric(
-                                horizontal: 0,
-                                vertical: 0,
+                  final data = ads[currentSliderindex];
+
+                  return AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 500),
+
+                    child: Container(
+                      margin: EdgeInsets.symmetric(horizontal: 12),
+                      key: ValueKey(data.id), // unique key
+
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(28),
+
+                        gradient: const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Color(0xff0B2A66), Color(0xff04163E)],
+                        ),
+
+                        border: Border.all(
+                          color: Colors.white.withOpacity(.08),
+                          width: 1,
+                        ),
+
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.blue.withOpacity(.22),
+                            blurRadius: 14,
+                            spreadRadius: 1,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
+                      ),
+
+                      child: Padding(
+                        padding: const EdgeInsets.all(6),
+
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(22),
+
+                          child: Stack(
+                            fit: StackFit.expand,
+
+                            children: [
+                              CachedNetworkImage(
+                                imageUrl: data.adSliderImageUrl.toString(),
+                                fit: BoxFit.fill,
                               ),
 
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(28),
-
-                                gradient: const LinearGradient(
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-
-                                  colors: [
-                                    Color(0xff0B2A66),
-                                    Color(0xff04163E),
-                                  ],
-                                ),
-
-                                border: Border.all(
-                                  color: Colors.white.withOpacity(.08),
-                                  width: 1,
-                                ),
-
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.blue.withOpacity(.22),
-                                    blurRadius: 14,
-                                    spreadRadius: 1,
-                                    offset: const Offset(0, 6),
-                                  ),
-                                ],
-                              ),
-
-                              child: Padding(
-                                padding: const EdgeInsets.all(6),
-
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(22),
-
-                                  child: Stack(
-                                    fit: StackFit.expand,
-
-                                    children: [
-                                      /// IMAGE
-                                      CachedNetworkImage(
-                                        imageUrl: data.adSliderImageUrl
-                                            .toString(),
-
-                                        fit: BoxFit.fill,
-
-                                        placeholder: (context, url) {
-                                          return const Center(
-                                            child: CircularProgressIndicator(
-                                              color: Colors.white,
-                                              strokeWidth: 1.5,
-                                            ),
-                                          );
-                                        },
-
-                                        errorWidget: (context, url, error) {
-                                          return const Center(
-                                            child: Icon(
-                                              Icons.image_not_supported,
-                                              color: Colors.white54,
-                                              size: 30,
-                                            ),
-                                          );
-                                        },
-                                      ),
-
-                                      /// DARK OVERLAY
-                                      Container(
-                                        decoration: BoxDecoration(
-                                          gradient: LinearGradient(
-                                            begin: Alignment.bottomCenter,
-                                            end: Alignment.topCenter,
-
-                                            colors: [
-                                              Colors.black.withOpacity(.35),
-                                              Colors.transparent,
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-
-                                      /// GLOW EFFECT
-                                      Positioned(
-                                        top: -20,
-                                        right: -20,
-
-                                        child: Container(
-                                          height: 80,
-                                          width: 80,
-
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-
-                                            color: Colors.blue.withOpacity(.15),
-                                          ),
-                                        ),
-                                      ),
+                              Container(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.bottomCenter,
+                                    end: Alignment.topCenter,
+                                    colors: [
+                                      Colors.black.withOpacity(.35),
+                                      Colors.transparent,
                                     ],
                                   ),
                                 ),
                               ),
-                            );
-                          },
-
-                          options: CarouselOptions(
-                            height: 120,
-
-                            initialPage: 0,
-
-                            autoPlay: true,
-
-                            autoPlayInterval: const Duration(seconds: 3),
-
-                            autoPlayAnimationDuration: const Duration(
-                              milliseconds: 800,
-                            ),
-
-                            enlargeCenterPage: true,
-
-                            viewportFraction: .88,
+                            ],
                           ),
-                        )
-                      : const SizedBox(),
-                ),
+                        ),
+                      ),
+                    ),
+                  );
+                }),
               ),
+
+              // Container(
+              //   height: 100,
+              //   width: screenWidth,
+
+              //   child: Obx(
+              //     () => sliderController.isLoading.value == false
+              //         ? CarouselSlider.builder(
+              //             itemCount: sliderController
+              //                 .allsliderlist
+              //                 .value
+              //                 .data!
+              //                 .advertisements
+              //                 .length,
+
+              //             itemBuilder: (context, index, realIndex) {
+              //               final data = sliderController
+              //                   .allsliderlist
+              //                   .value
+              //                   .data!
+              //                   .advertisements[index];
+
+              //               return Container(
+              //                 margin: const EdgeInsets.symmetric(
+              //                   horizontal: 0,
+              //                   vertical: 0,
+              //                 ),
+
+              //                 decoration: BoxDecoration(
+              //                   borderRadius: BorderRadius.circular(28),
+
+              //                   gradient: const LinearGradient(
+              //                     begin: Alignment.topLeft,
+              //                     end: Alignment.bottomRight,
+
+              //                     colors: [
+              //                       Color(0xff0B2A66),
+              //                       Color(0xff04163E),
+              //                     ],
+              //                   ),
+
+              //                   border: Border.all(
+              //                     color: Colors.white.withOpacity(.08),
+              //                     width: 1,
+              //                   ),
+
+              //                   boxShadow: [
+              //                     BoxShadow(
+              //                       color: Colors.blue.withOpacity(.22),
+              //                       blurRadius: 14,
+              //                       spreadRadius: 1,
+              //                       offset: const Offset(0, 6),
+              //                     ),
+              //                   ],
+              //                 ),
+
+              //                 child: Padding(
+              //                   padding: const EdgeInsets.all(6),
+
+              //                   child: ClipRRect(
+              //                     borderRadius: BorderRadius.circular(22),
+
+              //                     child: Stack(
+              //                       fit: StackFit.expand,
+
+              //                       children: [
+              //                         /// IMAGE
+              //                         CachedNetworkImage(
+              //                           imageUrl: data.adSliderImageUrl
+              //                               .toString(),
+
+              //                           fit: BoxFit.fill,
+
+              //                           placeholder: (context, url) {
+              //                             return const Center(
+              //                               child: CircularProgressIndicator(
+              //                                 color: Colors.white,
+              //                                 strokeWidth: 1.5,
+              //                               ),
+              //                             );
+              //                           },
+
+              //                           errorWidget: (context, url, error) {
+              //                             return const Center(
+              //                               child: Icon(
+              //                                 Icons.image_not_supported,
+              //                                 color: Colors.white54,
+              //                                 size: 30,
+              //                               ),
+              //                             );
+              //                           },
+              //                         ),
+
+              //                         /// DARK OVERLAY
+              //                         Container(
+              //                           decoration: BoxDecoration(
+              //                             gradient: LinearGradient(
+              //                               begin: Alignment.bottomCenter,
+              //                               end: Alignment.topCenter,
+
+              //                               colors: [
+              //                                 Colors.black.withOpacity(.35),
+              //                                 Colors.transparent,
+              //                               ],
+              //                             ),
+              //                           ),
+              //                         ),
+
+              //                         /// GLOW EFFECT
+              //                         Positioned(
+              //                           top: -20,
+              //                           right: -20,
+
+              //                           child: Container(
+              //                             height: 80,
+              //                             width: 80,
+
+              //                             decoration: BoxDecoration(
+              //                               shape: BoxShape.circle,
+
+              //                               color: Colors.blue.withOpacity(.15),
+              //                             ),
+              //                           ),
+              //                         ),
+              //                       ],
+              //                     ),
+              //                   ),
+              //                 ),
+              //               );
+              //             },
+
+              //             options: CarouselOptions(
+              //               height: 120,
+
+              //               initialPage: 0,
+
+              //               autoPlay: true,
+
+              //               autoPlayInterval: const Duration(seconds: 3),
+
+              //               autoPlayAnimationDuration: const Duration(
+              //                 milliseconds: 800,
+              //               ),
+
+              //               enlargeCenterPage: true,
+
+              //               viewportFraction: .88,
+              //             ),
+              //           )
+              //         : const SizedBox(),
+              //   ),
+              // ),
             ],
           ),
         ),

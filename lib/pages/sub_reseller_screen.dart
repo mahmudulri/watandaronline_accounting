@@ -49,24 +49,34 @@ class _SubResellerScreenState extends State<SubResellerScreen> {
     var screenHeight = MediaQuery.of(context).size.height;
     var screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xff010E2A),
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        scrolledUnderElevation: 0.0,
-
-        elevation: 0.0,
+        backgroundColor: const Color(0xff010E2A),
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
         centerTitle: true,
+
+        // leading: IconButton(
+        //   onPressed: () => Get.back(),
+        //   icon: const Icon(
+        //     Icons.arrow_back_ios_new_rounded,
+        //     color: Color(0xffF0B953),
+        //     size: 20,
+        //   ),
+        // ),
         title: GestureDetector(
           onTap: () {
             // print(box.read("subresellerID"));
           },
           child: Text(
             languagesController.tr("SUB_RESELLER"),
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+              letterSpacing: .3,
             ),
           ),
         ),
@@ -79,7 +89,7 @@ class _SubResellerScreenState extends State<SubResellerScreen> {
           child: Column(
             children: [
               Container(
-                height: 50,
+                height: 52,
                 width: screenWidth,
                 child: Row(
                   children: [
@@ -87,30 +97,64 @@ class _SubResellerScreenState extends State<SubResellerScreen> {
                       flex: 4,
                       child: Container(
                         decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(18),
+                          color: Colors.white.withOpacity(.04),
                           border: Border.all(
                             width: 1,
-                            color: Color(0xff46558A),
+                            color: Colors.white.withOpacity(.08),
                           ),
-                          borderRadius: BorderRadius.circular(8),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.blue.withOpacity(.12),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
                         ),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          child: TextField(
-                            onChanged: (String? value) {
-                              setState(() {
-                                search = value.toString();
-                              });
-                            },
-                            controller: searchController,
-                            decoration: InputDecoration(
-                              border: InputBorder.none,
-                              hintText: languagesController.tr("SEARCH"),
-                            ),
+                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.search_rounded,
+                                color: Colors.white.withOpacity(.55),
+                                size: 22,
+                              ),
+
+                              const SizedBox(width: 8),
+
+                              Expanded(
+                                child: TextField(
+                                  onChanged: (String? value) {
+                                    setState(() {
+                                      search = value.toString();
+                                    });
+                                  },
+                                  controller: searchController,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                  decoration: InputDecoration(
+                                    border: InputBorder.none,
+                                    hintText: languagesController.tr("SEARCH"),
+                                    hintStyle: TextStyle(
+                                      color: Colors.white.withOpacity(.45),
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
                     ),
-                    SizedBox(width: 10),
+
+                    const SizedBox(width: 10),
+
                     Expanded(
                       flex: 2,
                       child: GestureDetector(
@@ -118,17 +162,25 @@ class _SubResellerScreenState extends State<SubResellerScreen> {
                           Get.toNamed(addsubresellerscreen);
                         },
                         child: Container(
+                          height: 52,
                           decoration: BoxDecoration(
-                            // color: Color(0xff46558A),
-                            color: AppColors.defaultColor,
-                            borderRadius: BorderRadius.circular(8),
+                            color: const Color(0xffF0B953),
+                            borderRadius: BorderRadius.circular(18),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xffF0B953).withOpacity(.22),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
                           ),
                           child: Center(
                             child: Text(
                               languagesController.tr("ADD_NEW"),
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
+                              style: const TextStyle(
+                                color: Color(0xff010E2A),
+                                fontWeight: FontWeight.w800,
+                                fontSize: 13,
                               ),
                             ),
                           ),
@@ -255,621 +307,644 @@ class _dataBoxnameState extends State<dataBoxname> {
   final deleteSubResellerController = Get.find<DeleteSubResellerController>();
   final changeStatusController = Get.find<ChangeStatusController>();
   final languagesController = Get.find<LanguagesController>();
-
   final commissionlistController = Get.find<CommissionGroupController>();
+
   SetCommissionGroupController controller = Get.put(
     SetCommissionGroupController(),
   );
 
   final box = GetStorage();
+
+  Color get _gold => const Color(0xffF0B953);
+  Color get _dark => const Color(0xff010E2A);
+  Color get _card1 => const Color(0xff0B2A66);
+  Color get _card2 => const Color(0xff04163E);
+
   @override
   Widget build(BuildContext context) {
-    var screenHeight = MediaQuery.of(context).size.height;
     var screenWidth = MediaQuery.of(context).size.width;
+
     return Theme(
-      data: ThemeData(dividerColor: Colors.transparent),
+      data: ThemeData(
+        dividerColor: Colors.transparent,
+        splashColor: Colors.transparent,
+        highlightColor: Colors.transparent,
+      ),
       child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
-          color: Colors.black,
+          borderRadius: BorderRadius.circular(22),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [_card1, _card2],
+          ),
+          border: Border.all(color: Colors.white.withOpacity(.08), width: 1),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.2), // Color of the shadow
-              spreadRadius: 4, // How much the shadow spreads
-              blurRadius: 5, // The blur radius of the shadow
-              offset: Offset(0, 2), // The offset of the shadow
+              color: Colors.blue.withOpacity(.18),
+              blurRadius: 14,
+              spreadRadius: 1,
+              offset: const Offset(0, 6),
             ),
           ],
         ),
-        child: ExpansionTile(
-          onExpansionChanged: (bool expanding) {
-            setState(() {});
-            if (expanding) {
-              detailsController.fetchSubResellerDetails(widget.id);
-            } else {
-              print('ExpansionTile collapsed');
-            }
-          },
-
-          // backgroundColor: Color(0xff2c3e50),
-          backgroundColor: Colors.white,
-          // collapsedBackgroundColor: Color(0xff2c3e50),
-          collapsedBackgroundColor: Color(0xffecf0f1),
-          iconColor: Colors.white,
-
-          trailing: SizedBox(
-            height: 40,
-            width: 60,
-            child: GestureDetector(
-              onTap: () {
-                box.write("subresellerID", widget.id);
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(22),
+          child: ExpansionTile(
+            onExpansionChanged: (bool expanding) {
+              setState(() {});
+              if (expanding) {
                 detailsController.fetchSubResellerDetails(widget.id);
-                showDialog(
-                  context: context,
-                  builder: (context) {
-                    return AlertDialog(
-                      contentPadding: EdgeInsets.all(0.0),
-                      content: Container(
-                        height: 300,
-                        width: screenWidth - 50,
-                        decoration: BoxDecoration(color: Colors.white),
-                        child: Padding(
-                          padding: const EdgeInsets.all(12.0),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              GestureDetector(
-                                onTap: () {
-                                  changeStatusController.channgestatus(
-                                    widget.id.toString(),
-                                  );
-                                  Navigator.pop(context);
-                                },
-                                child: Row(
-                                  children: [
-                                    Icon(Icons.ac_unit),
-                                    SizedBox(width: 10),
-                                    Text(
-                                      widget.status.toString() == "0"
-                                          ? languagesController.tr("ACTIVE")
-                                          : languagesController.tr("DEACTIVE"),
-                                    ),
-                                    Spacer(),
-                                    CircleAvatar(
-                                      radius: 8,
-                                      backgroundColor:
-                                          widget.status.toString() == "0"
-                                          ? Colors.grey
-                                          : Colors.green,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Divider(thickness: 1, color: Colors.grey),
-                              GestureDetector(
-                                onTap: () {
-                                  deleteSubResellerController.deletesub(
-                                    widget.id.toString(),
-                                  );
-                                  Navigator.pop(context);
-                                },
-                                child: Row(
-                                  children: [
-                                    Icon(Icons.delete),
-                                    SizedBox(width: 10),
-                                    Text(languagesController.tr("DELETE")),
-                                  ],
-                                ),
-                              ),
-                              Divider(thickness: 1, color: Colors.grey),
-                              GestureDetector(
-                                onTap: () async {
-                                  showModalBottomSheet(
-                                    context: context,
-                                    backgroundColor: Colors.white,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.vertical(
-                                        top: Radius.circular(20),
-                                      ),
-                                    ),
-                                    builder: (context) {
-                                      return Obx(() {
-                                        if (commissionlistController
-                                            .isLoading
-                                            .value) {
-                                          return Center(
-                                            child: CircularProgressIndicator(),
-                                          );
-                                        }
+              } else {
+                print('ExpansionTile collapsed');
+              }
+            },
 
-                                        final groups =
-                                            commissionlistController
-                                                .allgrouplist
-                                                .value
-                                                .data
-                                                ?.groups ??
-                                            [];
+            backgroundColor: Colors.transparent,
+            collapsedBackgroundColor: Colors.transparent,
+            iconColor: _gold,
+            collapsedIconColor: _gold,
+            tilePadding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 8,
+            ),
+            childrenPadding: EdgeInsets.zero,
 
-                                        return ListView.builder(
-                                          itemCount: groups.length,
-                                          itemBuilder: (context, index) {
-                                            final group = groups[index];
-                                            return ListTile(
-                                              title: Text(
-                                                group.groupName ?? '',
-                                              ),
-                                              subtitle: Text(
-                                                "${group.amount} ${group.commissionType == 'percentage' ? '%' : ''}",
-                                              ),
-                                              trailing:
-                                                  widget.subResellerCommissionGroupId
-                                                          .toString() ==
-                                                      group.id.toString()
-                                                  ? Icon(
-                                                      Icons.check,
-                                                      color: Colors.green,
-                                                    )
-                                                  : null,
-                                              onTap: () async {
-                                                Navigator.pop(context);
-                                                await controller.setgroup(
-                                                  widget.id.toString(),
-                                                  group.id.toString(),
-                                                );
-                                              },
-                                            );
-                                          },
-                                        );
-                                      });
-                                    },
-                                  );
-                                },
-                                child: Row(
-                                  children: [
-                                    Icon(Icons.group),
-                                    SizedBox(width: 10),
-                                    Text(
-                                      languagesController.tr(
-                                        "SET_COMMISSION_GROUP",
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Divider(thickness: 1, color: Colors.grey),
-                              GestureDetector(
-                                onTap: () {
-                                  Get.to(
-                                    () => SetSubresellerPin(
-                                      subID: widget.id.toString(),
-                                    ),
-                                  );
-                                },
-                                child: Row(
-                                  children: [
-                                    Icon(Icons.key),
-                                    SizedBox(width: 10),
-                                    Text(languagesController.tr("SET_PIN")),
-                                  ],
-                                ),
-                              ),
-                              Divider(thickness: 1, color: Colors.grey),
-                              GestureDetector(
-                                onTap: () {
-                                  Get.to(
-                                    () => ChangeSubPasswordScreen(
-                                      subID: widget.id.toString(),
-                                    ),
-                                  );
-                                },
-                                child: Row(
-                                  children: [
-                                    Icon(Icons.password),
-                                    SizedBox(width: 10),
-                                    Text(
-                                      languagesController.tr("SET_PASSWORD"),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Divider(thickness: 1, color: Colors.grey),
-                              GestureDetector(
-                                onTap: () {
-                                  // Get.toNamed(changebalancescreen, arguments: {
-                                  //   "subID": widget.id.toString(),
-                                  // });
-                                  Get.to(
-                                    () => ChangeBalanceScreen(
-                                      subID: widget.id.toString(),
-                                    ),
-                                  );
-                                  print(widget.id.toString());
-                                },
-                                child: Row(
-                                  children: [
-                                    Icon(Icons.edit),
-                                    SizedBox(width: 10),
-                                    Text(
-                                      languagesController.tr("CHANGE_BALANCE"),
-                                    ),
-                                  ],
-                                ),
+            trailing: SizedBox(
+              height: 40,
+              width: 68,
+              child: GestureDetector(
+                onTap: () {
+                  box.write("subresellerID", widget.id);
+                  detailsController.fetchSubResellerDetails(widget.id);
+
+                  showDialog(
+                    context: context,
+                    builder: (context) {
+                      return AlertDialog(
+                        backgroundColor: Colors.transparent,
+                        contentPadding: EdgeInsets.zero,
+                        content: Container(
+                          width: screenWidth - 45,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(24),
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [_card1, _card2],
+                            ),
+                            border: Border.all(
+                              color: Colors.white.withOpacity(.08),
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(.35),
+                                blurRadius: 18,
+                                offset: const Offset(0, 8),
                               ),
                             ],
                           ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                _actionRow(
+                                  icon: Icons.power_settings_new_rounded,
+                                  title: widget.status.toString() == "0"
+                                      ? languagesController.tr("ACTIVE")
+                                      : languagesController.tr("DEACTIVE"),
+                                  trailing: CircleAvatar(
+                                    radius: 7,
+                                    backgroundColor:
+                                        widget.status.toString() == "0"
+                                        ? Colors.grey
+                                        : const Color(0xff39D98A),
+                                  ),
+                                  onTap: () {
+                                    changeStatusController.channgestatus(
+                                      widget.id.toString(),
+                                    );
+                                    Navigator.pop(context);
+                                  },
+                                ),
+
+                                _premiumDivider(),
+
+                                _actionRow(
+                                  icon: Icons.delete_rounded,
+                                  title: languagesController.tr("DELETE"),
+                                  iconColor: const Color(0xffFF5C5C),
+                                  onTap: () {
+                                    deleteSubResellerController.deletesub(
+                                      widget.id.toString(),
+                                    );
+                                    Navigator.pop(context);
+                                  },
+                                ),
+
+                                _premiumDivider(),
+
+                                _actionRow(
+                                  icon: Icons.group_rounded,
+                                  title: languagesController.tr(
+                                    "SET_COMMISSION_GROUP",
+                                  ),
+                                  onTap: () async {
+                                    showModalBottomSheet(
+                                      context: context,
+                                      backgroundColor: Colors.transparent,
+                                      shape: const RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.vertical(
+                                          top: Radius.circular(24),
+                                        ),
+                                      ),
+                                      builder: (context) {
+                                        return Container(
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                const BorderRadius.vertical(
+                                                  top: Radius.circular(24),
+                                                ),
+                                            gradient: LinearGradient(
+                                              begin: Alignment.topLeft,
+                                              end: Alignment.bottomRight,
+                                              colors: [_card1, _card2],
+                                            ),
+                                          ),
+                                          child: Obx(() {
+                                            if (commissionlistController
+                                                .isLoading
+                                                .value) {
+                                              return const Center(
+                                                child:
+                                                    CircularProgressIndicator(
+                                                      color: Color(0xffF0B953),
+                                                    ),
+                                              );
+                                            }
+
+                                            final groups =
+                                                commissionlistController
+                                                    .allgrouplist
+                                                    .value
+                                                    .data
+                                                    ?.groups ??
+                                                [];
+
+                                            return ListView.builder(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    vertical: 12,
+                                                  ),
+                                              itemCount: groups.length,
+                                              itemBuilder: (context, index) {
+                                                final group = groups[index];
+
+                                                return ListTile(
+                                                  title: Text(
+                                                    group.groupName ?? '',
+                                                    style: const TextStyle(
+                                                      color: Colors.white,
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                    ),
+                                                  ),
+                                                  subtitle: Text(
+                                                    "${group.amount} ${group.commissionType == 'percentage' ? '%' : ''}",
+                                                    style: TextStyle(
+                                                      color: Colors.white
+                                                          .withOpacity(.65),
+                                                    ),
+                                                  ),
+                                                  trailing:
+                                                      widget.subResellerCommissionGroupId
+                                                              .toString() ==
+                                                          group.id.toString()
+                                                      ? const Icon(
+                                                          Icons.check_circle,
+                                                          color: Color(
+                                                            0xff39D98A,
+                                                          ),
+                                                        )
+                                                      : null,
+                                                  onTap: () async {
+                                                    Navigator.pop(context);
+                                                    await controller.setgroup(
+                                                      widget.id.toString(),
+                                                      group.id.toString(),
+                                                    );
+                                                  },
+                                                );
+                                              },
+                                            );
+                                          }),
+                                        );
+                                      },
+                                    );
+                                  },
+                                ),
+
+                                _premiumDivider(),
+
+                                _actionRow(
+                                  icon: Icons.key_rounded,
+                                  title: languagesController.tr("SET_PIN"),
+                                  onTap: () {
+                                    Get.to(
+                                      () => SetSubresellerPin(
+                                        subID: widget.id.toString(),
+                                      ),
+                                    );
+                                  },
+                                ),
+
+                                _premiumDivider(),
+
+                                _actionRow(
+                                  icon: Icons.password_rounded,
+                                  title: languagesController.tr("SET_PASSWORD"),
+                                  onTap: () {
+                                    Get.to(
+                                      () => ChangeSubPasswordScreen(
+                                        subID: widget.id.toString(),
+                                      ),
+                                    );
+                                  },
+                                ),
+
+                                _premiumDivider(),
+
+                                _actionRow(
+                                  icon: Icons.edit_rounded,
+                                  title: languagesController.tr(
+                                    "CHANGE_BALANCE",
+                                  ),
+                                  onTap: () {
+                                    Get.to(
+                                      () => ChangeBalanceScreen(
+                                        subID: widget.id.toString(),
+                                      ),
+                                    );
+                                    print(widget.id.toString());
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
+                      );
+                    },
+                  );
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: _gold,
+                    borderRadius: BorderRadius.circular(14),
+                    boxShadow: [
+                      BoxShadow(
+                        color: _gold.withOpacity(.22),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
                       ),
-                    );
-                  },
-                );
-              },
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  // color: Color(0xff46558A),
-                  color: AppColors.defaultColor,
-                ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 5),
+                    ],
+                  ),
                   child: Center(
                     child: Text(
                       languagesController.tr("ACTION"),
-                      style: TextStyle(color: Colors.white, fontSize: 10),
+                      style: TextStyle(
+                        color: _dark,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-          tilePadding: EdgeInsets.all(5),
-          title: Row(
-            children: [
-              // avatar
-              widget.imagelink != null && widget.imagelink!.isNotEmpty
-                  ? Container(
-                      height: 35,
-                      width: 35,
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
-                          image: NetworkImage(widget.imagelink!),
-                          fit: BoxFit.cover,
+
+            title: Row(
+              children: [
+                widget.imagelink != null && widget.imagelink!.isNotEmpty
+                    ? Container(
+                        height: 42,
+                        width: 42,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: Colors.white.withOpacity(.10),
+                          ),
+                          image: DecorationImage(
+                            image: NetworkImage(widget.imagelink!),
+                            fit: BoxFit.cover,
+                          ),
                         ),
-                        shape: BoxShape.circle,
+                      )
+                    : Container(
+                        height: 42,
+                        width: 42,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.white.withOpacity(.08),
+                          border: Border.all(
+                            color: Colors.white.withOpacity(.10),
+                          ),
+                        ),
+                        child: Icon(Icons.person, color: _gold, size: 22),
                       ),
-                    )
-                  : const CircleAvatar(
-                      radius: 18,
-                      backgroundColor: Colors.grey,
-                      child: Icon(Icons.person, color: Colors.black),
-                    ),
 
-              const SizedBox(width: 8),
+                const SizedBox(width: 10),
 
-              // NAME + PHONE — let this flex
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      widget.resellerName ?? "-",
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.resellerName ?? "-",
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                        ),
                       ),
-                    ),
-                    Text(
-                      widget.phoneNumber ?? "-",
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 9,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black,
+                      const SizedBox(height: 3),
+                      Text(
+                        widget.phoneNumber ?? "-",
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white.withOpacity(.60),
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(width: 8),
-
-              // BALANCE — cap width and ellipsize
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 100),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      languagesController.tr("BALANCE"),
-                      style: const TextStyle(
-                        fontSize: 8,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.grey,
-                      ),
-                    ),
-                    Text(
-                      "${widget.balance ?? ''} ${widget.code ?? ''}".trim(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 8,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(width: 8),
-
-              // arrow
-              Container(
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade400,
-                  shape: BoxShape.circle,
-                ),
-                child: const Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Icon(
-                    Icons.arrow_downward_outlined,
-                    size: 12,
-                    color: Colors.black,
+                    ],
                   ),
                 ),
-              ),
 
-              const SizedBox(width: 10),
+                const SizedBox(width: 8),
+
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 95),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        languagesController.tr("BALANCE"),
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white.withOpacity(.55),
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        "${widget.balance ?? ''} ${widget.code ?? ''}".trim(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                          color: _gold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(width: 8),
+
+                Container(
+                  height: 30,
+                  width: 30,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(.08),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white.withOpacity(.08)),
+                  ),
+                  child: Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    size: 18,
+                    color: _gold,
+                  ),
+                ),
+              ],
+            ),
+
+            children: [
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                child: Column(
+                  children: [
+                    Divider(thickness: 1, color: Colors.white.withOpacity(.08)),
+
+                    Obx(
+                      () => detailsController.isLoading.value == false
+                          ? Row(
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    children: [
+                                      _statBox(
+                                        title: languagesController.tr(
+                                          "TODAY_ORDER",
+                                        ),
+                                        value: detailsController
+                                            .allsubresellerDetailsData
+                                            .value
+                                            .data!
+                                            .reseller!
+                                            .todayOrders
+                                            .toString(),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      _statBox(
+                                        title: languagesController.tr(
+                                          "TOTAL_ORDER",
+                                        ),
+                                        value: detailsController
+                                            .allsubresellerDetailsData
+                                            .value
+                                            .data!
+                                            .reseller!
+                                            .totalOrders
+                                            .toString(),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                const SizedBox(width: 8),
+
+                                Expanded(
+                                  child: Column(
+                                    children: [
+                                      _statBox(
+                                        title: languagesController.tr(
+                                          "TOTAL_SALE",
+                                        ),
+                                        value: detailsController
+                                            .allsubresellerDetailsData
+                                            .value
+                                            .data!
+                                            .reseller!
+                                            .todaySale
+                                            .toString(),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      _statBox(
+                                        title: languagesController.tr(
+                                          "TOTAL_PROFIT",
+                                        ),
+                                        value: detailsController
+                                            .allsubresellerDetailsData
+                                            .value
+                                            .data!
+                                            .reseller!
+                                            .totalProfit
+                                            .toString(),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                const SizedBox(width: 8),
+
+                                Expanded(
+                                  child: Column(
+                                    children: [
+                                      _statBox(
+                                        title: languagesController.tr(
+                                          "TODAY_SALE",
+                                        ),
+                                        value: detailsController
+                                            .allsubresellerDetailsData
+                                            .value
+                                            .data!
+                                            .reseller!
+                                            .todaySale
+                                            .toString(),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      _statBox(
+                                        title: languagesController.tr(
+                                          "TODAY_PROFIT",
+                                        ),
+                                        value: detailsController
+                                            .allsubresellerDetailsData
+                                            .value
+                                            .data!
+                                            .reseller!
+                                            .todayProfit
+                                            .toString(),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            )
+                          : const Padding(
+                              padding: EdgeInsets.all(16),
+                              child: CircularProgressIndicator(
+                                color: Color(0xffF0B953),
+                              ),
+                            ),
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
+        ),
+      ),
+    );
+  }
 
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Column(
-                children: [
-                  Divider(
-                    indent: 10,
-                    endIndent: 10,
-                    thickness: 1,
-                    color: Colors.grey,
-                  ),
-                  Obx(
-                    () => detailsController.isLoading.value == false
-                        ? Row(
-                            children: [
-                              Expanded(
-                                flex: 1,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        languagesController.tr("TODAY_ORDER"),
-                                      ),
-                                      Container(
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                          // color: Color(0xff46558A),
-                                          color: AppColors.defaultColor,
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(5.0),
-                                          child: Center(
-                                            child: Text(
-                                              detailsController
-                                                  .allsubresellerDetailsData
-                                                  .value
-                                                  .data!
-                                                  .reseller!
-                                                  .todayOrders
-                                                  .toString(),
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w500,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      SizedBox(height: 5),
-                                      Text(
-                                        languagesController.tr("TOTAL_ORDER"),
-                                      ),
-                                      Container(
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                          // color: Color(0xff46558A),
-                                          color: AppColors.defaultColor,
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(5.0),
-                                          child: Center(
-                                            child: Text(
-                                              detailsController
-                                                  .allsubresellerDetailsData
-                                                  .value
-                                                  .data!
-                                                  .reseller!
-                                                  .totalOrders
-                                                  .toString(),
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w500,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        languagesController.tr("TOTAL_SALE"),
-                                      ),
-                                      Container(
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                          // color: Color(0xff46558A),
-                                          color: AppColors.defaultColor,
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(5.0),
-                                          child: Center(
-                                            child: Text(
-                                              detailsController
-                                                  .allsubresellerDetailsData
-                                                  .value
-                                                  .data!
-                                                  .reseller!
-                                                  .todaySale
-                                                  .toString(),
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w500,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      SizedBox(height: 5),
-                                      Text(
-                                        languagesController.tr("TOTAL_PROFIT"),
-                                      ),
-                                      Container(
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                          // color: Color(0xff46558A),
-                                          color: AppColors.defaultColor,
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(5.0),
-                                          child: Center(
-                                            child: Text(
-                                              detailsController
-                                                  .allsubresellerDetailsData
-                                                  .value
-                                                  .data!
-                                                  .reseller!
-                                                  .totalProfit
-                                                  .toString(),
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w500,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        languagesController.tr("TODAY_SALE"),
-                                      ),
-                                      Container(
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                          // color: Color(0xff46558A),
-                                          color: AppColors.defaultColor,
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(5.0),
-                                          child: Center(
-                                            child: Text(
-                                              detailsController
-                                                  .allsubresellerDetailsData
-                                                  .value
-                                                  .data!
-                                                  .reseller!
-                                                  .todaySale
-                                                  .toString(),
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w500,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      SizedBox(height: 5),
-                                      Text(
-                                        languagesController.tr("TODAY_PROFIT"),
-                                      ),
-                                      Container(
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                          // color: Color(0xff46558A),
-                                          color: AppColors.defaultColor,
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(5.0),
-                                          child: Center(
-                                            child: Text(
-                                              detailsController
-                                                  .allsubresellerDetailsData
-                                                  .value
-                                                  .data!
-                                                  .reseller!
-                                                  .todayProfit
-                                                  .toString(),
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w500,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
-                          )
-                        : CircularProgressIndicator(),
-                  ),
-                ],
+  Widget _premiumDivider() {
+    return Divider(
+      thickness: 1,
+      height: 18,
+      color: Colors.white.withOpacity(.08),
+    );
+  }
+
+  Widget _actionRow({
+    required IconData icon,
+    required String title,
+    required VoidCallback onTap,
+    Widget? trailing,
+    Color? iconColor,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Row(
+        children: [
+          Container(
+            height: 34,
+            width: 34,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.white.withOpacity(.07),
+              border: Border.all(color: Colors.white.withOpacity(.08)),
+            ),
+            child: Icon(icon, color: iconColor ?? _gold, size: 18),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              title,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
+                fontSize: 13,
               ),
             ),
-          ],
-        ),
+          ),
+          if (trailing != null) trailing,
+        ],
+      ),
+    );
+  }
+
+  Widget _statBox({required String title, required String value}) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(.04),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.white.withOpacity(.08)),
+      ),
+      child: Column(
+        children: [
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: Colors.white.withOpacity(.65),
+              fontSize: 9,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            value,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: _gold,
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ],
       ),
     );
   }
