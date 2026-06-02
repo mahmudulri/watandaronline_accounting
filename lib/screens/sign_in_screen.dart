@@ -95,11 +95,23 @@ class _SignInScreenState extends State<SignInScreen> {
     return WillPopScope(
       onWillPop: showExitPopup,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xff010E2A),
         body: SafeArea(
           child: Container(
             height: screenHeight,
             width: screenWidth,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xff010E2A),
+                  Color(0xff04163E),
+                  Color(0xff010E2A),
+                ],
+              ),
+            ),
+
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
               child: Column(
@@ -132,9 +144,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                 languagesController.tr(
                                   "PLEASE_ENTER_DETAILS_TO_CONTINUE",
                                 ),
-                                style: GoogleFonts.rubik(
-                                  color: Color(0xff3C3C3C),
-                                ),
+                                style: GoogleFonts.rubik(color: Colors.white),
                               ),
                             ],
                           ),
@@ -142,11 +152,15 @@ class _SignInScreenState extends State<SignInScreen> {
                           AuthTextField(
                             controller: signInController.usernameController,
                             hintText: languagesController.tr("USERNAME"),
+                            hintColor: Colors.white,
+                            txtColor: Colors.white,
                           ),
                           SizedBox(height: 8),
                           AuthTextField(
                             controller: signInController.passwordController,
                             hintText: languagesController.tr("PASSWORD"),
+                            hintColor: Colors.white,
+                            txtColor: Colors.white,
                           ),
                           SizedBox(height: 10),
                           Row(
@@ -154,7 +168,7 @@ class _SignInScreenState extends State<SignInScreen> {
                             children: [
                               Text(
                                 languagesController.tr("FORGOT_PASSWORD"),
-                                style: TextStyle(color: Color(0xff5F5F5F)),
+                                style: TextStyle(color: Colors.white),
                               ),
                             ],
                           ),

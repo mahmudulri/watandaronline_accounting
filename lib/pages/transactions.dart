@@ -26,25 +26,40 @@ class TransactionsPage extends StatelessWidget {
 
     var screenHeight = MediaQuery.of(context).size.height;
     var screenWidth = MediaQuery.of(context).size.width;
-    return Scaffold(
-        // backgroundColor: Colors.white10,
+    return SafeArea(
+      top: false,
+      child: Scaffold(
+        backgroundColor: const Color(0xff010E2A),
         appBar: AppBar(
-          elevation: 0.0,
-          scrolledUnderElevation: 0.0,
-          backgroundColor: AppColors.backgroundColor,
+          backgroundColor: const Color(0xff010E2A),
+          surfaceTintColor: Colors.transparent,
+          elevation: 0,
+          scrolledUnderElevation: 0,
           automaticallyImplyLeading: false,
           centerTitle: true,
+
+          leading: IconButton(
+            onPressed: () {
+              Get.back();
+            },
+            icon: const Icon(
+              Icons.arrow_back_ios_new_rounded,
+              color: Color(0xffF0B953),
+              size: 20,
+            ),
+          ),
+
           title: Text(
             languagesController.tr("TRANSACTIONS"),
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+              letterSpacing: .3,
             ),
           ),
         ),
         body: Container(
-          color: AppColors.backgroundColor,
           height: screenHeight,
           width: screenWidth,
           child: Padding(
@@ -52,62 +67,69 @@ class TransactionsPage extends StatelessWidget {
             child: Column(
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Expanded(
                       child: Container(
-                        height: 45,
+                        height: 58,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(18),
+                          color: Colors.white.withOpacity(.04),
                           border: Border.all(
                             width: 1,
-                            color: Colors.grey,
+                            color: Colors.white.withOpacity(.08),
                           ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.blue.withOpacity(.12),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
                         ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 10, vertical: 5),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                          child: Row(
+                            children: [
+                              Container(
+                                height: 36,
+                                width: 36,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: const Color(
+                                    0xffF0B953,
+                                  ).withOpacity(.15),
+                                  border: Border.all(
+                                    color: const Color(
+                                      0xffF0B953,
+                                    ).withOpacity(.25),
+                                  ),
+                                ),
+                                child: const Icon(
+                                  Icons.calendar_today_rounded,
+                                  size: 18,
+                                  color: Color(0xffF0B953),
+                                ),
+                              ),
+
+                              const SizedBox(width: 10),
+
+                              Expanded(
                                 child: TextField(
                                   controller: dateController,
                                   keyboardType: TextInputType.phone,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                   decoration: InputDecoration(
                                     border: InputBorder.none,
                                     hintText: "dd/mm/yyyy",
                                     hintStyle: TextStyle(
-                                      fontSize: 14,
+                                      color: Colors.white.withOpacity(.45),
+                                      fontSize: 15,
                                     ),
                                   ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      width: 10,
-                    ),
-                    GestureDetector(
-                      onTap: () {},
-                      child: Container(
-                        height: 45,
-                        decoration: BoxDecoration(
-                          // color: Color(0xff46558A),
-                          color: AppColors.defaultColor,
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 15),
-                          child: Row(
-                            children: [
-                              Text(
-                                languagesController.tr("SEARCH"),
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ],
@@ -115,11 +137,50 @@ class TransactionsPage extends StatelessWidget {
                         ),
                       ),
                     ),
+
+                    const SizedBox(width: 10),
+
+                    GestureDetector(
+                      onTap: () {},
+                      child: Container(
+                        height: 58,
+                        padding: const EdgeInsets.symmetric(horizontal: 22),
+                        decoration: BoxDecoration(
+                          color: const Color(0xffF0B953),
+                          borderRadius: BorderRadius.circular(18),
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(0xffF0B953).withOpacity(.25),
+                              blurRadius: 12,
+                              offset: const Offset(0, 5),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.search_rounded,
+                              color: Color(0xff010E2A),
+                              size: 20,
+                            ),
+
+                            const SizedBox(width: 8),
+
+                            Text(
+                              languagesController.tr("SEARCH"),
+                              style: const TextStyle(
+                                color: Color(0xff010E2A),
+                                fontWeight: FontWeight.w800,
+                                fontSize: 15,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ],
                 ),
-                SizedBox(
-                  height: 10,
-                ),
+                SizedBox(height: 10),
                 Row(
                   children: [
                     Text(
@@ -127,257 +188,215 @@ class TransactionsPage extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Colors.black,
+                        color: Colors.white,
                       ),
                     ),
                   ],
                 ),
-                SizedBox(
-                  height: 10,
-                ),
-                Expanded(child: Obx(() {
-                  if (transactionController.isLoading.value) {
-                    return Center(
-                      child: CircularProgressIndicator(),
-                    );
-                  } else if (transactionController
-                              .alltransactionlist.value.data ==
-                          null ||
-                      transactionController.alltransactionlist.value.data!
-                          .resellerBalanceTransactions.isEmpty) {
-                    return Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                            "assets/icons/empty.png",
-                            height: 80,
-                          ),
-                          Text(
-                            languagesController.tr("NO_DATA_FOUND"),
-                          ),
-                        ],
-                      ),
-                    );
-                  } else {
-                    return ListView.builder(
-                      physics: BouncingScrollPhysics(),
-                      itemCount: transactionController.alltransactionlist.value
-                          .data!.resellerBalanceTransactions.length,
-                      itemBuilder: (context, index) {
-                        final data = transactionController.alltransactionlist
-                            .value.data!.resellerBalanceTransactions[index];
-                        return Card(
-                          color: Colors.white,
-                          child: Container(
+                SizedBox(height: 10),
+                Expanded(
+                  child: Obx(() {
+                    if (transactionController.isLoading.value) {
+                      return Center(child: CircularProgressIndicator());
+                    } else if (transactionController
+                                .alltransactionlist
+                                .value
+                                .data ==
+                            null ||
+                        transactionController
+                            .alltransactionlist
+                            .value
+                            .data!
+                            .resellerBalanceTransactions
+                            .isEmpty) {
+                      return Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Image.asset("assets/icons/empty.png", height: 80),
+                            Text(
+                              languagesController.tr("NO_DATA_FOUND"),
+                              style: TextStyle(color: Colors.white),
+                            ),
+                          ],
+                        ),
+                      );
+                    } else {
+                      return ListView.builder(
+                        physics: BouncingScrollPhysics(),
+                        itemCount: transactionController
+                            .alltransactionlist
+                            .value
+                            .data!
+                            .resellerBalanceTransactions
+                            .length,
+                        itemBuilder: (context, index) {
+                          final data = transactionController
+                              .alltransactionlist
+                              .value
+                              .data!
+                              .resellerBalanceTransactions[index];
+                          return Container(
                             width: screenWidth,
+                            margin: const EdgeInsets.only(bottom: 10),
                             decoration: BoxDecoration(
-                                // color: Colors.grey,
+                              borderRadius: BorderRadius.circular(18),
+                              gradient: const LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: [Color(0xff0B2A66), Color(0xff04163E)],
+                              ),
+                              border: Border.all(
+                                color: data.status.toString() == "debit"
+                                    ? const Color(0xffFF5C5C).withOpacity(.30)
+                                    : const Color(0xff39D98A).withOpacity(.30),
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.blue.withOpacity(.12),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 4),
                                 ),
+                              ],
+                            ),
                             child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Column(
+                              padding: const EdgeInsets.all(14),
+                              child: Row(
                                 children: [
                                   Container(
+                                    height: 48,
+                                    width: 48,
                                     decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.only(
-                                        bottomLeft: Radius.circular(8),
-                                        bottomRight: Radius.circular(8),
+                                      shape: BoxShape.circle,
+                                      color: data.status.toString() == "debit"
+                                          ? const Color(
+                                              0xffFF5C5C,
+                                            ).withOpacity(.15)
+                                          : const Color(
+                                              0xff39D98A,
+                                            ).withOpacity(.15),
+                                      border: Border.all(
+                                        color: data.status.toString() == "debit"
+                                            ? const Color(
+                                                0xffFF5C5C,
+                                              ).withOpacity(.25)
+                                            : const Color(
+                                                0xff39D98A,
+                                              ).withOpacity(.25),
                                       ),
                                     ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 15),
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Container(
-                                            height: 50,
-                                            width: screenWidth,
-                                            child: Row(
-                                              children: [
-                                                // Expanded(
-                                                //   flex: 1,
-                                                //   child: Container(
-                                                //     child: Column(
-                                                //       mainAxisAlignment:
-                                                //           MainAxisAlignment
-                                                //               .center,
-                                                //       crossAxisAlignment:
-                                                //           CrossAxisAlignment
-                                                //               .start,
-                                                //       children: [
-                                                //         data.order != null
-                                                //             ? Text(
-                                                //                 data
-                                                //                     .order!
-                                                //                     .bundle!
-                                                //                     .bundleTitle
-                                                //                     .toString(),
-                                                //                 style:
-                                                //                     TextStyle(
-                                                //                   fontSize:
-                                                //                       13,
-                                                //                   color: Colors
-                                                //                       .grey,
-                                                //                   fontWeight:
-                                                //                       FontWeight
-                                                //                           .w600,
-                                                //                 ),
-                                                //               )
-                                                //             : SizedBox(),
-                                                //       ],
-                                                //     ),
-                                                //   ),
-                                                // ),
+                                    child: Icon(
+                                      data.status.toString() == "debit"
+                                          ? Icons.arrow_upward_rounded
+                                          : Icons.arrow_downward_rounded,
+                                      color: data.status.toString() == "debit"
+                                          ? const Color(0xffFF5C5C)
+                                          : const Color(0xff39D98A),
+                                    ),
+                                  ),
 
-                                                Expanded(
-                                                  flex: 1,
-                                                  child: Container(
-                                                    child: Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Text(
-                                                          data.reseller!
-                                                              .contactName
-                                                              .toString(),
-                                                          style: TextStyle(
-                                                            fontSize: 13,
-                                                            color: Colors.grey,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                                Expanded(
-                                                  flex: 1,
-                                                  child: Container(
-                                                    child: Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: [
-                                                        Text(
-                                                          DateFormat(
-                                                                  "dd-MM-yyyy")
-                                                              .format(DateTime
-                                                                  .parse(data
-                                                                      .createdAt
-                                                                      .toString())),
-                                                          style: TextStyle(
-                                                            fontSize: 12,
-                                                            color: Colors.black,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                                Expanded(
-                                                  flex: 1,
-                                                  child: Container(
-                                                    child: Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: [
-                                                        Text(
-                                                          data.status
-                                                              .toString(),
-                                                          style: TextStyle(
-                                                            fontSize: 12,
-                                                            color: data.status
-                                                                        .toString() ==
-                                                                    "debit"
-                                                                ? Colors.red
-                                                                : Colors.green,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                          ),
-                                                        ),
-                                                        Row(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .center,
-                                                          children: [
-                                                            Text(
-                                                              "${box.read("currency_code")} ",
-                                                              style: TextStyle(
-                                                                fontSize: 10,
-                                                                color: data.status
-                                                                            .toString() ==
-                                                                        "debit"
-                                                                    ? Colors.red
-                                                                    : Colors
-                                                                        .green,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
-                                                              ),
-                                                            ),
-                                                            Text(
-                                                              NumberFormat
-                                                                  .currency(
-                                                                locale: 'en_US',
-                                                                symbol: '',
-                                                                decimalDigits:
-                                                                    2,
-                                                              ).format(
-                                                                double.parse(
-                                                                  data.amount
-                                                                      .toString(),
-                                                                ),
-                                                              ),
-                                                              style: TextStyle(
-                                                                fontSize: 10,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                color: data.status
-                                                                            .toString() ==
-                                                                        "debit"
-                                                                    ? Colors.red
-                                                                    : Colors
-                                                                        .green,
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
+                                  const SizedBox(width: 12),
+
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          data.reseller!.contactName.toString(),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+
+                                        const SizedBox(height: 4),
+
+                                        Text(
+                                          DateFormat("dd-MM-yyyy").format(
+                                            DateTime.parse(
+                                              data.createdAt.toString(),
                                             ),
                                           ),
-                                        ],
-                                      ),
+                                          style: TextStyle(
+                                            color: Colors.white.withOpacity(
+                                              .60,
+                                            ),
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
                                     ),
+                                  ),
+
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 4,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
+                                          color:
+                                              data.status.toString() == "debit"
+                                              ? const Color(
+                                                  0xffFF5C5C,
+                                                ).withOpacity(.12)
+                                              : const Color(
+                                                  0xff39D98A,
+                                                ).withOpacity(.12),
+                                        ),
+                                        child: Text(
+                                          data.status.toString().toUpperCase(),
+                                          style: TextStyle(
+                                            color:
+                                                data.status.toString() ==
+                                                    "debit"
+                                                ? const Color(0xffFF5C5C)
+                                                : const Color(0xff39D98A),
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                      ),
+
+                                      const SizedBox(height: 8),
+
+                                      Text(
+                                        "${box.read("currency_code")} ${NumberFormat.currency(locale: 'en_US', symbol: '', decimalDigits: 2).format(double.parse(data.amount.toString()))}",
+                                        style: TextStyle(
+                                          color:
+                                              data.status.toString() == "debit"
+                                              ? const Color(0xffFF5C5C)
+                                              : const Color(0xff39D98A),
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
                             ),
-                          ),
-                        );
-                      },
-                    );
-                  }
-                })),
+                          );
+                        },
+                      );
+                    }
+                  }),
+                ),
               ],
             ),
           ),
-        ));
+        ),
+      ),
+    );
   }
 }

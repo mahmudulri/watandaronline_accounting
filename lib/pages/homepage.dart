@@ -483,7 +483,7 @@ class _HomepageState extends State<Homepage> {
 
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 4,
+                                crossAxisCount: 3,
 
                                 crossAxisSpacing: 12,
                                 mainAxisSpacing: 12,

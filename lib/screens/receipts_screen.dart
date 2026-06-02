@@ -54,129 +54,142 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
     var screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xff010E2A),
       appBar: AppBar(
-        elevation: 0.0,
-        scrolledUnderElevation: 0.0,
-        backgroundColor: AppColors.backgroundColor,
+        backgroundColor: const Color(0xff010E2A),
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
         centerTitle: true,
+
+        leading: IconButton(
+          onPressed: () => Get.back(),
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: Color(0xffF0B953),
+            size: 20,
+          ),
+        ),
+
         title: Text(
           languagesController.tr("PAYMENT_RECEIPT_REQUEST"),
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+            letterSpacing: .3,
           ),
         ),
       ),
       body: Container(
         height: screenHeight,
         width: screenWidth,
-        decoration: BoxDecoration(color: Color(0xffF1F3FF)),
+
         child: Column(
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15),
+              padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Container(
+                width: screenWidth,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xff0B2A66), Color(0xff04163E)],
+                  ),
+                  border: Border.all(color: Colors.white.withOpacity(.08)),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.grey.withOpacity(0.2),
-                      spreadRadius: 2,
-                      blurRadius: 2,
-                      offset: Offset(0, 0),
+                      color: Colors.blue.withOpacity(.15),
+                      blurRadius: 14,
+                      spreadRadius: 1,
+                      offset: const Offset(0, 6),
                     ),
                   ],
-                  borderRadius: BorderRadius.circular(8),
                 ),
-                width: screenWidth,
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 14,
+                  ),
                   child: Column(
                     children: [
+                      /// ADD RECEIPT BUTTON
                       GestureDetector(
                         onTap: () {
                           Get.toNamed(createpaymentScreen);
                         },
                         child: Container(
-                          height: 50,
+                          height: 54,
                           width: screenWidth,
-                          child: Obx(
-                            () => Container(
-                              decoration: BoxDecoration(
-                                color: Color(0xff04B75D),
-                                borderRadius: BorderRadius.circular(10),
+                          decoration: BoxDecoration(
+                            color: const Color(0xffF0B953),
+                            borderRadius: BorderRadius.circular(16),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xffF0B953).withOpacity(.25),
+                                blurRadius: 12,
+                                offset: const Offset(0, 5),
                               ),
-                              child: Stack(
-                                children: [
-                                  Positioned.fill(
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        gradient: LinearGradient(
-                                          begin: Alignment.topCenter,
-                                          end: Alignment.bottomCenter,
-                                          colors: [
-                                            Colors.white.withOpacity(
-                                              0.3,
-                                            ), // উপরের দিকের হালকা সাদা
-                                            Colors.transparent, // নিচে স্বচ্ছ
-                                          ],
-                                        ),
-                                      ),
-                                      child: Center(
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Icon(
-                                              Icons.add,
-                                              color: Colors.white,
-                                            ),
-                                            SizedBox(width: 10),
-                                            KText(
-                                              text: languagesController.tr(
-                                                "ADD_NEW_RECEIPT",
-                                              ),
-                                              color: Colors.white,
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(
+                                Icons.add_rounded,
+                                color: Color(0xff010E2A),
                               ),
-                            ),
+                              const SizedBox(width: 8),
+                              KText(
+                                text: languagesController.tr("ADD_NEW_RECEIPT"),
+                                color: const Color(0xff010E2A),
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ],
                           ),
                         ),
                       ),
-                      SizedBox(height: 10),
+
+                      const SizedBox(height: 12),
+
+                      /// STATUS DROPDOWN
                       Container(
-                        height: 50,
+                        height: 55,
                         decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(8),
+                          color: Colors.white.withOpacity(.04),
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            width: 1,
-                            color: Colors.grey.shade300,
+                            color: Colors.white.withOpacity(.08),
                           ),
                         ),
                         child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 8),
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
                           child: DropdownButtonHideUnderline(
                             child: DropdownButton<String>(
-                              icon: Icon(
-                                FontAwesomeIcons.chevronDown,
-                                color: Colors.grey,
+                              dropdownColor: const Color(0xff04163E),
+                              icon: Container(
+                                height: 32,
+                                width: 32,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: const Color(
+                                    0xffF0B953,
+                                  ).withOpacity(.15),
+                                ),
+                                child: const Icon(
+                                  FontAwesomeIcons.chevronDown,
+                                  color: Color(0xffF0B953),
+                                  size: 12,
+                                ),
                               ),
                               isDense: true,
                               value: defaultValue,
                               isExpanded: true,
+                              style: const TextStyle(color: Colors.white),
                               items: [
                                 DropdownMenuItem(
                                   value: "",
@@ -184,6 +197,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                     languagesController.tr("ALL"),
                                     style: TextStyle(
                                       fontSize: screenWidth * 0.040,
+                                      color: Colors.white,
                                     ),
                                   ),
                                 ),
@@ -192,7 +206,12 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                 ) {
                                   return DropdownMenuItem(
                                     value: data['value'],
-                                    child: Text(data['title']),
+                                    child: Text(
+                                      data['title'],
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                      ),
+                                    ),
                                   );
                                 }).toList(),
                               ],
@@ -201,39 +220,46 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                           ),
                         ),
                       ),
-                      SizedBox(height: 10),
+
+                      const SizedBox(height: 12),
+
+                      /// SEARCH BOX
                       Container(
-                        height: 50,
+                        height: 55,
                         decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(8),
+                          color: Colors.white.withOpacity(.04),
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            width: 1,
-                            color: Colors.grey.shade300,
+                            color: Colors.white.withOpacity(.08),
                           ),
                         ),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          padding: const EdgeInsets.symmetric(horizontal: 14),
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Icon(
-                                Icons.search_sharp,
-                                color: Colors.grey,
-                                size: screenHeight * 0.040,
+                                Icons.search_rounded,
+                                color: Colors.white.withOpacity(.55),
+                                size: 22,
                               ),
-                              SizedBox(width: 10),
+
+                              const SizedBox(width: 10),
+
                               Expanded(
                                 child: Obx(
                                   () => TextField(
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 15,
+                                    ),
                                     decoration: InputDecoration(
                                       hintText: languagesController.tr(
                                         "SEARCH",
                                       ),
                                       border: InputBorder.none,
                                       hintStyle: TextStyle(
-                                        color: Colors.grey,
-                                        fontSize: screenWidth * 0.040,
+                                        color: Colors.white.withOpacity(.45),
+                                        fontSize: 15,
                                       ),
                                     ),
                                   ),
@@ -248,6 +274,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                 ),
               ),
             ),
+
             SizedBox(height: 10),
             Expanded(
               child: Container(
@@ -279,162 +306,205 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                 onTap: () {
                                   showDialog(
                                     context: context,
+                                    barrierColor: Colors.black.withOpacity(.65),
                                     builder: (context) {
-                                      return AlertDialog(
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            17,
+                                      return Dialog(
+                                        backgroundColor: Colors.transparent,
+                                        insetPadding:
+                                            const EdgeInsets.symmetric(
+                                              horizontal: 18,
+                                              vertical: 20,
+                                            ),
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              24,
+                                            ),
+                                            gradient: const LinearGradient(
+                                              begin: Alignment.topLeft,
+                                              end: Alignment.bottomRight,
+                                              colors: [
+                                                Color(0xff0B2A66),
+                                                Color(0xff04163E),
+                                              ],
+                                            ),
+                                            border: Border.all(
+                                              color: Colors.white.withOpacity(
+                                                .08,
+                                              ),
+                                            ),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: Colors.black.withOpacity(
+                                                  .35,
+                                                ),
+                                                blurRadius: 22,
+                                                offset: const Offset(0, 8),
+                                              ),
+                                            ],
                                           ),
-                                        ),
-                                        insetPadding: EdgeInsets.symmetric(
-                                          horizontal: 20,
-                                        ),
-                                        contentPadding: EdgeInsets.all(0),
-                                        content: PaymentDialog(
-                                          status: data.status,
-                                          paymentmethod:
-                                              data.paymentMethod!.methodName,
-                                          amount: data.amount,
-                                          performedByName: data.performedByName,
-                                          currency: data.currency!.code,
-                                          notes: data.notes,
-                                          date: data.paymentDate.toString(),
-                                          image1: data.paymentImageUrl,
-                                          image2: data.extraImage1Url,
-                                          image3: data.extraImage2Url,
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                              24,
+                                            ),
+                                            child: PaymentDialog(
+                                              status: data.status,
+                                              paymentmethod: data
+                                                  .paymentMethod!
+                                                  .methodName,
+                                              amount: data.amount,
+                                              performedByName:
+                                                  data.performedByName,
+                                              currency: data.currency!.code,
+                                              notes: data.notes,
+                                              date: data.paymentDate.toString(),
+                                              image1: data.paymentImageUrl,
+                                              image2: data.extraImage1Url,
+                                              image3: data.extraImage2Url,
+                                            ),
+                                          ),
                                         ),
                                       );
                                     },
                                   );
                                 },
                                 child: Container(
-                                  height: 220,
+                                  height: 270,
                                   width: screenWidth,
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
+                                    borderRadius: BorderRadius.circular(22),
+                                    gradient: const LinearGradient(
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                      colors: [
+                                        Color(0xff0B2A66),
+                                        Color(0xff04163E),
+                                      ],
+                                    ),
                                     border: Border.all(
                                       width: 1,
                                       color: data.status.toString() == "pending"
-                                          ? Color(0xffFFC107)
+                                          ? const Color(
+                                              0xffF0B953,
+                                            ).withOpacity(.35)
                                           : data.status.toString() ==
                                                 "completed"
-                                          ? Colors.green
-                                          : Color(0xffFF4842),
+                                          ? const Color(
+                                              0xff39D98A,
+                                            ).withOpacity(.35)
+                                          : const Color(
+                                              0xffFF5C5C,
+                                            ).withOpacity(.35),
                                     ),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.blue.withOpacity(.15),
+                                        blurRadius: 14,
+                                        offset: const Offset(0, 6),
+                                      ),
+                                    ],
                                   ),
                                   child: Column(
                                     children: [
-                                      Expanded(
-                                        flex: 1,
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                            color:
-                                                data.status.toString() ==
-                                                    "pending"
-                                                ? Color(
-                                                    0xffFFC107,
-                                                  ).withOpacity(0.12)
-                                                : data.status.toString() ==
-                                                      "completed"
-                                                ? Colors.green.withOpacity(0.12)
-                                                : Color(
-                                                    0xffFF4842,
-                                                  ).withOpacity(0.4),
-                                            borderRadius: BorderRadius.only(
-                                              topRight: Radius.circular(10),
-                                              topLeft: Radius.circular(10),
-                                            ),
+                                      Container(
+                                        height: 48,
+                                        decoration: BoxDecoration(
+                                          color:
+                                              data.status.toString() ==
+                                                  "pending"
+                                              ? const Color(
+                                                  0xffF0B953,
+                                                ).withOpacity(.12)
+                                              : data.status.toString() ==
+                                                    "completed"
+                                              ? const Color(
+                                                  0xff39D98A,
+                                                ).withOpacity(.12)
+                                              : const Color(
+                                                  0xffFF5C5C,
+                                                ).withOpacity(.12),
+                                          borderRadius: const BorderRadius.only(
+                                            topRight: Radius.circular(21),
+                                            topLeft: Radius.circular(21),
                                           ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 8,
-                                            ),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  languagesController.tr(
-                                                    "AMOUNT",
-                                                  ),
-                                                  style: TextStyle(
-                                                    fontWeight: FontWeight.w700,
-                                                  ),
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 12,
+                                          ),
+                                          child: Row(
+                                            children: [
+                                              Text(
+                                                languagesController.tr(
+                                                  "AMOUNT",
                                                 ),
-                                                Spacer(),
-                                                Text(
-                                                  data.amount.toString(),
-                                                  style: TextStyle(
-                                                    fontWeight: FontWeight.w700,
-                                                  ),
+                                                style: const TextStyle(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.w700,
                                                 ),
-                                                SizedBox(width: 4),
-                                                Text(
-                                                  data.currency!.symbol
-                                                      .toString(),
-                                                  style: TextStyle(
-                                                    fontWeight: FontWeight.w700,
-                                                  ),
+                                              ),
+                                              const Spacer(),
+                                              Text(
+                                                data.amount.toString(),
+                                                style: const TextStyle(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.w800,
                                                 ),
-                                              ],
-                                            ),
+                                              ),
+                                              const SizedBox(width: 4),
+                                              Text(
+                                                data.currency!.symbol
+                                                    .toString(),
+                                                style: const TextStyle(
+                                                  color: Color(0xffF0B953),
+                                                  fontWeight: FontWeight.w800,
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ),
                                       ),
+
                                       Expanded(
                                         flex: 4,
                                         child: Padding(
                                           padding: const EdgeInsets.symmetric(
-                                            horizontal: 8,
+                                            horizontal: 12,
+                                            vertical: 8,
                                           ),
                                           child: Column(
                                             children: [
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    languagesController.tr(
-                                                      "PAYMENT_METHOD",
-                                                    ),
-                                                  ),
-                                                  Text(
-                                                    data
-                                                        .paymentMethod!
-                                                        .methodName
-                                                        .toString(),
-                                                  ),
-                                                ],
+                                              _premiumPaymentRow(
+                                                title: languagesController.tr(
+                                                  "PAYMENT_METHOD",
+                                                ),
+                                                value: data
+                                                    .paymentMethod!
+                                                    .methodName
+                                                    .toString(),
+                                              ),
+                                              _premiumPaymentRow(
+                                                title: languagesController.tr(
+                                                  "PERFORMED_BY",
+                                                ),
+                                                value: data.performedByName
+                                                    .toString(),
                                               ),
                                               Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    languagesController.tr(
-                                                      "PERFORMED_BY",
-                                                    ),
-                                                  ),
-                                                  Text(
-                                                    data.performedByName
-                                                        .toString(),
-                                                  ),
-                                                ],
-                                              ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
                                                 children: [
                                                   Text(
                                                     languagesController.tr(
                                                       "NOTES",
                                                     ),
+                                                    style: TextStyle(
+                                                      color: Colors.white
+                                                          .withOpacity(.65),
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
                                                   ),
-                                                  SizedBox(width: 100),
+                                                  const SizedBox(width: 12),
                                                   Expanded(
                                                     child: Text(
                                                       data.notes.toString(),
@@ -443,246 +513,151 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                                           TextOverflow.ellipsis,
                                                       textAlign:
                                                           TextAlign.right,
+                                                      style: const TextStyle(
+                                                        color: Colors.white,
+                                                        fontSize: 12,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
                                                     ),
                                                   ),
                                                 ],
                                               ),
+                                              const SizedBox(height: 5),
                                               Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
                                                 children: [
                                                   Text(
                                                     languagesController.tr(
                                                       "STATUS",
                                                     ),
+                                                    style: TextStyle(
+                                                      color: Colors.white
+                                                          .withOpacity(.65),
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
                                                   ),
+                                                  const Spacer(),
                                                   Container(
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 10,
+                                                          vertical: 4,
+                                                        ),
                                                     decoration: BoxDecoration(
                                                       borderRadius:
                                                           BorderRadius.circular(
-                                                            8,
+                                                            10,
                                                           ),
                                                       color:
                                                           data.status
                                                                   .toString() ==
                                                               "pending"
-                                                          ? Colors.grey
+                                                          ? const Color(
+                                                              0xffF0B953,
+                                                            ).withOpacity(.14)
                                                           : data.status
                                                                     .toString() ==
                                                                 "completed"
-                                                          ? Colors.green
-                                                          : Color(
-                                                              0xffFF4842,
-                                                            ).withOpacity(0.4),
-                                                    ),
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.symmetric(
-                                                            horizontal: 5,
-                                                            vertical: 2,
-                                                          ),
-                                                      child: Text(
-                                                        data.status.toString(),
-                                                        style: TextStyle(
-                                                          color:
-                                                              data.status
+                                                          ? const Color(
+                                                              0xff39D98A,
+                                                            ).withOpacity(.14)
+                                                          : const Color(
+                                                              0xffFF5C5C,
+                                                            ).withOpacity(.14),
+                                                      border: Border.all(
+                                                        color:
+                                                            data.status
+                                                                    .toString() ==
+                                                                "pending"
+                                                            ? const Color(
+                                                                0xffF0B953,
+                                                              ).withOpacity(.25)
+                                                            : data.status
                                                                       .toString() ==
-                                                                  "pending"
-                                                              ? Colors.white
-                                                              : data.status
-                                                                        .toString() ==
-                                                                    "completed"
-                                                              ? Colors.white
-                                                              : Colors.white,
-                                                          fontSize: 12,
-                                                        ),
+                                                                  "completed"
+                                                            ? const Color(
+                                                                0xff39D98A,
+                                                              ).withOpacity(.25)
+                                                            : const Color(
+                                                                0xffFF5C5C,
+                                                              ).withOpacity(
+                                                                .25,
+                                                              ),
+                                                      ),
+                                                    ),
+                                                    child: Text(
+                                                      data.status.toString(),
+                                                      style: TextStyle(
+                                                        color:
+                                                            data.status
+                                                                    .toString() ==
+                                                                "pending"
+                                                            ? const Color(
+                                                                0xffF0B953,
+                                                              )
+                                                            : data.status
+                                                                      .toString() ==
+                                                                  "completed"
+                                                            ? const Color(
+                                                                0xff39D98A,
+                                                              )
+                                                            : const Color(
+                                                                0xffFF5C5C,
+                                                              ),
+                                                        fontSize: 11,
+                                                        fontWeight:
+                                                            FontWeight.w800,
                                                       ),
                                                     ),
                                                   ),
                                                 ],
                                               ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    languagesController.tr(
-                                                      "DATE",
-                                                    ),
-                                                  ),
-                                                  Text(
-                                                    DateFormat(
-                                                      'dd MMM yyyy',
-                                                    ).format(
+                                              const SizedBox(height: 5),
+                                              _premiumPaymentRow(
+                                                title: languagesController.tr(
+                                                  "DATE",
+                                                ),
+                                                value: DateFormat('dd MMM yyyy')
+                                                    .format(
                                                       DateTime.parse(
                                                         data.paymentDate
                                                             .toString(),
                                                       ),
                                                     ),
-                                                    style: TextStyle(
-                                                      fontSize: 13,
-                                                    ),
-                                                  ),
-                                                ],
                                               ),
                                             ],
                                           ),
                                         ),
                                       ),
+
                                       Expanded(
                                         flex: 2,
-                                        child: Container(
-                                          width: screenWidth,
-                                          // color: Colors.green,
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 8.0,
-                                            ),
-                                            child: ListView(
-                                              scrollDirection: Axis.horizontal,
-                                              children: [
-                                                Container(
-                                                  width: 120,
-                                                  height: 100,
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.grey.shade300,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                  ),
-                                                  child: ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                    child:
-                                                        (data.paymentImageUrl ==
-                                                                null ||
-                                                            data.paymentImageUrl
-                                                                .toString()
-                                                                .isEmpty)
-                                                        ? Image.asset(
-                                                            'assets/icons/no_image.png', // ✅ your local image
-                                                            fit: BoxFit.contain,
-                                                          )
-                                                        : Image.network(
-                                                            data.paymentImageUrl
-                                                                .toString(),
-                                                            fit: BoxFit.contain,
-                                                            errorBuilder:
-                                                                (
-                                                                  context,
-                                                                  error,
-                                                                  stackTrace,
-                                                                ) {
-                                                                  return Image.asset(
-                                                                    'assets/icons/no_image.png', // ✅ fallback asset image
-                                                                    fit: BoxFit
-                                                                        .contain,
-                                                                  );
-                                                                },
-                                                          ),
-                                                  ),
-                                                ),
-                                                SizedBox(width: 5),
-                                                Container(
-                                                  width: 120,
-                                                  height: 100,
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.grey.shade300,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                  ),
-                                                  child: ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                    child:
-                                                        (data.paymentImageUrl ==
-                                                                null ||
-                                                            data.extraImage1Url
-                                                                .toString()
-                                                                .isEmpty)
-                                                        ? Image.asset(
-                                                            'assets/icons/no_image.png', // ✅ your local image
-                                                            fit: BoxFit.contain,
-                                                          )
-                                                        : Image.network(
-                                                            data.extraImage1Url
-                                                                .toString(),
-                                                            fit: BoxFit.contain,
-                                                            errorBuilder:
-                                                                (
-                                                                  context,
-                                                                  error,
-                                                                  stackTrace,
-                                                                ) {
-                                                                  return Image.asset(
-                                                                    'assets/icons/no_image.png', // ✅ fallback asset image
-                                                                    fit: BoxFit
-                                                                        .contain,
-                                                                  );
-                                                                },
-                                                          ),
-                                                  ),
-                                                ),
-                                                SizedBox(width: 5),
-                                                Container(
-                                                  width: 120,
-                                                  height: 100,
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.grey.shade300,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                  ),
-                                                  child: ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                    child:
-                                                        (data.paymentImageUrl ==
-                                                                null ||
-                                                            data.extraImage2Url
-                                                                .toString()
-                                                                .isEmpty)
-                                                        ? Image.asset(
-                                                            'assets/icons/no_image.png', // ✅ your local image
-                                                            fit: BoxFit.contain,
-                                                          )
-                                                        : Image.network(
-                                                            data.extraImage2Url
-                                                                .toString(),
-                                                            fit: BoxFit.contain,
-                                                            errorBuilder:
-                                                                (
-                                                                  context,
-                                                                  error,
-                                                                  stackTrace,
-                                                                ) {
-                                                                  return Image.asset(
-                                                                    'assets/icons/no_image.png', // ✅ fallback asset image
-                                                                    fit: BoxFit
-                                                                        .contain,
-                                                                  );
-                                                                },
-                                                          ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 8,
+                                          ),
+                                          child: ListView(
+                                            scrollDirection: Axis.horizontal,
+                                            children: [
+                                              _premiumReceiptImage(
+                                                imageUrl: data.paymentImageUrl,
+                                              ),
+                                              const SizedBox(width: 6),
+                                              _premiumReceiptImage(
+                                                imageUrl: data.extraImage1Url,
+                                              ),
+                                              const SizedBox(width: 6),
+                                              _premiumReceiptImage(
+                                                imageUrl: data.extraImage2Url,
+                                              ),
+                                            ],
                                           ),
                                         ),
                                       ),
-                                      SizedBox(height: 5),
+
+                                      const SizedBox(height: 6),
                                     ],
                                   ),
                                 ),
@@ -1056,4 +1031,67 @@ class PaymentDialog extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _premiumPaymentRow({required String title, required String value}) {
+  return Padding(
+    padding: const EdgeInsets.only(bottom: 6),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          title,
+          style: TextStyle(
+            color: Colors.white.withOpacity(.65),
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+
+        SizedBox(
+          width: 140,
+          child: Text(
+            value,
+            textAlign: TextAlign.right,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _premiumReceiptImage({required dynamic imageUrl}) {
+  final String url = imageUrl?.toString() ?? '';
+
+  return Container(
+    width: 120,
+    height: 90,
+    decoration: BoxDecoration(
+      color: Colors.white.withOpacity(.05),
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: Colors.white.withOpacity(.08)),
+    ),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(14),
+      child: url.isEmpty
+          ? Image.asset('assets/icons/no_image.png', fit: BoxFit.contain)
+          : Image.network(
+              url,
+              fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) {
+                return Image.asset(
+                  'assets/icons/no_image.png',
+                  fit: BoxFit.contain,
+                );
+              },
+            ),
+    ),
+  );
 }

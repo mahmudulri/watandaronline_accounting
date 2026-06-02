@@ -6,6 +6,7 @@ class AuthTextField extends StatelessWidget {
   String? hintText;
   int? length;
   Color? hintColor;
+  Color? txtColor;
   final TextEditingController? controller;
   AuthTextField({
     super.key,
@@ -13,6 +14,7 @@ class AuthTextField extends StatelessWidget {
     this.controller,
     this.length,
     this.hintColor,
+    this.txtColor,
   });
 
   final _formKey = GlobalKey<FormState>();
@@ -33,6 +35,7 @@ class AuthTextField extends StatelessWidget {
         child: Center(
           child: TextField(
             maxLength: length,
+            style: TextStyle(color: txtColor ?? null),
 
             controller: controller,
             decoration: InputDecoration(

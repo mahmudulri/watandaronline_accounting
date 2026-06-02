@@ -96,43 +96,107 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.blue, // Optional: makes status bar transparent
-    ));
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.blue, // Optional: makes status bar transparent
+      ),
+    );
 
     return Scaffold(
-      backgroundColor: Colors.blue,
-      // backgroundColor: Color(0xffD2D2D2),
-      body: Center(
-        child: GestureDetector(
-          onTap: () {},
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                "WELCOME TO",
-                style: GoogleFonts.bebasNeue(
-                  // color: Color(0xff46558A),
-                  color: Colors.white,
-                  fontSize: 28,
-                  fontWeight: FontWeight.w500,
+      backgroundColor: const Color(0xff010E2A),
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xff010E2A), Color(0xff04163E), Color(0xff010E2A)],
+          ),
+        ),
+        child: Center(
+          child: GestureDetector(
+            onTap: () {},
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  height: 110,
+                  width: 110,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withOpacity(.04),
+                    border: Border.all(
+                      color: const Color(0xffF0B953).withOpacity(.30),
+                      width: 2,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xffF0B953).withOpacity(.15),
+                        blurRadius: 20,
+                        spreadRadius: 2,
+                      ),
+                    ],
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+                    child: Image.asset("assets/icons/logo.png"),
+                  ),
                 ),
-              ),
-              Text(
-                "Watandaronline",
-                style: GoogleFonts.bebasNeue(
-                  // color: Color(0xff46558A),
-                  color: Colors.white,
-                  fontSize: 28,
+
+                const SizedBox(height: 25),
+
+                Text(
+                  "WELCOME TO",
+                  style: GoogleFonts.bebasNeue(
+                    color: const Color(0xffF0B953),
+                    fontSize: 30,
+                    letterSpacing: 3,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-              ),
-              Lottie.asset(
-                'assets/loties/loading-01.json',
-                height: 200,
-                width: 200,
-                fit: BoxFit.fill,
-              ),
-            ],
+
+                Text(
+                  "Watandaronline",
+                  style: GoogleFonts.bebasNeue(
+                    color: Colors.white,
+                    fontSize: 42,
+                    letterSpacing: 1.5,
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                Text(
+                  "Fast • Secure • Reliable",
+                  style: TextStyle(
+                    color: Colors.white.withOpacity(.65),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+
+                const SizedBox(height: 30),
+
+                Lottie.asset(
+                  'assets/loties/loading-01.json',
+                  height: 140,
+                  width: 140,
+                  fit: BoxFit.contain,
+                ),
+
+                const SizedBox(height: 10),
+
+                Text(
+                  "Loading...",
+                  style: TextStyle(
+                    color: Colors.white.withOpacity(.60),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
