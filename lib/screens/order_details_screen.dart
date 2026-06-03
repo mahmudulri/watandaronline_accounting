@@ -317,7 +317,7 @@ class _OrderDetailsScreenState extends State<DOrderDetailsScreen> {
                                         style: TextStyle(color: Colors.red),
                                       ),
                                     ),
-                                    SizedBox(height: 3),
+
                                     dotline(),
                                     SizedBox(height: 5),
                                     // Row(

@@ -308,11 +308,10 @@ class _HomepageState extends State<Homepage> {
               GestureDetector(
                 onTap: () {
                   if (countryListController.finalCountryList.isNotEmpty) {
-                    // Find the country where the name is "Afghanistan"
                     var afghanistan = countryListController.finalCountryList
                         .firstWhere(
                           (country) => country['country_name'] == "Afghanistan",
-                          orElse: () => null, // Return null if not found
+                          orElse: () => null,
                         );
 
                     if (afghanistan != null) {
@@ -329,138 +328,68 @@ class _HomepageState extends State<Homepage> {
                   Get.toNamed(customrechargescreen);
                 },
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(30),
-                    child: Container(
-                      height: 50,
-                      width: screenWidth,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Container(
+                    height: 50,
+                    width: screenWidth,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      color: Colors.white.withOpacity(.06),
 
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(30),
-
-                        gradient: const LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-
-                          colors: [
-                            Color(0xff0B2A66),
-                            Color(0xff02153A),
-                            Color(0xff04163E),
-                          ],
-                        ),
-
-                        border: Border.all(
-                          color: Colors.white.withOpacity(.10),
-                          width: 1,
-                        ),
-
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.blue.withOpacity(.30),
-                            blurRadius: 16,
-                            spreadRadius: 1,
-                            offset: const Offset(0, 7),
-                          ),
-                        ],
+                      /// slim gold 3D light border
+                      border: Border.all(
+                        color: const Color(0xffE8C355).withOpacity(.38),
+                        width: 1,
                       ),
 
-                      child: Stack(
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xffE8C355).withOpacity(.10),
+                          blurRadius: 10,
+                          spreadRadius: .2,
+                          offset: const Offset(0, 2),
+                        ),
+                        BoxShadow(
+                          color: Colors.black.withOpacity(.18),
+                          blurRadius: 8,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+
+                        /// inner top light for 3D feel
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            const Color(0xffF5D87A).withOpacity(.08),
+                            Colors.white.withOpacity(.02),
+                            Colors.black.withOpacity(.03),
+                          ],
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          /// TOP LIGHT EFFECT
-                          Positioned(
-                            top: -25,
-                            left: -15,
-
-                            child: Container(
-                              height: 90,
-                              width: 90,
-
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-
-                                color: Colors.white.withOpacity(.08),
-                              ),
-                            ),
+                          Icon(
+                            Icons.flash_on_rounded,
+                            color: const Color(0xffE8C355).withOpacity(.75),
+                            size: 20,
                           ),
 
-                          /// BOTTOM RIGHT LIGHT
-                          Positioned(
-                            bottom: -30,
-                            right: -20,
+                          const SizedBox(width: 10),
 
-                            child: Container(
-                              height: 100,
-                              width: 100,
-
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-
-                                color: Colors.blue.withOpacity(.10),
+                          Obx(
+                            () => Text(
+                              languagesController.tr("DIRECT_RECHARGE"),
+                              style: TextStyle(
+                                color: Colors.white.withOpacity(.82),
+                                fontWeight: FontWeight.w500,
+                                fontSize: 14,
                               ),
-                            ),
-                          ),
-
-                          /// SHINE OVERLAY
-                          Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(30),
-
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-
-                                colors: [
-                                  Colors.white.withOpacity(.08),
-                                  Colors.transparent,
-                                  Colors.black.withOpacity(.08),
-                                ],
-                              ),
-                            ),
-                          ),
-
-                          /// BUTTON CONTENT
-                          Center(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-
-                              children: [
-                                Container(
-                                  height: 38,
-                                  width: 38,
-
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-
-                                    color: Colors.white.withOpacity(.12),
-
-                                    border: Border.all(
-                                      color: Colors.white.withOpacity(.10),
-                                    ),
-                                  ),
-
-                                  child: const Icon(
-                                    Icons.flash_on_rounded,
-                                    color: Colors.white,
-                                    size: 22,
-                                  ),
-                                ),
-
-                                const SizedBox(width: 12),
-
-                                Obx(
-                                  () => Text(
-                                    languagesController.tr("DIRECT_RECHARGE"),
-
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 17,
-                                      letterSpacing: .4,
-                                    ),
-                                  ),
-                                ),
-                              ],
                             ),
                           ),
                         ],
@@ -469,59 +398,78 @@ class _HomepageState extends State<Homepage> {
                   ),
                 ),
               ),
-
               SizedBox(height: 5),
               Obx(
                 () => categorisListController.isLoading.value == false
                     ? Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
                         child: GridView.builder(
                           shrinkWrap: true,
-
                           physics: const NeverScrollableScrollPhysics(),
-
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 3,
-
-                                crossAxisSpacing: 12,
-                                mainAxisSpacing: 12,
-
-                                childAspectRatio: .80,
+                                crossAxisSpacing: 10,
+                                mainAxisSpacing: 10,
+                                childAspectRatio: .90,
                               ),
-
                           itemCount:
                               categorisListController.finalArrayCatList.length,
-
                           itemBuilder: (context, index) {
                             final data = categorisListController
                                 .finalArrayCatList[index];
 
+                            final List<List<Color>> cardGradients = [
+                              [
+                                Color(0xff3B1A8C),
+                                Color(0xff2A0D6B),
+                                Color(0xff1E0850),
+                              ],
+                              [
+                                Color(0xff0D4A5C),
+                                Color(0xff082F3B),
+                                Color(0xff051E26),
+                              ],
+                              [
+                                Color(0xff0C4A28),
+                                Color(0xff072D18),
+                                Color(0xff041A0E),
+                              ],
+                              [Color(0xff0A3D4A), Color(0xff062530)],
+                              [
+                                Color(0xff3D2800),
+                                Color(0xff261800),
+                                Color(0xff150D00),
+                              ],
+                              [Color(0xff1A1060), Color(0xff0F0940)],
+                              [Color(0xff083840), Color(0xff042228)],
+                              [Color(0xff0A3D55), Color(0xff052433)],
+                              [Color(0xff0C4028), Color(0xff072818)],
+                            ];
+
+                            final gradientColors =
+                                cardGradients[index % cardGradients.length];
+
+                            final bool isNonSocial =
+                                data["type"] == "nonsocial";
+
                             return GestureDetector(
                               onTap: () {
                                 serviceController.reserveDigit.clear();
-
                                 bundleController.finalList.clear();
 
                                 box.write(
                                   "maxlength",
                                   data["phoneNumberLength"],
                                 );
-
                                 box.write("validity_type", "");
-
                                 box.write("company_id", "");
-
                                 box.write("search_tag", "");
-
                                 box.write("country_id", data["countryId"]);
-
                                 box.write(
                                   "service_category_id",
                                   data["categoryId"],
                                 );
-
                                 box.write("catName", data["categoryName"]);
 
                                 bundleController.initialpage = 1;
@@ -530,125 +478,142 @@ class _HomepageState extends State<Homepage> {
                                   Get.toNamed(socialrechargescreen);
                                 } else {
                                   box.write("catName", data["categoryName"]);
-
                                   box.write(
                                     "flagimageurl",
                                     data["countryImage"],
                                   );
-
                                   Get.toNamed(rechargescreen);
                                 }
                               },
-
                               child: Container(
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(24),
-
-                                  gradient: const LinearGradient(
+                                  borderRadius: BorderRadius.circular(18),
+                                  gradient: LinearGradient(
                                     begin: Alignment.topLeft,
                                     end: Alignment.bottomRight,
-
-                                    colors: [
-                                      Color(0xff0B2A66),
-                                      Color(0xff04163E),
-                                    ],
+                                    colors: gradientColors,
                                   ),
-
                                   border: Border.all(
                                     color: Colors.white.withOpacity(.08),
                                     width: 1,
                                   ),
-
                                   boxShadow: [
                                     BoxShadow(
-                                      color: Colors.blue.withOpacity(.20),
-
-                                      blurRadius: 12,
-                                      spreadRadius: 1,
-
-                                      offset: const Offset(0, 5),
+                                      color: gradientColors.first.withOpacity(
+                                        .45,
+                                      ),
+                                      blurRadius: 18,
+                                      spreadRadius: 0,
+                                      offset: const Offset(0, 4),
                                     ),
                                   ],
                                 ),
-
                                 child: Padding(
-                                  padding: const EdgeInsets.all(10),
-
+                                  padding: const EdgeInsets.fromLTRB(
+                                    8,
+                                    10,
+                                    8,
+                                    10,
+                                  ),
                                   child: Column(
                                     children: [
-                                      /// TOP ICON
+                                      /// IMAGE PART - fixed area
                                       Expanded(
-                                        flex: 3,
-
+                                        flex: 5,
                                         child: Center(
-                                          child: Container(
-                                            height: 50,
-                                            width: 50,
-
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(15),
-
-                                              gradient: LinearGradient(
-                                                colors: [
-                                                  Colors.white.withOpacity(.08),
-
-                                                  Colors.white.withOpacity(.03),
-                                                ],
-                                              ),
-
-                                              border: Border.all(
-                                                color: Colors.white.withOpacity(
-                                                  .08,
-                                                ),
-                                              ),
-                                            ),
-
-                                            child: Padding(
-                                              padding: const EdgeInsets.all(6),
-
-                                              child: ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(18),
-
-                                                child:
-                                                    data["type"] == "nonsocial"
-                                                    ? Image.network(
-                                                        data["countryImage"],
-
-                                                        fit: BoxFit.cover,
-                                                      )
-                                                    : Image.asset(
-                                                        imageList[index],
-
-                                                        fit: BoxFit.contain,
+                                          child: isNonSocial
+                                              ? Container(
+                                                  height: 48,
+                                                  width: 48,
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    border: Border.all(
+                                                      color: Colors.white
+                                                          .withOpacity(.22),
+                                                      width: 2.5,
+                                                    ),
+                                                    boxShadow: [
+                                                      BoxShadow(
+                                                        color: Colors.black
+                                                            .withOpacity(.35),
+                                                        blurRadius: 12,
+                                                        offset: const Offset(
+                                                          0,
+                                                          2,
+                                                        ),
                                                       ),
+                                                    ],
+                                                  ),
+                                                  child: ClipOval(
+                                                    child: Image.network(
+                                                      data["countryImage"],
+                                                      fit: BoxFit.cover,
+                                                    ),
+                                                  ),
+                                                )
+                                              : Container(
+                                                  height: 48,
+                                                  width: 48,
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color: Colors.white
+                                                        .withOpacity(.08),
+                                                  ),
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                          10,
+                                                        ),
+                                                    child: Image.asset(
+                                                      imageList[index],
+                                                      fit: BoxFit.contain,
+                                                    ),
+                                                  ),
+                                                ),
+                                        ),
+                                      ),
+
+                                      /// NAME PART - fixed area
+                                      Expanded(
+                                        flex: 4,
+                                        child: Center(
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 2,
+                                            ),
+                                            child: Text(
+                                              data["categoryName"].toString(),
+                                              textAlign: TextAlign.center,
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 13,
+                                                height: 1.20,
+                                                fontWeight: FontWeight.w700,
                                               ),
                                             ),
                                           ),
                                         ),
                                       ),
 
-                                      /// TITLE
-                                      Expanded(
-                                        flex: 2,
-
+                                      /// UNDERLINE PART - fixed area
+                                      SizedBox(
+                                        height: 10,
                                         child: Center(
-                                          child: Text(
-                                            data["categoryName"],
-
-                                            textAlign: TextAlign.center,
-
-                                            maxLines: 2,
-
-                                            overflow: TextOverflow.ellipsis,
-
-                                            style: const TextStyle(
-                                              color: Colors.white,
-
-                                              fontSize: 10,
-
-                                              fontWeight: FontWeight.w600,
+                                          child: Container(
+                                            height: 2,
+                                            width: 30,
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(2),
+                                              gradient: const LinearGradient(
+                                                colors: [
+                                                  Colors.transparent,
+                                                  Color(0xffE8C355),
+                                                  Colors.transparent,
+                                                ],
+                                              ),
                                             ),
                                           ),
                                         ),
@@ -666,6 +631,7 @@ class _HomepageState extends State<Homepage> {
                       ),
               ),
               SizedBox(height: 10),
+
               Container(
                 height: 100,
                 width: screenWidth,

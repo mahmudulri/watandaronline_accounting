@@ -161,28 +161,60 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
 
                     Get.toNamed(newservicescreen);
                   },
-
                   child: Container(
                     height: 60,
                     width: 60,
-
+                    padding: const EdgeInsets.all(2),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
 
+                      /// gold outer border glow
                       gradient: const LinearGradient(
-                        colors: [Color(0xff1E5EFF), Color(0xff0A2F7A)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Color(0xffF5D87A),
+                          Color(0xffE8C355),
+                          Color(0xffC9A227),
+                        ],
                       ),
 
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.blue.withOpacity(.35),
+                          color: const Color(0xffE8C355).withOpacity(.35),
                           blurRadius: 14,
-                          spreadRadius: 1,
+                          spreadRadius: .5,
+                          offset: const Offset(0, 4),
                         ),
                       ],
                     ),
 
-                    child: const Icon(Icons.add, color: Colors.white, size: 34),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+
+                        /// original blue inside
+                        gradient: const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Color(0xff1E5EFF), Color(0xff0A2F7A)],
+                        ),
+
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(.18),
+                            blurRadius: 8,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+
+                      child: const Icon(
+                        Icons.add,
+                        color: Colors.white,
+                        size: 34,
+                      ),
+                    ),
                   ),
                 ),
 

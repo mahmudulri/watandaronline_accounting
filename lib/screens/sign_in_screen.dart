@@ -348,7 +348,10 @@ class _SignInScreenState extends State<SignInScreen> {
                         ),
                       ),
                       SizedBox(width: 10),
-                      Text(languagesController.tr("NEED_HELP")),
+                      Text(
+                        languagesController.tr("NEED_HELP"),
+                        style: TextStyle(color: Colors.white),
+                      ),
                     ],
                   ),
                   SizedBox(height: 30),

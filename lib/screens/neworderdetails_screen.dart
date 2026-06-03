@@ -248,20 +248,6 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                                   children: [
                                     Row(
                                       children: [
-                                        Container(
-                                          height: 35,
-                                          width: 35,
-                                          decoration: BoxDecoration(
-                                            image: DecorationImage(
-                                              fit: BoxFit.fill,
-                                              image: NetworkImage(
-                                                widget.companyLogo.toString(),
-                                              ),
-                                            ),
-                                            shape: BoxShape.circle,
-                                          ),
-                                        ),
-                                        SizedBox(width: 10),
                                         Text(
                                           widget.bundleTitle.toString(),
                                           style: TextStyle(
@@ -271,74 +257,62 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                                           ),
                                         ),
                                         Spacer(),
-                                        Visibility(
-                                          visible:
-                                              widget.validityType.toString() !=
-                                              "",
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              // Text(
-                                              //   languagesController
-                                              //       .tr("VALIDITY_TYPE"),
-                                              //   style: TextStyle(
-                                              //     fontSize: 14,
-                                              //     color: Colors.black,
-                                              //   ),
-                                              // ),
-                                              Text(
-                                                widget.validityType
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              widget.validityType.toString() ==
+                                                      "yearly"
+                                                  ? languagesController.tr(
+                                                      "YEARLY",
+                                                    )
+                                                  : widget.validityType
                                                             .toString() ==
-                                                        "yearly"
-                                                    ? languagesController.tr(
-                                                        "YEARLY",
-                                                      )
-                                                    : widget.validityType
-                                                              .toString() ==
-                                                          "unlimited"
-                                                    ? languagesController.tr(
-                                                        "UNLIMITED",
-                                                      )
-                                                    : widget.validityType
-                                                              .toString() ==
-                                                          "monthly"
-                                                    ? languagesController.tr(
-                                                        "MONTHLY",
-                                                      )
-                                                    : widget.validityType
-                                                              .toString() ==
-                                                          "weekly"
-                                                    ? languagesController.tr(
-                                                        "WEEKLY",
-                                                      )
-                                                    : widget.validityType
-                                                              .toString() ==
-                                                          "daily"
-                                                    ? languagesController.tr(
-                                                        "DAILY",
-                                                      )
-                                                    : widget.validityType
-                                                              .toString() ==
-                                                          "hourly"
-                                                    ? languagesController.tr(
-                                                        "HOURLY",
-                                                      )
-                                                    : widget.validityType
-                                                              .toString() ==
-                                                          "nightly"
-                                                    ? languagesController.tr(
-                                                        "NIGHTLY",
-                                                      )
-                                                    : "",
-                                                style: TextStyle(
-                                                  fontWeight: FontWeight.w500,
-                                                  fontSize: 14,
-                                                  color: Colors.black,
-                                                ),
+                                                        "unlimited"
+                                                  ? languagesController.tr(
+                                                      "UNLIMITED",
+                                                    )
+                                                  : widget.validityType
+                                                            .toString() ==
+                                                        "monthly"
+                                                  ? languagesController.tr(
+                                                      "MONTHLY",
+                                                    )
+                                                  : widget.validityType
+                                                            .toString() ==
+                                                        "weekly"
+                                                  ? languagesController.tr(
+                                                      "WEEKLY",
+                                                    )
+                                                  : widget.validityType
+                                                            .toString() ==
+                                                        "daily"
+                                                  ? languagesController.tr(
+                                                      "DAILY",
+                                                    )
+                                                  : widget.validityType
+                                                            .toString() ==
+                                                        "hourly"
+                                                  ? languagesController.tr(
+                                                      "HOURLY",
+                                                    )
+                                                  : widget.validityType
+                                                            .toString() ==
+                                                        "nightly"
+                                                  ? languagesController.tr(
+                                                      "NIGHTLY",
+                                                    )
+                                                  : languagesController.tr(
+                                                      "CREDIT",
+                                                    ),
+                                              style: TextStyle(
+                                                fontWeight: FontWeight.w500,
+                                                fontSize: 14,
+                                                color: Colors.black,
                                               ),
-                                            ],
-                                          ),
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),

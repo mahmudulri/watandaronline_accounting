@@ -148,54 +148,50 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
               child: Column(
                 children: [
                   Container(
-                    height: 60,
+                    height: 55,
                     width: screenWidth,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(30),
-                      gradient: LinearGradient(
-                        colors: [Color(0xff0B2A66), Color(0xff061B49)],
-                      ),
+                      borderRadius: BorderRadius.circular(12),
+                      color: Color(0xff0A245F),
                       border: Border.all(
-                        color: Colors.blueAccent.withOpacity(.4),
+                        color: Colors.white.withOpacity(0.10),
                         width: 1,
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.blue.withOpacity(.25),
-                          blurRadius: 15,
-                          spreadRadius: 1,
-                          offset: Offset(0, 6),
-                        ),
-                      ],
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: TextField(
-                        controller: confirmPinController.numberController,
-                        maxLength: 200,
-                        style: TextStyle(color: Colors.white, fontSize: 16),
-                        decoration: InputDecoration(
-                          counterText: "",
-                          border: InputBorder.none,
-                          contentPadding: EdgeInsets.symmetric(
-                            vertical: 20,
-                            horizontal: 12,
-                          ),
-                          hintText: languagesController.tr(
-                            "ENTER_ID_OR_NUMBER",
-                          ),
-                          hintStyle: TextStyle(
-                            color: Colors.white54,
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: TextField(
+                          controller: confirmPinController.numberController,
+                          maxLength: 200,
+
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
                             fontWeight: FontWeight.w400,
+                          ),
+                          decoration: InputDecoration(
+                            counterText: "",
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            hintText: languagesController.tr(
+                              "ENTER_ID_OR_NUMBER",
+                            ),
+
+                            hintStyle: TextStyle(
+                              color: Colors.white.withOpacity(0.35),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-
                   SizedBox(height: 7),
                   Container(
-                    height: 65,
+                    height: 70,
                     color: Colors.transparent,
                     width: MediaQuery.of(context).size.width,
 
@@ -238,13 +234,11 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
                       }
 
                       return ListView.separated(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        shrinkWrap: true,
+                        physics: const BouncingScrollPhysics(),
+
                         scrollDirection: Axis.horizontal,
 
-                        separatorBuilder: (context, index) {
-                          return const SizedBox(width: 12);
-                        },
+                        separatorBuilder: (_, __) => const SizedBox(width: 10),
 
                         itemCount: displayServices.length,
 
@@ -254,7 +248,6 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
                           return GestureDetector(
                             onTap: () {
                               bundleController.initialpage = 1;
-
                               bundleController.finalList.clear();
 
                               box.write("company_id", data.companyId);
@@ -262,75 +255,53 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
                               bundleController.fetchallbundles();
                             },
 
-                            child: Padding(
-                              padding: const EdgeInsets.all(4),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 250),
 
-                              child: Container(
-                                height: 60,
-                                width: 60,
+                              width: 90,
 
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(18),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(14),
 
-                                  gradient: const LinearGradient(
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
-
-                                    colors: [
-                                      Color(0xff103B8C),
-                                      Color(0xff04163E),
-                                    ],
-                                  ),
-
-                                  border: Border.all(
-                                    color: Colors.white.withOpacity(.12),
-                                    width: 1.2,
-                                  ),
-
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.blue.withOpacity(.22),
-                                      blurRadius: 10,
-                                      spreadRadius: 1,
-                                      offset: const Offset(0, 4),
-                                    ),
-                                  ],
+                                border: Border.all(
+                                  color: Colors.white.withOpacity(.10),
                                 ),
+                                color: Color(0xff0A245F),
+                              ),
 
-                                /// INNER IMAGE CONTAINER
-                                child: Center(
-                                  child: Container(
-                                    height: 55,
-                                    width: 55,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Container(
+                                    width: 30,
+                                    height: 30,
 
                                     decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(15),
+                                      borderRadius: BorderRadius.circular(10),
 
-                                      color: Colors.white.withOpacity(.04),
+                                      color: Colors.white.withOpacity(.08),
 
                                       border: Border.all(
-                                        color: Colors.white.withOpacity(.08),
+                                        color: Colors.white.withOpacity(.12),
                                       ),
                                     ),
 
                                     child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(15),
+                                      borderRadius: BorderRadius.circular(10),
 
                                       child: CachedNetworkImage(
                                         imageUrl:
                                             data.company?.companyLogo ?? '',
-
-                                        fit: BoxFit.fill,
+                                        fit: BoxFit.contain,
 
                                         placeholder: (context, url) {
                                           return const Center(
                                             child: SizedBox(
-                                              height: 16,
-                                              width: 16,
-
+                                              height: 14,
+                                              width: 14,
                                               child: CircularProgressIndicator(
+                                                strokeWidth: 1.5,
                                                 color: Colors.white,
-                                                strokeWidth: 1.3,
                                               ),
                                             ),
                                           );
@@ -338,15 +309,35 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
 
                                         errorWidget: (context, url, error) {
                                           return const Icon(
-                                            Icons.image_not_supported,
+                                            Icons.image_not_supported_outlined,
                                             color: Colors.white54,
-                                            size: 20,
+                                            size: 18,
                                           );
                                         },
                                       ),
                                     ),
                                   ),
-                                ),
+
+                                  const SizedBox(height: 5),
+
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 4,
+                                    ),
+                                    child: Text(
+                                      data.company?.companyName ?? "",
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      textAlign: TextAlign.center,
+
+                                      style: TextStyle(
+                                        color: Colors.white.withOpacity(.75),
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           );
@@ -354,41 +345,36 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
                       );
                     }),
                   ),
-                  SizedBox(height: 10),
+
+                  SizedBox(height: 7),
                   Container(
                     width: screenWidth,
-                    height: 55,
-
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(30),
-
-                      gradient: LinearGradient(
-                        colors: [Color(0xff0B2A66), Color(0xff04163E)],
-                      ),
-
-                      border: Border.all(color: Colors.white.withOpacity(.08)),
-
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.blue.withOpacity(.18),
-                          blurRadius: 10,
-                          spreadRadius: 1,
-                          offset: Offset(0, 4),
-                        ),
-                      ],
-                    ),
-
+                    height: 42,
+                    color: Colors.transparent,
                     child: ListView.separated(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-
-                      separatorBuilder: (context, index) {
-                        return const SizedBox(width: 8);
-                      },
-
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       scrollDirection: Axis.horizontal,
-
+                      separatorBuilder: (context, index) {
+                        return Center(
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 12),
+                            height: 20,
+                            width: 1.2,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  Colors.transparent,
+                                  Colors.white.withOpacity(.25),
+                                  Colors.transparent,
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                       itemCount: duration.length,
-
                       itemBuilder: (context, index) {
                         final isSelected = duration_selectedIndex == index;
 
@@ -403,112 +389,75 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
                               );
 
                               bundleController.initialpage = 1;
-
                               bundleController.finalList.clear();
-
                               bundleController.fetchallbundles();
                             });
                           },
-
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 250),
-
-                            margin: const EdgeInsets.symmetric(vertical: 7),
-
-                            padding: const EdgeInsets.symmetric(horizontal: 18),
-
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(22),
-
-                              gradient: isSelected
-                                  ? const LinearGradient(
-                                      colors: [
-                                        Color(0xff1E5EFF),
-                                        Color(0xff0A2F7A),
-                                      ],
-                                    )
-                                  : null,
-
-                              color: isSelected
-                                  ? null
-                                  : Colors.white.withOpacity(.04),
-
-                              border: Border.all(
-                                color: isSelected
-                                    ? Colors.white.withOpacity(.20)
-                                    : Colors.white.withOpacity(.06),
-                              ),
-
-                              boxShadow: isSelected
-                                  ? [
-                                      BoxShadow(
-                                        color: Colors.blue.withOpacity(.30),
-                                        blurRadius: 10,
-                                        spreadRadius: 1,
-                                        offset: const Offset(0, 4),
-                                      ),
-                                    ]
-                                  : [],
-                            ),
-
-                            child: Center(
-                              child: Text(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
                                 duration[index]["Name"]!,
-
                                 style: TextStyle(
                                   fontSize: 14,
-
                                   color: isSelected
-                                      ? Colors.white
-                                      : Colors.white70,
-
+                                      ? const Color(0xffF5B82E)
+                                      : Colors.white.withOpacity(.65),
                                   fontWeight: isSelected
-                                      ? FontWeight.w600
-                                      : FontWeight.w400,
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
                                 ),
                               ),
-                            ),
+
+                              const SizedBox(height: 6),
+
+                              AnimatedContainer(
+                                duration: const Duration(milliseconds: 250),
+                                height: 3,
+                                width: isSelected ? 28 : 0,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xffF5B82E),
+                                  borderRadius: BorderRadius.circular(20),
+                                  boxShadow: isSelected
+                                      ? [
+                                          BoxShadow(
+                                            color: const Color(
+                                              0xffF5B82E,
+                                            ).withOpacity(.45),
+                                            blurRadius: 8,
+                                            spreadRadius: 1,
+                                          ),
+                                        ]
+                                      : [],
+                                ),
+                              ),
+                            ],
                           ),
                         );
                       },
                     ),
                   ),
-                  SizedBox(height: 10),
+
+                  SizedBox(height: 7),
                   Container(
-                    height: 58,
+                    height: 55,
                     width: screenWidth,
-
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(30),
-
-                      gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-
-                        colors: [Color(0xff0B2A66), Color(0xff04163E)],
-                      ),
-
+                      borderRadius: BorderRadius.circular(10),
+                      color: const Color(0xff0A245F),
                       border: Border.all(
-                        color: Colors.white.withOpacity(.08),
+                        color: Colors.white.withOpacity(.10),
                         width: 1,
                       ),
-
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.blue.withOpacity(.20),
-                          blurRadius: 12,
-                          spreadRadius: 1,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
                     ),
-
                     child: TextField(
-                      style: const TextStyle(color: Colors.white, fontSize: 15),
-
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                      ),
                       onChanged: (value) {
                         bundleController.finalList.clear();
-
                         bundleController.initialpage = 1;
 
                         box.write("search_tag", value.toString());
@@ -517,56 +466,45 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
 
                         print(value.toString());
                       },
-
                       decoration: InputDecoration(
                         border: InputBorder.none,
-
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
                         contentPadding: const EdgeInsets.symmetric(
                           vertical: 17,
                         ),
-
                         hintText: languagesController.tr("SEARCH"),
-
                         hintStyle: TextStyle(
-                          color: Colors.white54,
+                          color: Colors.white.withOpacity(.35),
                           fontSize: 14,
                           fontWeight: FontWeight.w400,
                         ),
-
-                        prefixIcon: Container(
-                          margin: const EdgeInsets.all(10),
-
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white.withOpacity(.08),
-                          ),
-
-                          child: const Icon(
+                        prefixIcon: Padding(
+                          padding: const EdgeInsets.only(left: 12, right: 8),
+                          child: Icon(
                             Icons.search,
-                            color: Colors.white70,
-                            size: 22,
+                            color: Colors.white.withOpacity(.40),
+                            size: 21,
                           ),
                         ),
-
                         suffixIcon: GestureDetector(
                           onTap: () {
-                            // optional search action
+                            // optional filter action
                           },
-
                           child: Container(
-                            margin: const EdgeInsets.all(10),
-
+                            width: 44,
+                            height: 44,
+                            margin: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-
-                              gradient: const LinearGradient(
-                                colors: [Color(0xff1E5EFF), Color(0xff0A2F7A)],
+                              borderRadius: BorderRadius.circular(10),
+                              color: Colors.white.withOpacity(.06),
+                              border: Border.all(
+                                color: Colors.white.withOpacity(.10),
                               ),
                             ),
-
-                            child: const Icon(
+                            child: Icon(
                               Icons.tune,
-                              color: Colors.white,
+                              color: Colors.white.withOpacity(.65),
                               size: 20,
                             ),
                           ),
@@ -574,7 +512,7 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
                       ),
                     ),
                   ),
-                  SizedBox(height: 10),
+                  SizedBox(height: 7),
                   Obx(
                     () => bundleController.isLoading.value == false
                         ? Container(
@@ -657,136 +595,94 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
                                       child: Container(
                                         decoration: BoxDecoration(
                                           borderRadius: BorderRadius.circular(
-                                            24,
+                                            16,
                                           ),
-
-                                          gradient: const LinearGradient(
-                                            begin: Alignment.topLeft,
-                                            end: Alignment.bottomRight,
-
-                                            colors: [
-                                              Color(0xff0B2A66),
-                                              Color(0xff04163E),
-                                            ],
-                                          ),
-
+                                          color: const Color(0xff0A245F),
                                           border: Border.all(
-                                            color: Colors.white.withOpacity(
-                                              .08,
-                                            ),
+                                            color: Colors.blueAccent
+                                                .withOpacity(.30),
                                             width: 1,
                                           ),
-
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: Colors.blue.withOpacity(
-                                                .22,
-                                              ),
-                                              blurRadius: 14,
-                                              spreadRadius: 1,
-                                              offset: const Offset(0, 6),
-                                            ),
-                                          ],
                                         ),
-
                                         child: Column(
                                           children: [
-                                            /// TOP HEADER
-                                            Container(
+                                            Padding(
                                               padding:
-                                                  const EdgeInsets.symmetric(
-                                                    horizontal: 10,
-                                                    vertical: 10,
+                                                  const EdgeInsets.fromLTRB(
+                                                    8,
+                                                    8,
+                                                    8,
+                                                    2,
                                                   ),
-
-                                              decoration: BoxDecoration(
-                                                borderRadius:
-                                                    const BorderRadius.only(
-                                                      topLeft: Radius.circular(
-                                                        24,
-                                                      ),
-                                                      topRight: Radius.circular(
-                                                        24,
-                                                      ),
-                                                    ),
-
-                                                color: Colors.white.withOpacity(
-                                                  .05,
-                                                ),
-
-                                                border: Border(
-                                                  bottom: BorderSide(
-                                                    color: Colors.white
-                                                        .withOpacity(.06),
-                                                  ),
-                                                ),
-                                              ),
-
                                               child: Row(
                                                 children: [
-                                                  /// COMPANY NAME
-                                                  Expanded(
+                                                  Container(
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 7,
+                                                          vertical: 2,
+                                                        ),
+                                                    decoration: BoxDecoration(
+                                                      color: Colors.white
+                                                          .withOpacity(.07),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            6,
+                                                          ),
+                                                      border: Border.all(
+                                                        color: Colors.white
+                                                            .withOpacity(.12),
+                                                      ),
+                                                    ),
                                                     child: Text(
                                                       data
                                                           .service!
                                                           .company!
                                                           .companyName
                                                           .toString(),
-
                                                       maxLines: 1,
                                                       overflow:
                                                           TextOverflow.ellipsis,
-
-                                                      style: const TextStyle(
-                                                        color: Colors.white,
-                                                        fontSize: 11,
+                                                      style: TextStyle(
+                                                        color: Colors.white
+                                                            .withOpacity(.60),
+                                                        fontSize: 9,
                                                         fontWeight:
-                                                            FontWeight.w600,
+                                                            FontWeight.w500,
                                                       ),
                                                     ),
                                                   ),
 
-                                                  const SizedBox(width: 8),
+                                                  const Spacer(),
 
-                                                  /// SMALL LOGO
                                                   Container(
-                                                    height: 28,
-                                                    width: 28,
-
+                                                    height: 34,
+                                                    width: 34,
                                                     decoration: BoxDecoration(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            12,
-                                                          ),
-
-                                                      gradient: LinearGradient(
-                                                        colors: [
-                                                          Colors.white
-                                                              .withOpacity(.10),
-                                                          Colors.white
-                                                              .withOpacity(.03),
-                                                        ],
-                                                      ),
-
+                                                      shape: BoxShape.circle,
                                                       border: Border.all(
-                                                        color: Colors.white
-                                                            .withOpacity(.08),
+                                                        color: Colors.blueAccent
+                                                            .withOpacity(.35),
+                                                        width: 1,
                                                       ),
                                                     ),
-
-                                                    child: ClipRRect(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            12,
+                                                    child: Padding(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                            3,
                                                           ),
-
-                                                      child: Image.network(
-                                                        data
-                                                            .service!
-                                                            .company!
-                                                            .companyLogo
-                                                            .toString(),
-                                                        fit: BoxFit.cover,
+                                                      child: CircleAvatar(
+                                                        backgroundColor: Colors
+                                                            .white
+                                                            .withOpacity(.06),
+                                                        backgroundImage:
+                                                            NetworkImage(
+                                                              data
+                                                                  .service!
+                                                                  .company!
+                                                                  .companyLogo
+                                                                  .toString(),
+                                                            ),
                                                       ),
                                                     ),
                                                   ),
@@ -794,158 +690,138 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
                                               ),
                                             ),
 
-                                            /// BODY
                                             Expanded(
                                               child: Padding(
-                                                padding: const EdgeInsets.all(
-                                                  8,
-                                                ),
-
+                                                padding:
+                                                    const EdgeInsets.fromLTRB(
+                                                      8,
+                                                      4,
+                                                      8,
+                                                      8,
+                                                    ),
                                                 child: Column(
                                                   children: [
-                                                    /// MAIN IMAGE
                                                     Container(
-                                                      height: 60,
-                                                      width: 60,
-
+                                                      height: 68,
+                                                      width: 68,
                                                       decoration: BoxDecoration(
+                                                        color: const Color(
+                                                          0xff02153A,
+                                                        ),
                                                         borderRadius:
                                                             BorderRadius.circular(
-                                                              15,
+                                                              14,
                                                             ),
-
-                                                        gradient: LinearGradient(
-                                                          colors: [
-                                                            Colors.white
-                                                                .withOpacity(
-                                                                  .08,
-                                                                ),
-                                                            Colors.white
-                                                                .withOpacity(
-                                                                  .03,
-                                                                ),
-                                                          ],
-                                                        ),
-
                                                         border: Border.all(
-                                                          color: Colors.white
-                                                              .withOpacity(.08),
+                                                          color: Colors
+                                                              .blueAccent
+                                                              .withOpacity(.40),
+                                                          width: 1.3,
                                                         ),
+                                                        boxShadow: [
+                                                          BoxShadow(
+                                                            color: Colors.blue
+                                                                .withOpacity(
+                                                                  .18,
+                                                                ),
+                                                            blurRadius: 12,
+                                                            spreadRadius: 1,
+                                                          ),
+                                                        ],
                                                       ),
-
                                                       child: Padding(
                                                         padding:
                                                             const EdgeInsets.all(
-                                                              6,
+                                                              9,
                                                             ),
-
-                                                        child: ClipRRect(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                16,
-                                                              ),
-
-                                                          child: Image.network(
-                                                            data
-                                                                .service!
-                                                                .company!
-                                                                .companyLogo
-                                                                .toString(),
-                                                            fit: BoxFit.cover,
-                                                          ),
+                                                        child: Image.network(
+                                                          data
+                                                              .service!
+                                                              .company!
+                                                              .companyLogo
+                                                              .toString(),
+                                                          fit: BoxFit.contain,
                                                         ),
+                                                      ),
+                                                    ),
+
+                                                    const SizedBox(height: 6),
+
+                                                    Text(
+                                                      data.bundleTitle
+                                                          .toString(),
+                                                      maxLines: 1,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: const TextStyle(
+                                                        color: Colors.white,
+                                                        fontSize: 11,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        height: 1.4,
                                                       ),
                                                     ),
 
                                                     const SizedBox(height: 5),
 
-                                                    /// TITLE
-                                                    Text(
-                                                      data.bundleTitle
-                                                          .toString(),
-
-                                                      maxLines: 1,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-
-                                                      textAlign:
-                                                          TextAlign.center,
-
-                                                      style: const TextStyle(
-                                                        color: Colors.white,
-                                                        fontSize: 14,
-                                                        fontWeight:
-                                                            FontWeight.w700,
-                                                      ),
-                                                    ),
-
-                                                    const SizedBox(height: 10),
-
-                                                    /// SELL PRICE
                                                     Row(
                                                       mainAxisAlignment:
                                                           MainAxisAlignment
                                                               .center,
-
                                                       children: [
                                                         PriceTextView(
                                                           price: data
                                                               .sellingPrice
                                                               .toString(),
-                                                          color: Colors.white,
+                                                          color: const Color(
+                                                            0xffF4C542,
+                                                          ),
                                                         ),
-
                                                         const SizedBox(
                                                           width: 3,
                                                         ),
-
                                                         Text(
                                                           box
                                                               .read(
                                                                 "currency_code",
                                                               )
                                                               .toString(),
-
-                                                          style: TextStyle(
-                                                            color:
-                                                                Colors.white70,
-                                                            fontSize: 12,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                          ),
+                                                          style:
+                                                              const TextStyle(
+                                                                color: Color(
+                                                                  0xffF4C542,
+                                                                ),
+                                                                fontSize: 12,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w700,
+                                                              ),
                                                         ),
                                                       ],
                                                     ),
 
                                                     const SizedBox(height: 5),
 
-                                                    /// VALIDITY
                                                     Container(
                                                       padding:
                                                           const EdgeInsets.symmetric(
-                                                            horizontal: 14,
-                                                            vertical: 6,
+                                                            horizontal: 8,
+                                                            vertical: 3,
                                                           ),
-
                                                       decoration: BoxDecoration(
+                                                        color: Colors.white
+                                                            .withOpacity(.05),
                                                         borderRadius:
                                                             BorderRadius.circular(
-                                                              14,
+                                                              6,
                                                             ),
-
-                                                        gradient:
-                                                            const LinearGradient(
-                                                              colors: [
-                                                                Color(
-                                                                  0xff1E5EFF,
-                                                                ),
-                                                                Color(
-                                                                  0xff0A2F7A,
-                                                                ),
-                                                              ],
-                                                            ),
+                                                        border: Border.all(
+                                                          color: Colors.white
+                                                              .withOpacity(.10),
+                                                        ),
                                                       ),
-
                                                       child: Text(
                                                         data.validityType
                                                                     .toString() ==
@@ -980,75 +856,72 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
                                                             ? languagesController
                                                                   .tr("NIGHTLY")
                                                             : "",
-
-                                                        style: const TextStyle(
-                                                          color: Colors.white,
-                                                          fontSize: 11,
+                                                        style: TextStyle(
+                                                          color: Colors.white
+                                                              .withOpacity(.60),
+                                                          fontSize: 10,
                                                           fontWeight:
-                                                              FontWeight.w600,
+                                                              FontWeight.w500,
                                                         ),
                                                       ),
                                                     ),
 
-                                                    /// BUY SECTION
-                                                    SizedBox(height: 5),
-                                                    Column(
+                                                    const Spacer(),
+
+                                                    Container(
+                                                      height: 1,
+                                                      width: double.infinity,
+                                                      color: Colors.white
+                                                          .withOpacity(.07),
+                                                    ),
+
+                                                    const SizedBox(height: 5),
+
+                                                    Text(
+                                                      languagesController.tr(
+                                                        "BUY",
+                                                      ),
+                                                      style: const TextStyle(
+                                                        color: Color(
+                                                          0xffF4C542,
+                                                        ),
+                                                        fontSize: 10,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                    ),
+
+                                                    const SizedBox(height: 1),
+
+                                                    Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .center,
                                                       children: [
-                                                        Text(
-                                                          languagesController
-                                                              .tr("BUY"),
-
-                                                          style: TextStyle(
-                                                            color: Colors
-                                                                .amber
-                                                                .shade300,
-                                                            fontSize: 11,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                          ),
+                                                        SPriceTextView(
+                                                          price: data
+                                                              .buyingPrice
+                                                              .toString(),
+                                                          color: Colors.white54,
                                                         ),
-
                                                         const SizedBox(
-                                                          height: 4,
+                                                          width: 3,
                                                         ),
-
-                                                        Row(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .center,
-
-                                                          children: [
-                                                            SPriceTextView(
-                                                              price: data
-                                                                  .buyingPrice
-                                                                  .toString(),
-                                                              color: Colors
-                                                                  .amber
-                                                                  .shade300,
-                                                            ),
-
-                                                            const SizedBox(
-                                                              width: 3,
-                                                            ),
-
-                                                            Text(
-                                                              box
-                                                                  .read(
-                                                                    "currency_code",
-                                                                  )
-                                                                  .toString(),
-
-                                                              style: TextStyle(
+                                                        Text(
+                                                          box
+                                                              .read(
+                                                                "currency_code",
+                                                              )
+                                                              .toString(),
+                                                          style:
+                                                              const TextStyle(
                                                                 color: Colors
-                                                                    .amber
-                                                                    .shade300,
-                                                                fontSize: 11,
+                                                                    .white54,
+                                                                fontSize: 10,
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .w500,
                                                               ),
-                                                            ),
-                                                          ],
                                                         ),
                                                       ],
                                                     ),

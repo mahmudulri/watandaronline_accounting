@@ -1,9 +1,9 @@
 class ApiEndPoints {
-  static String baseUrl =
-      "https://app-api-vpro-tn-teknur.milliekit.com/api/reseller/";
-
   // static String baseUrl =
-  //     "https://api-vpro-hetz-25.watandaronline.com/api/reseller/";
+  //     "https://app-api-vpro-tn-teknur.milliekit.com/api/reseller/";
+
+  static String baseUrl =
+      "https://api-vpro-hetz-25.watandaronline.com/api/reseller/";
 
   static String publicbaseUrl =
       "https://app-api-vpro-wl-waslat.milliekit.com/api/public/";
