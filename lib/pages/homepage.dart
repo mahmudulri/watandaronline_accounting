@@ -408,7 +408,7 @@ class _HomepageState extends State<Homepage> {
                           physics: const NeverScrollableScrollPhysics(),
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 3,
+                                crossAxisCount: 4,
                                 crossAxisSpacing: 10,
                                 mainAxisSpacing: 10,
                                 childAspectRatio: .90,
@@ -633,7 +633,7 @@ class _HomepageState extends State<Homepage> {
               SizedBox(height: 10),
 
               Container(
-                height: 100,
+                height: 110,
                 width: screenWidth,
 
                 child: Obx(() {
@@ -650,11 +650,11 @@ class _HomepageState extends State<Homepage> {
                     duration: const Duration(milliseconds: 500),
 
                     child: Container(
-                      margin: EdgeInsets.symmetric(horizontal: 12),
-                      key: ValueKey(data.id), // unique key
+                      key: ValueKey(data.id),
+                      margin: const EdgeInsets.symmetric(horizontal: 12),
 
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(28),
+                        borderRadius: BorderRadius.circular(30),
 
                         gradient: const LinearGradient(
                           begin: Alignment.topLeft,
@@ -663,48 +663,85 @@ class _HomepageState extends State<Homepage> {
                         ),
 
                         border: Border.all(
-                          color: Colors.white.withOpacity(.08),
-                          width: 1,
+                          color: const Color(0xffF0B953).withOpacity(.65),
+                          width: 1.6,
                         ),
 
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.blue.withOpacity(.22),
-                            blurRadius: 14,
+                            color: const Color(0xffF0B953).withOpacity(.12),
+                            blurRadius: 18,
                             spreadRadius: 1,
-                            offset: const Offset(0, 6),
+                            offset: const Offset(0, 4),
+                          ),
+
+                          BoxShadow(
+                            color: Colors.blue.withOpacity(.18),
+                            blurRadius: 18,
+                            spreadRadius: 1,
+                            offset: const Offset(0, 8),
                           ),
                         ],
                       ),
 
                       child: Padding(
-                        padding: const EdgeInsets.all(6),
+                        padding: const EdgeInsets.all(4),
 
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(22),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(26),
+                            border: Border.all(
+                              color: Colors.white.withOpacity(.06),
+                            ),
+                          ),
 
-                          child: Stack(
-                            fit: StackFit.expand,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(26),
 
-                            children: [
-                              CachedNetworkImage(
-                                imageUrl: data.adSliderImageUrl.toString(),
-                                fit: BoxFit.fill,
-                              ),
+                            child: Stack(
+                              fit: StackFit.expand,
 
-                              Container(
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.bottomCenter,
-                                    end: Alignment.topCenter,
-                                    colors: [
-                                      Colors.black.withOpacity(.35),
-                                      Colors.transparent,
-                                    ],
+                              children: [
+                                CachedNetworkImage(
+                                  imageUrl: data.adSliderImageUrl.toString(),
+                                  fit: BoxFit.cover,
+                                ),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.bottomCenter,
+                                      end: Alignment.topCenter,
+                                      colors: [
+                                        Colors.black.withOpacity(.45),
+                                        Colors.black.withOpacity(.08),
+                                        Colors.transparent,
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
+
+                                /// Premium Shine Effect
+                                Positioned(
+                                  top: 0,
+                                  left: 0,
+                                  right: 0,
+                                  child: Container(
+                                    height: 30,
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: [
+                                          Colors.white.withOpacity(.12),
+                                          Colors.transparent,
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -712,158 +749,6 @@ class _HomepageState extends State<Homepage> {
                   );
                 }),
               ),
-
-              // Container(
-              //   height: 100,
-              //   width: screenWidth,
-
-              //   child: Obx(
-              //     () => sliderController.isLoading.value == false
-              //         ? CarouselSlider.builder(
-              //             itemCount: sliderController
-              //                 .allsliderlist
-              //                 .value
-              //                 .data!
-              //                 .advertisements
-              //                 .length,
-
-              //             itemBuilder: (context, index, realIndex) {
-              //               final data = sliderController
-              //                   .allsliderlist
-              //                   .value
-              //                   .data!
-              //                   .advertisements[index];
-
-              //               return Container(
-              //                 margin: const EdgeInsets.symmetric(
-              //                   horizontal: 0,
-              //                   vertical: 0,
-              //                 ),
-
-              //                 decoration: BoxDecoration(
-              //                   borderRadius: BorderRadius.circular(28),
-
-              //                   gradient: const LinearGradient(
-              //                     begin: Alignment.topLeft,
-              //                     end: Alignment.bottomRight,
-
-              //                     colors: [
-              //                       Color(0xff0B2A66),
-              //                       Color(0xff04163E),
-              //                     ],
-              //                   ),
-
-              //                   border: Border.all(
-              //                     color: Colors.white.withOpacity(.08),
-              //                     width: 1,
-              //                   ),
-
-              //                   boxShadow: [
-              //                     BoxShadow(
-              //                       color: Colors.blue.withOpacity(.22),
-              //                       blurRadius: 14,
-              //                       spreadRadius: 1,
-              //                       offset: const Offset(0, 6),
-              //                     ),
-              //                   ],
-              //                 ),
-
-              //                 child: Padding(
-              //                   padding: const EdgeInsets.all(6),
-
-              //                   child: ClipRRect(
-              //                     borderRadius: BorderRadius.circular(22),
-
-              //                     child: Stack(
-              //                       fit: StackFit.expand,
-
-              //                       children: [
-              //                         /// IMAGE
-              //                         CachedNetworkImage(
-              //                           imageUrl: data.adSliderImageUrl
-              //                               .toString(),
-
-              //                           fit: BoxFit.fill,
-
-              //                           placeholder: (context, url) {
-              //                             return const Center(
-              //                               child: CircularProgressIndicator(
-              //                                 color: Colors.white,
-              //                                 strokeWidth: 1.5,
-              //                               ),
-              //                             );
-              //                           },
-
-              //                           errorWidget: (context, url, error) {
-              //                             return const Center(
-              //                               child: Icon(
-              //                                 Icons.image_not_supported,
-              //                                 color: Colors.white54,
-              //                                 size: 30,
-              //                               ),
-              //                             );
-              //                           },
-              //                         ),
-
-              //                         /// DARK OVERLAY
-              //                         Container(
-              //                           decoration: BoxDecoration(
-              //                             gradient: LinearGradient(
-              //                               begin: Alignment.bottomCenter,
-              //                               end: Alignment.topCenter,
-
-              //                               colors: [
-              //                                 Colors.black.withOpacity(.35),
-              //                                 Colors.transparent,
-              //                               ],
-              //                             ),
-              //                           ),
-              //                         ),
-
-              //                         /// GLOW EFFECT
-              //                         Positioned(
-              //                           top: -20,
-              //                           right: -20,
-
-              //                           child: Container(
-              //                             height: 80,
-              //                             width: 80,
-
-              //                             decoration: BoxDecoration(
-              //                               shape: BoxShape.circle,
-
-              //                               color: Colors.blue.withOpacity(.15),
-              //                             ),
-              //                           ),
-              //                         ),
-              //                       ],
-              //                     ),
-              //                   ),
-              //                 ),
-              //               );
-              //             },
-
-              //             options: CarouselOptions(
-              //               height: 120,
-
-              //               initialPage: 0,
-
-              //               autoPlay: true,
-
-              //               autoPlayInterval: const Duration(seconds: 3),
-
-              //               autoPlayAnimationDuration: const Duration(
-              //                 milliseconds: 800,
-              //               ),
-
-              //               enlargeCenterPage: true,
-
-              //               viewportFraction: .88,
-              //             ),
-              //           )
-              //         : const SizedBox(),
-              //   ),
-              // ),
             ],
           ),
         ),

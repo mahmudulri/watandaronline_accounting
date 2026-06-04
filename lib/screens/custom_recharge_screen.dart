@@ -136,487 +136,544 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
             fontWeight: FontWeight.w700,
           ),
         ),
-
-        // actions: [
-        //   Container(
-        //     margin: const EdgeInsets.only(right: 15),
-        //     child: Stack(
-        //       children: [
-        //         Container(
-        //           height: 40,
-        //           width: 40,
-        //           decoration: BoxDecoration(
-        //             shape: BoxShape.circle,
-        //             color: const Color(0xff0B2A66),
-        //             border: Border.all(color: Colors.white.withOpacity(.08)),
-        //           ),
-        //           child: const Icon(
-        //             Icons.notifications_none_rounded,
-        //             color: Color(0xffF0B953),
-        //           ),
-        //         ),
-
-        //         Positioned(
-        //           right: 4,
-        //           top: 4,
-        //           child: Container(
-        //             height: 10,
-        //             width: 10,
-        //             decoration: const BoxDecoration(
-        //               color: Color(0xffF0B953),
-        //               shape: BoxShape.circle,
-        //             ),
-        //           ),
-        //         ),
-        //       ],
-        //     ),
-        //   ),
-        // ],
       ),
       body: Container(
         height: screenHeight,
         width: screenWidth,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xff020824), Color(0xff041B45), Color(0xff00112F)],
+          ),
+        ),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 12, vertical: 0),
           child: Column(
             children: [
               Container(
-                height: 290,
                 width: screenWidth,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24),
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [Color(0xff0B2A66), Color(0xff04163E)],
-                  ),
-                  border: Border.all(color: Colors.white.withOpacity(.08)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.blue.withOpacity(.22),
-                      blurRadius: 16,
-                      spreadRadius: 1,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(12.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      _premiumInputBox(
-                        child: Row(
-                          children: [
-                            _premiumCircleIcon(
-                              icon: "assets/icons/phone.png",
-                              color: const Color(0xffF0B953),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: TextField(
-                                controller:
-                                    customrechargeController.numberController,
-                                keyboardType: TextInputType.phone,
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(
-                                    int.parse(box.read("maxlength")),
-                                  ),
-                                  FilteringTextInputFormatter.digitsOnly,
-                                ],
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                  letterSpacing: 0.5,
-                                ),
-                                decoration: InputDecoration(
-                                  border: InputBorder.none,
-                                  hintText: languagesController.tr(
-                                    "PHONE_NUMBER",
-                                  ),
-                                  hintStyle: TextStyle(
-                                    color: Colors.white.withOpacity(.55),
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
+                child: Column(
+                  children: [
+                    /// PHONE INPUT
+                    _watandarInputBox(
+                      child: Row(
+                        children: [
+                          Container(
+                            height: 40,
+                            width: 40,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
+                              color: const Color(0xff123B72).withOpacity(.65),
+                              border: Border.all(
+                                color: const Color(0xff2A8BFF).withOpacity(.45),
+                                width: 1,
                               ),
                             ),
-                            Obx(() {
-                              final company =
-                                  companyController.matchedCompany.value;
-
-                              return AnimatedContainer(
-                                duration: const Duration(milliseconds: 400),
-                                curve: Curves.easeInOut,
-                                width: 45,
-                                height: 45,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(14),
-                                  color: Colors.white.withOpacity(.08),
-                                  border: Border.all(
-                                    color: Colors.white.withOpacity(.10),
-                                  ),
-                                  image: company != null
-                                      ? DecorationImage(
-                                          image: NetworkImage(
-                                            company.companyLogo ?? '',
-                                          ),
-                                          fit: BoxFit.contain,
-                                        )
-                                      : null,
-                                ),
-                                child: company == null
-                                    ? Icon(
-                                        Icons.sim_card_rounded,
-                                        color: Colors.white.withOpacity(.45),
-                                        size: 26,
-                                      )
-                                    : null,
-                              );
-                            }),
-                          ],
-                        ),
-                      ),
-
-                      _premiumInputBox(
-                        child: Row(
-                          children: [
-                            _premiumCircleIcon(
-                              icon: "assets/icons/money.png",
-                              color: const Color(0xffF0B953),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: TextField(
-                                onChanged: (value) {
-                                  conversationController.inputAmount.value =
-                                      double.tryParse(value) ?? 0.0;
-                                },
-                                controller:
-                                    customrechargeController.amountController,
-                                keyboardType: TextInputType.number,
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly,
-                                  CustomAmountFormatter(),
-                                ],
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                  letterSpacing: 0.5,
-                                ),
-                                decoration: InputDecoration(
-                                  border: InputBorder.none,
-                                  hintText: languagesController.tr("AMOUNT"),
-                                  hintStyle: TextStyle(
-                                    color: Colors.white.withOpacity(.55),
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
+                            child: const Center(
+                              child: Icon(
+                                Icons.phone,
+                                color: Colors.white,
+                                size: 27,
                               ),
                             ),
-                          ],
-                        ),
-                      ),
-
-                      Container(
-                        height: 62,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(18),
-                          color: Colors.white.withOpacity(.04),
-                          border: Border.all(
-                            color: Colors.white.withOpacity(.08),
                           ),
-                        ),
-                        child: Obx(() {
-                          final convertedList = conversationController
-                              .getConvertedValues();
 
-                          if (convertedList.isEmpty) {
-                            return Center(
-                              child: Text(
-                                "Enter amount to see conversion",
-                                style: TextStyle(
+                          const SizedBox(width: 14),
+
+                          Expanded(
+                            child: TextField(
+                              controller:
+                                  customrechargeController.numberController,
+                              keyboardType: TextInputType.phone,
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                  int.parse(box.read("maxlength")),
+                                ),
+                                FilteringTextInputFormatter.digitsOnly,
+                              ],
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 0.5,
+                              ),
+                              decoration: InputDecoration(
+                                border: InputBorder.none,
+                                hintText: languagesController.tr(
+                                  "PHONE_NUMBER",
+                                ),
+                                hintStyle: TextStyle(
                                   color: Colors.white.withOpacity(.55),
-                                  fontSize: 14,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
-                            );
-                          }
-
-                          final item = convertedList.first;
-                          double baseValue = item['value'];
-
-                          final configData =
-                              configController.allsettings.value.data;
-
-                          double adjustPercent =
-                              double.tryParse(configData?.adjustValue ?? "0") ??
-                              0;
-
-                          bool isIncrease =
-                              configData?.adjustType == "increase";
-
-                          double buyingPrice = baseValue;
-
-                          double adjustedPrice = isIncrease
-                              ? baseValue + (baseValue * adjustPercent / 100)
-                              : baseValue - (baseValue * adjustPercent / 100);
-
-                          final sellingType = configData?.sellingAdjustType;
-                          final sellingValueStr =
-                              configData?.sellingAdjustValue;
-
-                          double sellingPrice;
-
-                          if (sellingValueStr == null ||
-                              sellingValueStr.isEmpty) {
-                            sellingPrice =
-                                adjustedPrice + (adjustedPrice * 5 / 100);
-                          } else {
-                            double sellingPercent =
-                                double.tryParse(sellingValueStr) ?? 0;
-                            bool sellingIncrease = sellingType == "increase";
-
-                            sellingPrice = sellingIncrease
-                                ? adjustedPrice +
-                                      (adjustedPrice * sellingPercent / 100)
-                                : adjustedPrice -
-                                      (adjustedPrice * sellingPercent / 100);
-                          }
-
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: _premiumPriceText(
-                                    label: "Buying",
-                                    symbol: "${item['symbol']}",
-                                    price: buyingPrice.toStringAsFixed(2),
-                                  ),
-                                ),
-                                Container(
-                                  height: 30,
-                                  width: 1,
-                                  color: Colors.white.withOpacity(.10),
-                                ),
-                                Expanded(
-                                  child: _premiumPriceText(
-                                    label: "Selling",
-                                    symbol: "${item['symbol']}",
-                                    price: sellingPrice.toStringAsFixed(2),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          );
-                        }),
-                      ),
-
-                      SizedBox(
-                        height: 50,
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xffF0B953),
-                            foregroundColor: const Color(0xff010E2A),
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
                             ),
                           ),
-                          onPressed: () {
+
+                          Obx(() {
+                            final company =
+                                companyController.matchedCompany.value;
+
+                            return AnimatedContainer(
+                              duration: const Duration(milliseconds: 400),
+                              curve: Curves.easeInOut,
+                              width: 40,
+                              height: 40,
+                              padding: const EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(14),
+                                color: Colors.white.withOpacity(.08),
+                                border: Border.all(
+                                  color: Colors.white.withOpacity(.10),
+                                ),
+                                image: company != null
+                                    ? DecorationImage(
+                                        image: NetworkImage(
+                                          company.companyLogo ?? '',
+                                        ),
+                                        fit: BoxFit.contain,
+                                      )
+                                    : null,
+                              ),
+                              child: company == null
+                                  ? Icon(
+                                      Icons.sim_card_rounded,
+                                      color: Colors.white.withOpacity(.45),
+                                      size: 26,
+                                    )
+                                  : null,
+                            );
+                          }),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+
+                    /// AMOUNT INPUT
+                    _watandarInputBox(
+                      child: Row(
+                        children: [
+                          Container(
+                            height: 40,
+                            width: 40,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
+                              color: const Color(0xff123B72).withOpacity(.65),
+                              border: Border.all(
+                                color: const Color(0xff2A8BFF).withOpacity(.45),
+                                width: 1,
+                              ),
+                            ),
+                            child: const Center(
+                              child: Icon(
+                                Icons.account_balance_wallet_rounded,
+                                color: Colors.white,
+                                size: 27,
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(width: 14),
+
+                          Expanded(
+                            child: TextField(
+                              onChanged: (value) {
+                                conversationController.inputAmount.value =
+                                    double.tryParse(value) ?? 0.0;
+                              },
+                              controller:
+                                  customrechargeController.amountController,
+                              keyboardType: TextInputType.number,
+                              textAlign: TextAlign.left,
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly,
+                                CustomAmountFormatter(),
+                              ],
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: .4,
+                              ),
+                              decoration: InputDecoration(
+                                border: InputBorder.none,
+                                hintText: languagesController.tr("AMOUNT"),
+                                hintStyle: TextStyle(
+                                  color: Colors.white.withOpacity(.38),
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+
+                    /// SELLING / BUYING CARD
+                    Obx(() {
+                      final convertedList = conversationController
+                          .getConvertedValues();
+
+                      if (convertedList.isEmpty) {
+                        return Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: Container(
+                            height: 88,
+                            width: double.infinity,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(22),
+                              color: Colors.white.withOpacity(.045),
+                              border: Border.all(
+                                color: const Color(0xff2A8BFF).withOpacity(.35),
+                                width: 1.2,
+                              ),
+                            ),
+                            child: Text(
+                              "Enter amount to see conversion",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white.withOpacity(.55),
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        );
+                      }
+
+                      final item = convertedList.first;
+                      double baseValue = item['value'];
+
+                      final configData =
+                          configController.allsettings.value.data;
+
+                      double adjustPercent =
+                          double.tryParse(configData?.adjustValue ?? "0") ?? 0;
+
+                      bool isIncrease = configData?.adjustType == "increase";
+
+                      double buyingPrice = baseValue;
+
+                      double adjustedPrice = isIncrease
+                          ? baseValue + (baseValue * adjustPercent / 100)
+                          : baseValue - (baseValue * adjustPercent / 100);
+
+                      final sellingType = configData?.sellingAdjustType;
+                      final sellingValueStr = configData?.sellingAdjustValue;
+
+                      double sellingPrice;
+
+                      if (sellingValueStr == null || sellingValueStr.isEmpty) {
+                        sellingPrice =
+                            adjustedPrice + (adjustedPrice * 5 / 100);
+                      } else {
+                        double sellingPercent =
+                            double.tryParse(sellingValueStr) ?? 0;
+                        bool sellingIncrease = sellingType == "increase";
+
+                        sellingPrice = sellingIncrease
+                            ? adjustedPrice +
+                                  (adjustedPrice * sellingPercent / 100)
+                            : adjustedPrice -
+                                  (adjustedPrice * sellingPercent / 100);
+                      }
+
+                      return Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: _watandarRateCard(
+                                label: languagesController.tr("SELLING"),
+                                symbol: "${item['symbol']}",
+                                price: sellingPrice.toStringAsFixed(2),
+                                isSelling: true,
+                              ),
+                            ),
+
+                            const SizedBox(width: 10),
+
+                            Expanded(
+                              child: _watandarRateCard(
+                                label: languagesController.tr("BUYING"),
+                                symbol: "${item['symbol']}",
+                                price: buyingPrice.toStringAsFixed(2),
+                                isSelling: false,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }),
+
+                    const SizedBox(height: 8),
+
+                    /// RECHARGE NOW BUTTON - ICON OVERLAP FIXED
+                    SizedBox(
+                      height: 50,
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.transparent,
+                          foregroundColor: const Color(0xff061846),
+                          elevation: 0,
+                          padding: EdgeInsets.zero,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                        ),
+                        onPressed: () {
+                          if (customrechargeController
+                                  .numberController
+                                  .text
+                                  .isNotEmpty &&
+                              customrechargeController
+                                  .amountController
+                                  .text
+                                  .isNotEmpty) {
                             if (customrechargeController
                                     .numberController
                                     .text
-                                    .isNotEmpty &&
-                                customrechargeController
-                                    .amountController
-                                    .text
-                                    .isNotEmpty) {
-                              if (customrechargeController
-                                      .numberController
-                                      .text
-                                      .length
-                                      .toString() !=
-                                  box.read("maxlength")) {
-                                Get.snackbar(
-                                  languagesController.tr("LENGTH_ERROR"),
-                                  languagesController.tr(
-                                    "DO_NOT_MATCH_THE_NUMBER_LENGTH",
-                                  ),
-                                );
-                              } else {
-                                showDialog(
-                                  context: context,
-                                  builder: (context) {
-                                    return AlertDialog(
-                                      backgroundColor: const Color(0xff04163E),
-                                      contentPadding: EdgeInsets.zero,
-                                      content: Container(
-                                        height: 250,
-                                        width: screenWidth,
-                                        child: Obx(() {
-                                          if (customrechargeController
-                                              .isLoading
-                                              .value) {
-                                            return Center(
-                                              child: SizedBox(
-                                                height: 220,
-                                                width: 220,
+                                    .length
+                                    .toString() !=
+                                box.read("maxlength")) {
+                              Get.snackbar(
+                                languagesController.tr("LENGTH_ERROR"),
+                                languagesController.tr(
+                                  "DO_NOT_MATCH_THE_NUMBER_LENGTH",
+                                ),
+                              );
+                            } else {
+                              showDialog(
+                                context: context,
+                                builder: (context) {
+                                  return AlertDialog(
+                                    backgroundColor: const Color(0xff04163E),
+                                    contentPadding: EdgeInsets.zero,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    content: SizedBox(
+                                      height: 250,
+                                      width: screenWidth,
+                                      child: Obx(() {
+                                        if (customrechargeController
+                                            .isLoading
+                                            .value) {
+                                          return Center(
+                                            child: SizedBox(
+                                              height: 220,
+                                              width: 220,
+                                              child: Lottie.asset(
+                                                'assets/loties/loading-01.json',
+                                              ),
+                                            ),
+                                          );
+                                        } else if (customrechargeController
+                                            .loadsuccess
+                                            .value) {
+                                          Future.delayed(
+                                            const Duration(seconds: 2),
+                                            () {
+                                              Navigator.of(context).pop();
+                                            },
+                                          );
+
+                                          return Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              SizedBox(
+                                                height: 180,
+                                                width: 180,
                                                 child: Lottie.asset(
-                                                  'assets/loties/loading-01.json',
+                                                  'assets/loties/loadsuccess.json',
                                                 ),
                                               ),
-                                            );
-                                          } else if (customrechargeController
-                                              .loadsuccess
-                                              .value) {
-                                            Future.delayed(
-                                              const Duration(seconds: 2),
-                                              () {
-                                                Navigator.of(context).pop();
-                                              },
-                                            );
 
-                                            return Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                SizedBox(
-                                                  height: 180,
-                                                  width: 180,
-                                                  child: Lottie.asset(
-                                                    'assets/loties/loadsuccess.json',
+                                              const SizedBox(height: 20),
+
+                                              ElevatedButton(
+                                                style: ElevatedButton.styleFrom(
+                                                  backgroundColor: const Color(
+                                                    0xffF0B953,
                                                   ),
                                                 ),
-                                                const SizedBox(height: 20),
-                                                ElevatedButton(
-                                                  style:
-                                                      ElevatedButton.styleFrom(
-                                                        backgroundColor:
-                                                            const Color(
-                                                              0xffF0B953,
-                                                            ),
-                                                      ),
-                                                  onPressed: () {
-                                                    customrechargeController
-                                                            .loadsuccess
-                                                            .value =
-                                                        false;
-                                                    Navigator.pop(context);
-                                                  },
-                                                  child: Text(
-                                                    languagesController.tr(
-                                                      "CLOSE",
-                                                    ),
-                                                    style: const TextStyle(
-                                                      color: Color(0xff010E2A),
-                                                    ),
+                                                onPressed: () {
+                                                  customrechargeController
+                                                          .loadsuccess
+                                                          .value =
+                                                      false;
+                                                  Navigator.pop(context);
+                                                },
+                                                child: Text(
+                                                  languagesController.tr(
+                                                    "CLOSE",
+                                                  ),
+                                                  style: const TextStyle(
+                                                    color: Color(0xff010E2A),
                                                   ),
                                                 ),
-                                              ],
-                                            );
-                                          } else {
-                                            return Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Text(
+                                              ),
+                                            ],
+                                          );
+                                        } else {
+                                          return Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: 18,
+                                                    ),
+                                                child: Text(
                                                   languagesController.tr(
                                                     "DO_YOU_WANT_TO_CONFIRM",
                                                   ),
                                                   textAlign: TextAlign.center,
                                                   style: const TextStyle(
-                                                    fontWeight: FontWeight.w500,
+                                                    fontWeight: FontWeight.w600,
                                                     fontSize: 17,
                                                     color: Colors.white,
                                                   ),
                                                 ),
-                                                const SizedBox(height: 40),
-                                                Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    ElevatedButton(
-                                                      style:
-                                                          ElevatedButton.styleFrom(
-                                                            backgroundColor:
-                                                                Colors
-                                                                    .redAccent,
-                                                          ),
-                                                      onPressed: () {
-                                                        customrechargeController
-                                                                .loadsuccess
-                                                                .value =
-                                                            false;
-                                                        Navigator.pop(context);
-                                                      },
-                                                      child: Text(
-                                                        languagesController.tr(
-                                                          "CANCEL",
+                                              ),
+
+                                              const SizedBox(height: 40),
+
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  ElevatedButton(
+                                                    style:
+                                                        ElevatedButton.styleFrom(
+                                                          backgroundColor:
+                                                              Colors.redAccent,
                                                         ),
-                                                        style: const TextStyle(
-                                                          color: Colors.white,
+                                                    onPressed: () {
+                                                      customrechargeController
+                                                              .loadsuccess
+                                                              .value =
+                                                          false;
+                                                      Navigator.pop(context);
+                                                    },
+                                                    child: Text(
+                                                      languagesController.tr(
+                                                        "CANCEL",
+                                                      ),
+                                                      style: const TextStyle(
+                                                        color: Colors.white,
+                                                      ),
+                                                    ),
+                                                  ),
+
+                                                  const SizedBox(width: 10),
+
+                                                  ElevatedButton(
+                                                    style:
+                                                        ElevatedButton.styleFrom(
+                                                          backgroundColor:
+                                                              const Color(
+                                                                0xffF0B953,
+                                                              ),
+                                                        ),
+                                                    onPressed: () {
+                                                      customrechargeController
+                                                          .placeOrder();
+                                                    },
+                                                    child: Text(
+                                                      languagesController.tr(
+                                                        "CONFIRM",
+                                                      ),
+                                                      style: const TextStyle(
+                                                        color: Color(
+                                                          0xff010E2A,
                                                         ),
                                                       ),
                                                     ),
-                                                    const SizedBox(width: 10),
-                                                    ElevatedButton(
-                                                      style:
-                                                          ElevatedButton.styleFrom(
-                                                            backgroundColor:
-                                                                const Color(
-                                                                  0xffF0B953,
-                                                                ),
-                                                          ),
-                                                      onPressed: () {
-                                                        customrechargeController
-                                                            .placeOrder();
-                                                      },
-                                                      child: Text(
-                                                        languagesController.tr(
-                                                          "CONFIRM",
-                                                        ),
-                                                        style: const TextStyle(
-                                                          color: Color(
-                                                            0xff010E2A,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ],
-                                            );
-                                          }
-                                        }),
-                                      ),
-                                    );
-                                  },
-                                );
-                              }
-                            } else {
-                              Get.snackbar(
-                                languagesController.tr("ERROR"),
-                                languagesController.tr("FILL_DATA_CORRECTLY"),
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          );
+                                        }
+                                      }),
+                                    ),
+                                  );
+                                },
                               );
                             }
-                          },
-                          child: Text(
-                            languagesController.tr("RECHARGE_NOW"),
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
+                          } else {
+                            Get.snackbar(
+                              languagesController.tr("ERROR"),
+                              languagesController.tr("FILL_DATA_CORRECTLY"),
+                            );
+                          }
+                        },
+                        child: Ink(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(18),
+                            gradient: const LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [Color(0xffFFD53A), Color(0xffFFB20B)],
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xffFFB20B).withOpacity(.22),
+                                blurRadius: 18,
+                                offset: const Offset(0, 7),
+                              ),
+                            ],
+                          ),
+                          child: Container(
+                            height: 56,
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            child: Row(
+                              children: [
+                                const SizedBox(width: 44),
+
+                                Expanded(
+                                  child: Center(
+                                    child: Text(
+                                      languagesController.tr("RECHARGE_NOW"),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        color: Color(0xff061846),
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
+                                Container(
+                                  height: 40,
+                                  width: 40,
+                                  decoration: const BoxDecoration(
+                                    color: Color(0xff08265B),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    Icons.flash_on_rounded,
+                                    color: Color(0xffFFC425),
+                                    size: 28,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
 
@@ -720,54 +777,70 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                   );
                                 },
                                 child: Container(
-                                  height: 55,
+                                  height: 60,
                                   width: screenWidth,
-                                  margin: const EdgeInsets.only(bottom: 2),
+
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 2,
+                                    horizontal: 10,
                                   ),
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(18),
-                                    gradient: const LinearGradient(
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
+                                    borderRadius: BorderRadius.circular(15),
+                                    gradient: LinearGradient(
+                                      begin: Alignment.centerLeft,
+                                      end: Alignment.centerRight,
                                       colors: [
-                                        Color(0xff0B2A66),
-                                        Color(0xff04163E),
+                                        const Color(
+                                          0xff0C4E7A,
+                                        ).withOpacity(.78),
+                                        const Color(
+                                          0xff042350,
+                                        ).withOpacity(.84),
                                       ],
                                     ),
                                     border: Border.all(
-                                      color: Colors.white.withOpacity(.08),
+                                      color: const Color(
+                                        0xff358ED3,
+                                      ).withOpacity(.42),
                                       width: 1,
                                     ),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.blue.withOpacity(.18),
-                                        blurRadius: 12,
-                                        spreadRadius: 1,
-                                        offset: const Offset(0, 5),
+                                        color: Colors.black.withOpacity(.15),
+                                        blurRadius: 9,
+                                        offset: const Offset(0, 4),
                                       ),
                                     ],
                                   ),
                                   child: Row(
+                                    textDirection: TextDirection.ltr,
                                     children: [
+                                      /// COMPANY LOGO - LEFT SIDE
                                       Container(
-                                        height: 44,
-                                        width: 44,
+                                        height: 48,
+                                        width: 48,
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
-                                          color: Colors.white.withOpacity(.08),
+                                          color: const Color(0xff061A43),
                                           border: Border.all(
                                             color: Colors.white.withOpacity(
                                               .08,
                                             ),
+                                            width: 1,
                                           ),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: Colors.black.withOpacity(
+                                                .16,
+                                              ),
+                                              blurRadius: 10,
+                                              offset: const Offset(0, 4),
+                                            ),
+                                          ],
                                         ),
                                         child: Center(
                                           child: Container(
-                                            height: 34,
-                                            width: 34,
+                                            height: 38,
+                                            width: 38,
                                             decoration: BoxDecoration(
                                               shape: BoxShape.circle,
                                               image: DecorationImage(
@@ -786,8 +859,9 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                         ),
                                       ),
 
-                                      const SizedBox(width: 8),
+                                      const SizedBox(width: 10),
 
+                                      /// TITLE + NUMBER
                                       Expanded(
                                         flex: 3,
                                         child: Column(
@@ -795,36 +869,43 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                               MainAxisAlignment.center,
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
+                                          textDirection: TextDirection.ltr,
                                           children: [
                                             Text(
                                               data.bundle!.bundleTitle
                                                   .toString(),
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
+                                              textAlign: TextAlign.left,
                                               style: const TextStyle(
                                                 color: Colors.white,
-                                                fontWeight: FontWeight.w700,
+                                                fontWeight: FontWeight.w800,
                                                 fontSize: 13,
                                               ),
                                             ),
-                                            const SizedBox(height: 3),
+                                            const SizedBox(height: 4),
                                             Text(
                                               data.rechargebleAccount
                                                   .toString(),
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
+                                              textAlign: TextAlign.left,
                                               style: TextStyle(
                                                 color: Colors.white.withOpacity(
-                                                  .60,
+                                                  .62,
                                                 ),
-                                                fontWeight: FontWeight.w500,
                                                 fontSize: 11,
+                                                fontWeight: FontWeight.w700,
+                                                letterSpacing: .2,
                                               ),
                                             ),
                                           ],
                                         ),
                                       ),
 
+                                      const SizedBox(width: 8),
+
+                                      /// AMOUNT
                                       Expanded(
                                         flex: 2,
                                         child: Center(
@@ -832,15 +913,17 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                             data.bundle!.amount.toString(),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
+                                            textAlign: TextAlign.center,
                                             style: const TextStyle(
-                                              fontWeight: FontWeight.w800,
-                                              fontSize: 14,
+                                              fontWeight: FontWeight.w900,
+                                              fontSize: 17,
                                               color: Colors.white,
                                             ),
                                           ),
                                         ),
                                       ),
 
+                                      /// STATUS TEXT
                                       Expanded(
                                         flex: 2,
                                         child: Center(
@@ -858,6 +941,7 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                                   ),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
+                                            textAlign: TextAlign.center,
                                             style: TextStyle(
                                               fontSize: 11,
                                               color:
@@ -867,7 +951,7 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                                         "1"
                                                   ? const Color(0xff39D98A)
                                                   : const Color(0xffFF5C5C),
-                                              fontWeight: FontWeight.w700,
+                                              fontWeight: FontWeight.w800,
                                             ),
                                           ),
                                         ),
@@ -875,9 +959,10 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
 
                                       const SizedBox(width: 6),
 
+                                      /// STATUS ICON - RIGHT SIDE
                                       Container(
-                                        height: 38,
-                                        width: 38,
+                                        height: 36,
+                                        width: 36,
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
                                           color: data.status.toString() == "0"
@@ -904,7 +989,7 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                                 : data.status.toString() == "1"
                                                 ? "assets/icons/success.png"
                                                 : "assets/icons/reject.png",
-                                            height: 22,
+                                            height: 21,
                                           ),
                                         ),
                                       ),
@@ -982,54 +1067,70 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                   );
                                 },
                                 child: Container(
-                                  height: 55,
+                                  height: 60,
                                   width: screenWidth,
-                                  margin: const EdgeInsets.only(bottom: 2),
+
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 2,
+                                    horizontal: 10,
                                   ),
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(18),
-                                    gradient: const LinearGradient(
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
+                                    borderRadius: BorderRadius.circular(15),
+                                    gradient: LinearGradient(
+                                      begin: Alignment.centerLeft,
+                                      end: Alignment.centerRight,
                                       colors: [
-                                        Color(0xff0B2A66),
-                                        Color(0xff04163E),
+                                        const Color(
+                                          0xff0C4E7A,
+                                        ).withOpacity(.78),
+                                        const Color(
+                                          0xff042350,
+                                        ).withOpacity(.84),
                                       ],
                                     ),
                                     border: Border.all(
-                                      color: Colors.white.withOpacity(.08),
+                                      color: const Color(
+                                        0xff358ED3,
+                                      ).withOpacity(.42),
                                       width: 1,
                                     ),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.blue.withOpacity(.18),
-                                        blurRadius: 12,
-                                        spreadRadius: 1,
-                                        offset: const Offset(0, 5),
+                                        color: Colors.black.withOpacity(.15),
+                                        blurRadius: 9,
+                                        offset: const Offset(0, 4),
                                       ),
                                     ],
                                   ),
                                   child: Row(
+                                    textDirection: TextDirection.ltr,
                                     children: [
+                                      /// COMPANY LOGO - LEFT SIDE
                                       Container(
-                                        height: 44,
-                                        width: 44,
+                                        height: 48,
+                                        width: 48,
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
-                                          color: Colors.white.withOpacity(.08),
+                                          color: const Color(0xff061A43),
                                           border: Border.all(
                                             color: Colors.white.withOpacity(
                                               .08,
                                             ),
+                                            width: 1,
                                           ),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: Colors.black.withOpacity(
+                                                .16,
+                                              ),
+                                              blurRadius: 10,
+                                              offset: const Offset(0, 4),
+                                            ),
+                                          ],
                                         ),
                                         child: Center(
                                           child: Container(
-                                            height: 34,
-                                            width: 34,
+                                            height: 38,
+                                            width: 38,
                                             decoration: BoxDecoration(
                                               shape: BoxShape.circle,
                                               image: DecorationImage(
@@ -1048,8 +1149,9 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                         ),
                                       ),
 
-                                      const SizedBox(width: 8),
+                                      const SizedBox(width: 10),
 
+                                      /// TITLE + NUMBER
                                       Expanded(
                                         flex: 3,
                                         child: Column(
@@ -1057,36 +1159,43 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                               MainAxisAlignment.center,
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
+                                          textDirection: TextDirection.ltr,
                                           children: [
                                             Text(
                                               data.bundle!.bundleTitle
                                                   .toString(),
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
+                                              textAlign: TextAlign.left,
                                               style: const TextStyle(
                                                 color: Colors.white,
-                                                fontWeight: FontWeight.w700,
+                                                fontWeight: FontWeight.w800,
                                                 fontSize: 13,
                                               ),
                                             ),
-                                            const SizedBox(height: 3),
+                                            const SizedBox(height: 4),
                                             Text(
                                               data.rechargebleAccount
                                                   .toString(),
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
+                                              textAlign: TextAlign.left,
                                               style: TextStyle(
                                                 color: Colors.white.withOpacity(
-                                                  .60,
+                                                  .62,
                                                 ),
-                                                fontWeight: FontWeight.w500,
                                                 fontSize: 11,
+                                                fontWeight: FontWeight.w700,
+                                                letterSpacing: .2,
                                               ),
                                             ),
                                           ],
                                         ),
                                       ),
 
+                                      const SizedBox(width: 8),
+
+                                      /// AMOUNT
                                       Expanded(
                                         flex: 2,
                                         child: Center(
@@ -1094,15 +1203,17 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                             data.bundle!.amount.toString(),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
+                                            textAlign: TextAlign.center,
                                             style: const TextStyle(
-                                              fontWeight: FontWeight.w800,
-                                              fontSize: 14,
+                                              fontWeight: FontWeight.w900,
+                                              fontSize: 17,
                                               color: Colors.white,
                                             ),
                                           ),
                                         ),
                                       ),
 
+                                      /// STATUS TEXT
                                       Expanded(
                                         flex: 2,
                                         child: Center(
@@ -1120,6 +1231,7 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                                   ),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
+                                            textAlign: TextAlign.center,
                                             style: TextStyle(
                                               fontSize: 11,
                                               color:
@@ -1129,7 +1241,7 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                                         "1"
                                                   ? const Color(0xff39D98A)
                                                   : const Color(0xffFF5C5C),
-                                              fontWeight: FontWeight.w700,
+                                              fontWeight: FontWeight.w800,
                                             ),
                                           ),
                                         ),
@@ -1137,9 +1249,10 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
 
                                       const SizedBox(width: 6),
 
+                                      /// STATUS ICON - RIGHT SIDE
                                       Container(
-                                        height: 38,
-                                        width: 38,
+                                        height: 36,
+                                        width: 36,
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
                                           color: data.status.toString() == "0"
@@ -1166,7 +1279,7 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                                 : data.status.toString() == "1"
                                                 ? "assets/icons/success.png"
                                                 : "assets/icons/reject.png",
-                                            height: 22,
+                                            height: 21,
                                           ),
                                         ),
                                       ),
@@ -1272,5 +1385,171 @@ Widget _premiumPriceText({
         ),
       ),
     ],
+  );
+}
+
+Widget _watandarInputBox({required Widget child}) {
+  return Container(
+    height: 58,
+    width: double.infinity,
+    padding: const EdgeInsets.symmetric(horizontal: 12),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(20),
+      gradient: LinearGradient(
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
+        colors: [
+          const Color(0xff10417A).withOpacity(.78),
+          const Color(0xff082756).withOpacity(.78),
+        ],
+      ),
+      border: Border.all(
+        color: const Color(0xff2589FF).withOpacity(.92),
+        width: 1.4,
+      ),
+      boxShadow: [
+        BoxShadow(
+          color: const Color(0xff2589FF).withOpacity(.12),
+          blurRadius: 24,
+          offset: const Offset(0, 6),
+        ),
+      ],
+    ),
+    child: child,
+  );
+}
+
+Widget _watandarRateCard({
+  required String label,
+  required String symbol,
+  required String price,
+  required bool isSelling,
+}) {
+  final Color borderColor = isSelling
+      ? const Color(0xff28EFCA)
+      : const Color(0xffFFC51E);
+
+  final Color titleColor = isSelling
+      ? const Color(0xff29F0D0)
+      : const Color(0xffFFC51E);
+
+  return Directionality(
+    textDirection: TextDirection.ltr,
+    child: Container(
+      height: 88,
+      padding: const EdgeInsets.only(top: 15, left: 8, right: 8),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: isSelling
+              ? [
+                  const Color(0xff104E64).withOpacity(.88),
+                  const Color(0xff03234F).withOpacity(.82),
+                ]
+              : [
+                  const Color(0xff8B6F1B).withOpacity(.62),
+                  const Color(0xff06254E).withOpacity(.82),
+                ],
+        ),
+        border: Border.all(color: borderColor, width: 1.6),
+        boxShadow: [
+          BoxShadow(
+            color: borderColor.withOpacity(.13),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Row(
+            textDirection: TextDirection.ltr,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              /// FIRST ICON
+              Container(
+                height: 22,
+                width: 22,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: titleColor.withOpacity(.22),
+                ),
+                child: Icon(
+                  isSelling
+                      ? Icons.arrow_upward_rounded
+                      : Icons.arrow_downward_rounded,
+                  color: titleColor,
+                  size: 17,
+                ),
+              ),
+
+              const SizedBox(width: 7),
+
+              /// SECOND LABEL
+              Text(
+                label,
+                textDirection: TextDirection.ltr,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+
+              const SizedBox(width: 6),
+
+              /// THIRD CURRENCY CODE
+              Text(
+                symbol,
+                textDirection: TextDirection.ltr,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: titleColor,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 5),
+
+          Text(
+            price,
+            textDirection: TextDirection.ltr,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 18,
+              height: 1.1,
+              fontWeight: FontWeight.w900,
+              letterSpacing: .2,
+            ),
+          ),
+
+          const SizedBox(height: 2),
+
+          Text(
+            symbol,
+            textDirection: TextDirection.ltr,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: isSelling
+                  ? const Color(0xff26EACB)
+                  : const Color(0xffBFC9DC),
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    ),
   );
 }
