@@ -664,7 +664,7 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                   child: const Icon(
                                     Icons.flash_on_rounded,
                                     color: Color(0xffFFC425),
-                                    size: 28,
+                                    size: 20,
                                   ),
                                 ),
                               ],
@@ -878,7 +878,7 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                               overflow: TextOverflow.ellipsis,
                                               textAlign: TextAlign.left,
                                               style: const TextStyle(
-                                                color: Colors.white,
+                                                color: Colors.yellowAccent,
                                                 fontWeight: FontWeight.w800,
                                                 fontSize: 13,
                                               ),
@@ -1168,7 +1168,7 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                               overflow: TextOverflow.ellipsis,
                                               textAlign: TextAlign.left,
                                               style: const TextStyle(
-                                                color: Colors.white,
+                                                color: Colors.yellowAccent,
                                                 fontWeight: FontWeight.w800,
                                                 fontSize: 13,
                                               ),

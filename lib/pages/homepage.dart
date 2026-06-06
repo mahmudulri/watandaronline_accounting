@@ -294,7 +294,7 @@ class _HomepageState extends State<Homepage> {
                             ),
                             Column(
                               children: [
-                                Icon(Icons.notifications, color: Colors.white),
+                                Icon(Icons.notifications, color: Colors.yellow),
                               ],
                             ),
                           ],
