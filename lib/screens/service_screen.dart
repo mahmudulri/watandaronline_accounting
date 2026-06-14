@@ -37,7 +37,7 @@ class _NewServiceScreenState extends State<NewServiceScreen> {
 
   final List<String> imageList = [
     "assets/icons/social-media1.png",
-    "assets/icons/intcall.jpeg",
+    "assets/icons/intcall.png",
     "assets/icons/social-media3.png",
     "assets/icons/social-media4.png",
     "assets/icons/social-media5.png",

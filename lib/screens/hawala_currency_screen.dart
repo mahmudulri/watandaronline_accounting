@@ -1,12 +1,9 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 import '../controllers/hawala_currency_controller.dart';
 import '../global controller/languages_controller.dart';
-import '../utils/colors.dart';
 
 class HawalaCurrencyScreen extends StatefulWidget {
   const HawalaCurrencyScreen({super.key});
@@ -18,10 +15,21 @@ class HawalaCurrencyScreen extends StatefulWidget {
 class _HawalaCurrencyScreenState extends State<HawalaCurrencyScreen> {
   final box = GetStorage();
 
-  HawalaCurrencyController hawalacurrencycontroller = Get.put(
+  final HawalaCurrencyController hawalacurrencycontroller = Get.put(
     HawalaCurrencyController(),
   );
-  LanguagesController languagesController = Get.put(LanguagesController());
+
+  final LanguagesController languagesController = Get.put(
+    LanguagesController(),
+  );
+
+  static const Color bgColor = Color(0xff010E2A);
+  static const Color tableBgOne = Color(0xff062A63);
+  static const Color tableBgTwo = Color(0xff02153A);
+  static const Color goldColor = Color(0xffF0B953);
+  static const Color greenColor = Color(0xff36F2B2);
+  static const Color blueTextColor = Color(0xff58A6FF);
+  static const Color borderBlue = Color(0xff1476FF);
 
   @override
   void initState() {
@@ -31,28 +39,27 @@ class _HawalaCurrencyScreenState extends State<HawalaCurrencyScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var screenHeight = MediaQuery.of(context).size.height;
-    var screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
-      backgroundColor: const Color(0xff010E2A),
+      backgroundColor: bgColor,
       appBar: AppBar(
-        backgroundColor: const Color(0xff010E2A),
+        backgroundColor: bgColor,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
-
         leading: IconButton(
           onPressed: () {
             Get.back();
           },
           icon: const Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: Color(0xffF0B953),
+            color: goldColor,
             size: 20,
           ),
         ),
-
         title: Text(
           languagesController.tr("HAWALA_RATES"),
           style: const TextStyle(
@@ -66,236 +73,250 @@ class _HawalaCurrencyScreenState extends State<HawalaCurrencyScreen> {
       body: Container(
         height: screenHeight,
         width: screenWidth,
-        decoration: BoxDecoration(),
+        color: bgColor,
         child: Padding(
-          padding: EdgeInsets.all(12.0),
-          child: Column(
-            children: [
-              Expanded(
-                child: Obx(
-                  () => hawalacurrencycontroller.isLoading.value == false
-                      ? ListView.builder(
-                          itemCount: hawalacurrencycontroller
-                              .allcurrencylist
-                              .value
-                              .data!
-                              .rates!
-                              .length,
-                          itemBuilder: (context, index) {
-                            final data = hawalacurrencycontroller
-                                .allcurrencylist
-                                .value
-                                .data!
-                                .rates![index];
-                            return Container(
-                              margin: const EdgeInsets.only(bottom: 12),
-                              width: screenWidth,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(22),
-                                gradient: const LinearGradient(
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                  colors: [
-                                    Color(0xff0B2A66),
-                                    Color(0xff04163E),
-                                  ],
-                                ),
-                                border: Border.all(
-                                  color: Colors.white.withOpacity(.08),
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.blue.withOpacity(.15),
-                                    blurRadius: 14,
-                                    offset: const Offset(0, 6),
-                                  ),
-                                ],
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(14),
-                                child: Column(
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Container(
-                                          height: 42,
-                                          width: 42,
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: const Color(
-                                              0xffF0B953,
-                                            ).withOpacity(.15),
-                                            border: Border.all(
-                                              color: const Color(
-                                                0xffF0B953,
-                                              ).withOpacity(.25),
-                                            ),
-                                          ),
-                                          child: const Icon(
-                                            Icons.currency_exchange_rounded,
-                                            color: Color(0xffF0B953),
-                                            size: 22,
-                                          ),
-                                        ),
+          padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
+          child: Obx(() {
+            if (hawalacurrencycontroller.isLoading.value) {
+              return const Center(
+                child: CircularProgressIndicator(color: goldColor),
+              );
+            }
 
-                                        const SizedBox(width: 12),
+            final rates =
+                hawalacurrencycontroller.allcurrencylist.value.data?.rates ??
+                [];
 
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                "${data.fromCurrency!.name} → ${data.toCurrency!.name}",
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                                style: const TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: 15,
-                                                  fontWeight: FontWeight.w800,
-                                                ),
-                                              ),
+            if (rates.isEmpty) {
+              return Center(
+                child: Text(
+                  languagesController.tr("NO_DATA_FOUND"),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              );
+            }
 
-                                              const SizedBox(height: 4),
+            return Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [tableBgOne, tableBgTwo],
+                ),
+                border: Border.all(color: borderBlue.withOpacity(.35)),
+                boxShadow: [
+                  BoxShadow(
+                    color: borderBlue.withOpacity(.18),
+                    blurRadius: 22,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Column(
+                  children: [
+                    _tableHeader(),
+                    Expanded(
+                      child: ListView.builder(
+                        physics: const BouncingScrollPhysics(),
+                        padding: EdgeInsets.zero,
+                        itemCount: rates.length,
+                        itemBuilder: (context, index) {
+                          final data = rates[index];
 
-                                              Text(
-                                                "${languagesController.tr("AMOUNT")} : ${data.amount}",
-                                                style: TextStyle(
-                                                  color: Colors.white
-                                                      .withOpacity(.60),
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 10,
-                                            vertical: 6,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white.withOpacity(
-                                              .05,
-                                            ),
-                                            borderRadius: BorderRadius.circular(
-                                              12,
-                                            ),
-                                            border: Border.all(
-                                              color: Colors.white.withOpacity(
-                                                .08,
-                                              ),
-                                            ),
-                                          ),
-                                          child: Text(
-                                            data.toCurrency!.symbol.toString(),
-                                            style: const TextStyle(
-                                              color: Color(0xffF0B953),
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.w800,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-
-                                    const SizedBox(height: 14),
-
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: _hawalaRateBox(
-                                            title: languagesController.tr(
-                                              "BUYING",
-                                            ),
-                                            value: data.buyRate.toString(),
-                                            symbol: data.toCurrency!.symbol
-                                                .toString(),
-                                            icon: Icons.trending_down_rounded,
-                                            color: const Color(0xffF0B953),
-                                          ),
-                                        ),
-
-                                        const SizedBox(width: 10),
-
-                                        Expanded(
-                                          child: _hawalaRateBox(
-                                            title: languagesController.tr(
-                                              "SELLING",
-                                            ),
-                                            value: data.sellRate.toString(),
-                                            symbol: data.toCurrency!.symbol
-                                                .toString(),
-                                            icon: Icons.trending_up_rounded,
-                                            color: const Color(0xff39D98A),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
-                          },
-                        )
-                      : Center(child: CircularProgressIndicator()),
+                          return _rateRow(
+                            amount: data.amount.toString(),
+                            from: data.fromCurrency?.name.toString() ?? "-",
+                            fromSymbol:
+                                data.fromCurrency?.symbol.toString() ?? "",
+                            to: data.toCurrency?.name.toString() ?? "-",
+                            toSymbol: data.toCurrency?.symbol.toString() ?? "",
+                            buying: data.buyRate.toString(),
+                            selling: data.sellRate.toString(),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
+            );
+          }),
+        ),
+      ),
+    );
+  }
+
+  Widget _tableHeader() {
+    return Container(
+      height: 50,
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(.06),
+        border: Border(
+          bottom: BorderSide(color: Colors.white.withOpacity(.08)),
+        ),
+      ),
+      child: Row(
+        children: [
+          _headerCell(languagesController.tr("AMOUNT"), flex: 2),
+          _headerCell(languagesController.tr("FROM"), flex: 2),
+          _headerCell(languagesController.tr("TO"), flex: 2),
+          _headerCell(languagesController.tr("BUYING"), flex: 2),
+          _headerCell(languagesController.tr("SELLING"), flex: 2),
+        ],
+      ),
+    );
+  }
+
+  Widget _headerCell(String title, {required int flex}) {
+    return Expanded(
+      flex: flex,
+      child: Container(
+        height: double.infinity,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          border: Border(
+            right: BorderSide(color: Colors.white.withOpacity(.08)),
+          ),
+        ),
+        child: Text(
+          title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 11.5,
+            fontWeight: FontWeight.w800,
           ),
         ),
       ),
     );
   }
-}
 
-Widget _hawalaRateBox({
-  required String title,
-  required String value,
-  required String symbol,
-  required IconData icon,
-  required Color color,
-}) {
-  return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-    decoration: BoxDecoration(
-      color: Colors.white.withOpacity(.04),
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: Colors.white.withOpacity(.08)),
-    ),
-    child: Column(
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: color, size: 16),
-            const SizedBox(width: 5),
-            Text(
-              title,
-              style: TextStyle(
-                color: Colors.white.withOpacity(.65),
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
+  Widget _rateRow({
+    required String amount,
+    required String from,
+    required String fromSymbol,
+    required String to,
+    required String toSymbol,
+    required String buying,
+    required String selling,
+  }) {
+    return Container(
+      height: 74,
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: Colors.white.withOpacity(.08)),
+        ),
+      ),
+      child: Row(
+        children: [
+          _bodyCell(
+            flex: 2,
+            child: Text(
+              amount,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: goldColor,
+                fontSize: 13,
+                fontWeight: FontWeight.w900,
               ),
             ),
-          ],
+          ),
+          _bodyCell(
+            flex: 2,
+            child: _currencyMiniInfo(name: from, symbol: fromSymbol),
+          ),
+          _bodyCell(
+            flex: 2,
+            child: _currencyMiniInfo(name: to, symbol: toSymbol),
+          ),
+          _bodyCell(
+            flex: 2,
+            child: Text(
+              buying,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: greenColor,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          _bodyCell(
+            flex: 2,
+            child: Text(
+              selling,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: blueTextColor,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _bodyCell({required Widget child, required int flex}) {
+    return Expanded(
+      flex: flex,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 8),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          border: Border(
+            right: BorderSide(color: Colors.white.withOpacity(.08)),
+          ),
         ),
+        child: child,
+      ),
+    );
+  }
 
-        const SizedBox(height: 8),
-
+  Widget _currencyMiniInfo({required String name, required String symbol}) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
         Text(
-          "$value $symbol",
+          symbol.isEmpty ? name : symbol,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 12.5,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          name,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
           style: TextStyle(
-            color: color,
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
+            color: Colors.white.withOpacity(.60),
+            fontSize: 10,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ],
-    ),
-  );
+    );
+  }
 }

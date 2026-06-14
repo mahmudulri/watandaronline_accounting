@@ -409,5 +409,12 @@
   "UPDATE_COUNTER_PARTY": "تحديث الطرف المقابل",
   "LANGUAGES": "اللغات",
   "BUYING": "شراء",
-  "SELLING": "بيع"
+  "SELLING": "بيع",
+  "FINANCIAL_REPORT": "التقرير المالي",
+  "COMISSION": "العمولة",
+  "IDENTITY_PHOTO": "صورة الهوية",
+  "IDENTITY_DOCUMENTS": "مستندات الهوية",
+  "PHOTO_DOCUMENTS": "مستندات الصور",
+  "TAP_TO_UPLOAD_IDENTITY_DOCUMENTS": "اضغط لرفع مستندات الهوية",
+  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "اضغط لرفع صورة الهوية"
 }

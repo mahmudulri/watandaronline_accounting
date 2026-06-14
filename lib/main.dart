@@ -72,6 +72,8 @@ class _MyAppState extends State<MyApp> {
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
+      defaultTransition: Transition.noTransition,
+      transitionDuration: Duration.zero,
       initialRoute: splash,
       getPages: myroutes,
     );

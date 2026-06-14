@@ -1,20 +1,15 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
-import 'package:watandaronline/controllers/language_controller.dart';
-import 'package:watandaronline/controllers/place_order_controller.dart';
-import 'package:watandaronline/routes/routes.dart';
 
 import '../controllers/confirm_pin_controller.dart';
 import '../global controller/languages_controller.dart';
-import 'result_screen.dart';
+import '../routes/routes.dart';
+import '../utils/colors.dart';
 
 class ConfirmPinScreen extends StatefulWidget {
-  ConfirmPinScreen({super.key});
+  const ConfirmPinScreen({super.key});
 
   @override
   State<ConfirmPinScreen> createState() => _ConfirmPinScreenState();
@@ -30,7 +25,6 @@ class _ConfirmPinScreenState extends State<ConfirmPinScreen> {
   void initState() {
     super.initState();
 
-    // Step 2: Request focus when the page loads
     WidgetsBinding.instance.addPostFrameCallback((_) {
       FocusScope.of(context).requestFocus(_focusNode);
     });
@@ -38,303 +32,292 @@ class _ConfirmPinScreenState extends State<ConfirmPinScreen> {
 
   @override
   void dispose() {
-    _focusNode.dispose(); // Don't forget to dispose the FocusNode
+    _focusNode.dispose();
     super.dispose();
+  }
+
+  Future<void> verifyPin() async {
+    if (confirmPinController.isLoading.value) return;
+
+    if (confirmPinController.pinController.text.isEmpty ||
+        confirmPinController.pinController.text.length != 4) {
+      Fluttertoast.showToast(
+        msg: languagesController.tr("ENTER_YOUR_PIN"),
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: Colors.black,
+        textColor: Colors.white,
+        fontSize: 16.0,
+      );
+      return;
+    }
+
+    await confirmPinController.verify();
+
+    if (confirmPinController.loadsuccess.value == false) {
+      Get.toNamed(resultscreen);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    var screenHeight = MediaQuery.of(context).size.height;
-    var screenWidth = MediaQuery.of(context).size.width;
-    // ignore: deprecated_member_use
+    final screenWidth = MediaQuery.of(context).size.width;
+
     return WillPopScope(
       onWillPop: () async {
         confirmPinController.pinController.clear();
         return true;
       },
       child: SafeArea(
+        top: false,
         child: Scaffold(
-          body: Container(
-            height: screenHeight,
-            width: screenWidth,
+          resizeToAvoidBottomInset: false,
+          backgroundColor: const Color(0xff02153A),
+          appBar: AppBar(
+            backgroundColor: const Color(0xff02153A),
+            elevation: 0,
+            centerTitle: true,
+            leading: GestureDetector(
+              onTap: () {
+                confirmPinController.pinController.clear();
+                Navigator.pop(context);
+              },
+              child: const Icon(Icons.arrow_back, color: Colors.white),
+            ),
+            title: Text(
+              languagesController.tr("CONFIRM_YOUR_PIN"),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          body: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Lottie.asset('assets/loties/pin.json'),
-                Container(
-                  height: 50,
-                  child: Obx(
-                    () => Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          confirmPinController.isLoading.value == false
-                              ? languagesController.tr("CONFIRM_YOUR_PIN")
-                              : languagesController.tr("PLEASE_WAIT"),
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 15,
-                          ),
-                        ),
-                        SizedBox(
-                          width: 10,
-                        ),
-                        confirmPinController.isLoading.value == true
-                            ? Center(
-                                child: CircularProgressIndicator(
-                                  color: Colors.black,
-                                ),
-                              )
-                            : SizedBox(),
-                      ],
-                    ),
-                  ),
-                ),
-                // OTPInput(),
-                Container(
-                  height: 40,
-                  width: 100,
-                  // color: Colors.red,
-                  child: TextField(
-                    focusNode: _focusNode,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                    ),
-                    controller: confirmPinController.pinController,
-                    maxLength: 4,
-                    textAlign: TextAlign.center,
-                    keyboardType: TextInputType.phone,
-                    decoration: InputDecoration(
-                      counterText: '',
-                      focusedBorder: UnderlineInputBorder(
-                        borderSide: BorderSide(color: Colors.grey, width: 2.0),
-                      ),
-                      enabledBorder: UnderlineInputBorder(
-                        borderSide: BorderSide(color: Colors.grey, width: 2.0),
-                      ),
-                      errorBorder: UnderlineInputBorder(
-                        borderSide: BorderSide(color: Colors.grey, width: 2.0),
-                      ),
-                      focusedErrorBorder: UnderlineInputBorder(
-                        borderSide: BorderSide(color: Colors.grey, width: 2.0),
-                      ),
-                    ),
-                  ),
-                ),
-                // SizedBox(
-                //   height: 15,
-                // ),
-                // GestureDetector(
-                //   onTap: () {},
-                //   child: Icon(FontAwesomeIcons.rotateRight),
-                // ),
+                const SizedBox(height: 25),
 
-                SizedBox(
-                  height: 15,
-                ),
+                Container(
+                  width: screenWidth,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 25,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(26),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xff0B2A66), Color(0xff04163E)],
+                    ),
+                    border: Border.all(
+                      color: Colors.white.withOpacity(.08),
+                      width: 1,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.blue.withOpacity(.20),
+                        blurRadius: 16,
+                        spreadRadius: 1,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: 170,
+                        child: Lottie.asset(
+                          'assets/loties/pin.json',
+                          fit: BoxFit.contain,
+                        ),
+                      ),
 
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pop(context);
-                        confirmPinController.pinController.clear();
-                      },
-                      child: Container(
-                        height: 60,
-                        width: 120,
+                      const SizedBox(height: 8),
+
+                      Obx(
+                        () => Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              confirmPinController.isLoading.value == false
+                                  ? languagesController.tr("CONFIRM_YOUR_PIN")
+                                  : languagesController.tr("PLEASE_WAIT"),
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 16,
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            confirmPinController.isLoading.value == true
+                                ? const SizedBox(
+                                    height: 18,
+                                    width: 18,
+                                    child: CircularProgressIndicator(
+                                      color: Colors.white,
+                                      strokeWidth: 1.5,
+                                    ),
+                                  )
+                                : const SizedBox(),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(height: 22),
+
+                      Container(
+                        height: 58,
+                        width: 150,
                         decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(18),
+                          color: Colors.white.withOpacity(.06),
                           border: Border.all(
+                            color: Colors.white.withOpacity(.12),
                             width: 1,
-                            color: Colors.grey,
                           ),
-                          borderRadius: BorderRadius.circular(5),
                         ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 5),
-                          child: Center(
-                            child: Text(
-                              languagesController.tr("CANCEL"),
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontWeight: FontWeight.w500,
-                                fontSize: 15,
-                              ),
+                        child: TextField(
+                          focusNode: _focusNode,
+                          controller: confirmPinController.pinController,
+                          maxLength: 4,
+                          textAlign: TextAlign.center,
+                          keyboardType: TextInputType.phone,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 22,
+                            letterSpacing: 8,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          decoration: InputDecoration(
+                            counterText: '',
+                            hintText: '••••',
+                            hintStyle: TextStyle(
+                              color: Colors.white.withOpacity(.30),
+                              fontSize: 22,
+                              letterSpacing: 8,
+                            ),
+                            border: InputBorder.none,
+                            contentPadding: const EdgeInsets.only(
+                              top: 14,
+                              left: 8,
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    SizedBox(
-                      width: 10,
-                    ),
-                    GestureDetector(
-                        onTap: () async {
-                          if (confirmPinController.isLoading.value == false) {
-                            print("pin is...." +
-                                confirmPinController.pinController.text
-                                    .toString());
-                            if (confirmPinController
-                                    .pinController.text.isEmpty ||
-                                confirmPinController
-                                        .pinController.text.length !=
-                                    4) {
-                              Fluttertoast.showToast(
-                                  msg: languagesController.tr("ENTER_YOUR_PIN"),
-                                  toastLength: Toast.LENGTH_SHORT,
-                                  gravity: ToastGravity.BOTTOM,
-                                  timeInSecForIosWeb: 1,
-                                  backgroundColor: Colors.black,
-                                  textColor: Colors.white,
-                                  fontSize: 16.0);
-                            } else {
-                              await confirmPinController.verify();
-                              if (confirmPinController.loadsuccess.value ==
-                                  false) {
-                                Get.toNamed(resultscreen);
-                              } else {
-                                print("errorBD");
-                              }
-                            }
-                          } else {
-                            print("Working");
-                          }
-                        },
-                        child: Obx(
-                          () => Container(
-                            height: 60,
-                            width: 120,
-                            decoration: BoxDecoration(
-                              color:
-                                  confirmPinController.isLoading.value == false
-                                      ? Colors.green
-                                      : Colors.grey,
-                              border: Border.all(
-                                width: 1,
-                                color: Colors.grey,
-                              ),
-                              borderRadius: BorderRadius.circular(5),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 5),
-                              child: Center(
-                                child: Text(
-                                  languagesController.tr("VERIFY"),
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 15,
+
+                      const SizedBox(height: 28),
+
+                      Row(
+                        children: [
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: () {
+                                Navigator.pop(context);
+                                confirmPinController.pinController.clear();
+                              },
+                              child: Container(
+                                height: 56,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(18),
+                                  color: Colors.white.withOpacity(.06),
+                                  border: Border.all(
+                                    color: Colors.white.withOpacity(.12),
+                                  ),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    languagesController.tr("CANCEL"),
+                                    style: const TextStyle(
+                                      color: Colors.white70,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 15,
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
-                        )),
-                  ],
+
+                          const SizedBox(width: 12),
+
+                          Expanded(
+                            child: Obx(
+                              () => GestureDetector(
+                                onTap: verifyPin,
+                                child: Container(
+                                  height: 56,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(18),
+                                    gradient:
+                                        confirmPinController.isLoading.value ==
+                                            false
+                                        ? const LinearGradient(
+                                            colors: [
+                                              Color(0xff1E5EFF),
+                                              Color(0xff0A2F7A),
+                                            ],
+                                          )
+                                        : null,
+                                    color:
+                                        confirmPinController.isLoading.value ==
+                                            true
+                                        ? Colors.grey.withOpacity(.45)
+                                        : null,
+                                    boxShadow:
+                                        confirmPinController.isLoading.value ==
+                                            false
+                                        ? [
+                                            BoxShadow(
+                                              color: Colors.blue.withOpacity(
+                                                .28,
+                                              ),
+                                              blurRadius: 10,
+                                              spreadRadius: 1,
+                                              offset: const Offset(0, 4),
+                                            ),
+                                          ]
+                                        : [],
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      languagesController.tr("VERIFY"),
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 15,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
+                const Spacer(),
+
+                Obx(
+                  () => confirmPinController.isLoading.value == true
+                      ? Padding(
+                          padding: const EdgeInsets.only(bottom: 22),
+                          child: CircularProgressIndicator(
+                            color: AppColors.defaultColor,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : const SizedBox(),
                 ),
               ],
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class OTPInput extends StatefulWidget {
-  @override
-  _OTPInputState createState() => _OTPInputState();
-}
-
-class _OTPInputState extends State<OTPInput> {
-  // Define controllers and focus nodes for each OTP box
-  late List<TextEditingController> _controllers;
-  late List<FocusNode> _focusNodes;
-
-  final ConfirmPinController confirmPinController =
-      Get.put(ConfirmPinController());
-
-  @override
-  void initState() {
-    super.initState();
-    _controllers = List.generate(4, (_) => TextEditingController());
-    _focusNodes = List.generate(4, (_) => FocusNode());
-  }
-
-  @override
-  void dispose() {
-    for (var controller in _controllers) {
-      controller.dispose();
-    }
-    for (var focusNode in _focusNodes) {
-      focusNode.dispose();
-    }
-    super.dispose();
-  }
-
-  // Function to handle text change and move focus
-  void _handleChange(String value, int index) {
-    if (value.length == 1) {
-      if (index < 3) {
-        FocusScope.of(context).requestFocus(_focusNodes[index + 1]);
-      } else {
-        FocusScope.of(context).unfocus();
-      }
-    }
-    _updatePinController();
-  }
-
-  void _updatePinController() {
-    String pin = _controllers.map((controller) => controller.text).join();
-
-    confirmPinController.pinController.text = pin;
-  }
-
-  // Function to reset all input fields
-  void _resetFields() {
-    confirmPinController.pinController.clear();
-    for (var controller in _controllers) {
-      controller.clear();
-    }
-    FocusScope.of(context).requestFocus(_focusNodes[0]);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(20.0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: List.generate(4, (index) {
-              return SizedBox(
-                width: 50,
-                child: TextFormField(
-                  controller: _controllers[index],
-                  focusNode: _focusNodes[index],
-                  keyboardType: TextInputType.number,
-                  textAlign: TextAlign.center,
-                  maxLength: 1,
-                  decoration: InputDecoration(
-                    counterText: '',
-                    border: OutlineInputBorder(),
-                  ),
-                  onChanged: (value) => _handleChange(value, index),
-                ),
-              );
-            }),
-          ),
-          SizedBox(height: 10),
-          GestureDetector(
-            onTap: _resetFields,
-            child: Icon(FontAwesomeIcons.rotateRight),
-          ),
-        ],
       ),
     );
   }

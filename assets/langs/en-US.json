@@ -410,5 +410,12 @@
     "UPDATE_COUNTER_PARTY": "Update counter party",
     "LANGUAGES": "Languages",
     "BUYING": "Buying",
-    "SELLING": "Selling"
+    "SELLING": "Selling",
+    "FINANCIAL_REPORT": "Financial Report",
+    "COMISSION": "Commission",
+    "IDENTITY_PHOTO": "Identity Photo",
+    "IDENTITY_DOCUMENTS": "Identity Documents",
+    "PHOTO_DOCUMENTS": "Photo Documents",
+    "TAP_TO_UPLOAD_IDENTITY_DOCUMENTS": "Tap to Upload Identity Documents",
+    "TAP_TO_UPLOAD_IDENTITY_PHOTO": "Tap to Upload Identity Photo"
 }

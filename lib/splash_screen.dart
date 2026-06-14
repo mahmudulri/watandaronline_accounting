@@ -26,6 +26,13 @@ class _SplashScreenState extends State<SplashScreen> {
   final box = GetStorage();
   @override
   void initState() {
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Color(0xff010E2A),
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
+    );
     Future.delayed(Duration(seconds: 2), () => checkData());
 
     super.initState();
@@ -96,12 +103,6 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle.light.copyWith(
-        statusBarColor: Colors.blue, // Optional: makes status bar transparent
-      ),
-    );
-
     return Scaffold(
       backgroundColor: const Color(0xff010E2A),
       body: Container(
@@ -140,7 +141,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(18),
-                    child: Image.asset("assets/icons/logo.png"),
+                    child: Image.asset("assets/icons/whitelogo.png"),
                   ),
                 ),
 

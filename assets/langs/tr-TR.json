@@ -409,5 +409,12 @@
   "UPDATE_COUNTER_PARTY": "Karşı tarafı güncelle",
   "LANGUAGES": "Diller",
   "BUYING": "Alış",
-  "SELLING": "Satış"
+  "SELLING": "Satış",
+  "FINANCIAL_REPORT": "Finansal Rapor",
+  "COMISSION": "Komisyon",
+  "IDENTITY_PHOTO": "Kimlik Fotoğrafı",
+  "IDENTITY_DOCUMENTS": "Kimlik Belgeleri",
+  "PHOTO_DOCUMENTS": "Fotoğraf Belgeleri",
+  "TAP_TO_UPLOAD_IDENTITY_DOCUMENTS": "Kimlik Belgelerini Yüklemek İçin Dokunun",
+  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "Kimlik Fotoğrafını Yüklemek İçin Dokunun"
 }

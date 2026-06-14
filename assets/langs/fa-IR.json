@@ -409,5 +409,12 @@
   "UPDATE_COUNTER_PARTY": "به‌روزرسانی طرف مقابل",
   "LANGUAGES": "زبان‌ها",
   "BUYING": "خرید",
-  "SELLING": "فروش"
+  "SELLING": "فروش",
+  "FINANCIAL_REPORT": "گزارش های مالی",
+  "COMISSION": "کمیسیون",
+  "IDENTITY_PHOTO": "عکس هویت",
+  "IDENTITY_DOCUMENTS": "مدارک هویتی",
+  "PHOTO_DOCUMENTS": "مدارک تصویری",
+  "TAP_TO_UPLOAD_IDENTITY_DOCUMENTS": "برای آپلود مدارک هویتی ضربه بزنید",
+  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "برای آپلود عکس هویتی ضربه بزنید"
 }

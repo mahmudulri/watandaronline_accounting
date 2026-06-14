@@ -50,23 +50,24 @@ class _CreateTransferScreenState extends State<CreateTransferScreen> {
     final box = GetStorage();
 
     return Scaffold(
+      backgroundColor: const Color(0xff02153A),
       appBar: AppBar(
         leading: GestureDetector(
           onTap: () {
             Get.back();
           },
-          child: Icon(Icons.arrow_back, color: Colors.black),
+          child: Icon(Icons.arrow_back, color: Colors.white),
         ),
         elevation: 0.0,
         scrolledUnderElevation: 0.0,
-        backgroundColor: AppColors.backgroundColor,
+        backgroundColor: const Color(0xff02153A),
         centerTitle: true,
         title: Text(
           languagesController.tr("CREATE_TRANSFER_REQUEST"),
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
-            color: Colors.black,
+            color: Colors.white,
           ),
         ),
       ),
@@ -74,146 +75,182 @@ class _CreateTransferScreenState extends State<CreateTransferScreen> {
       body: Container(
         height: screenHeight,
         width: screenWidth,
-        child: Column(
+        color: const Color(0xff071B3B),
+        child: ListView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(14, 14, 14, 18),
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Container(
-                height: 500,
-                decoration: BoxDecoration(
-                  color: Color(0xffEEF4FF),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.grey.withOpacity(0.2),
-                      spreadRadius: 2,
-                      blurRadius: 2,
-                      offset: Offset(0, 0),
-                    ),
-                  ],
-                  borderRadius: BorderRadius.circular(8),
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(24),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xff112B5A), Color(0xff071B3B)],
                 ),
-                width: screenWidth,
-                child: Padding(
-                  padding: const EdgeInsets.all(12.0),
-                  child: ListView(
-                    padding: EdgeInsets.all(0),
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            languagesController.tr("AMOUNT"),
-                            style: TextStyle(
-                              color: Colors.grey.shade600,
-                              fontSize: screenHeight * 0.020,
+                border: Border.all(color: Colors.white.withOpacity(.09)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(.18),
+                    blurRadius: 12,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _fieldTitle(languagesController.tr("AMOUNT")),
+                  const SizedBox(height: 8),
+
+                  Container(
+                    height: 58,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(18),
+                      color: Colors.white.withOpacity(.07),
+                      border: Border.all(color: Colors.white.withOpacity(.10)),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          flex: 3,
+                          child: TextField(
+                            keyboardType: TextInputType.phone,
+                            controller: controller.amountController,
+                            cursorColor: const Color(0xffF4C542),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                            ),
+                            decoration: InputDecoration(
+                              border: InputBorder.none,
+                              hintText: languagesController.tr("AMOUNT"),
+                              hintStyle: TextStyle(
+                                color: Colors.white.withOpacity(.42),
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
-                        ],
-                      ),
-                      SizedBox(height: 5),
-                      Container(
-                        height: 60,
-                        width: screenWidth,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            width: 1,
-                            color: Colors.grey.shade300,
-                          ),
-                          color: Color(0xffF9FAFB),
                         ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
+
+                        const SizedBox(width: 12),
+
+                        Container(
+                          height: 34,
+                          width: 1,
+                          color: Colors.white.withOpacity(.14),
+                        ),
+
+                        const SizedBox(width: 12),
+
+                        Expanded(
+                          flex: 2,
                           child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Expanded(
-                                flex: 3,
-                                child: Container(
-                                  // color: Colors.red,
-                                  child: TextField(
-                                    keyboardType: TextInputType.phone,
-                                    controller: controller.amountController,
-                                    decoration: InputDecoration(
-                                      border: InputBorder.none,
-                                    ),
-                                    style: TextStyle(),
-                                  ),
+                              Flexible(
+                                child: KText(
+                                  text: dashboardController
+                                      .alldashboardData
+                                      .value
+                                      .data!
+                                      .userInfo!
+                                      .totalearning
+                                      .toString(),
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
-                              SizedBox(width: 10),
-                              Container(
-                                height: 40,
-                                width: 1,
-                                color: Colors.grey,
+                              Text(
+                                " / ",
+                                style: TextStyle(
+                                  color: Colors.white.withOpacity(.55),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
-                              SizedBox(width: 10),
-                              Expanded(
-                                flex: 2,
-                                child: Container(
-                                  child: Center(
-                                    child: Row(
-                                      children: [
-                                        KText(
-                                          text: dashboardController
-                                              .alldashboardData
-                                              .value
-                                              .data!
-                                              .userInfo!
-                                              .totalearning
-                                              .toString(),
-                                          fontSize: 16,
-                                        ),
-                                        Text(" / "),
-                                        GestureDetector(
-                                          onTap: () {
-                                            controller.amountController.text =
-                                                dashboardController
-                                                    .alldashboardData
-                                                    .value
-                                                    .data!
-                                                    .userInfo!
-                                                    .totalearning
-                                                    .toString();
-                                          },
-                                          child: KText(
-                                            text: "All",
-                                            color: Colors.black,
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
+                              GestureDetector(
+                                onTap: () {
+                                  controller.amountController.text =
+                                      dashboardController
+                                          .alldashboardData
+                                          .value
+                                          .data!
+                                          .userInfo!
+                                          .totalearning
+                                          .toString();
+                                },
+                                child: const KText(
+                                  text: "All",
+                                  color: Color(0xffF4C542),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w900,
                                 ),
                               ),
                             ],
                           ),
                         ),
-                      ),
-                      SizedBox(height: 12),
-                      Obx(
-                        () => DefaultButton(
-                          buttonName: controller.isLoading.value == false
-                              ? languagesController.tr("CREATE_NOW")
-                              : languagesController.tr("PLEASE_WAIT"),
-                          onPressed: () {
-                            if (controller.amountController.text.isNotEmpty) {
-                              controller.createnow();
-                            } else {
-                              Fluttertoast.showToast(
-                                msg: "Fill data",
-                                toastLength: Toast.LENGTH_SHORT,
-                                gravity: ToastGravity.CENTER,
-                                timeInSecForIosWeb: 1,
-                                backgroundColor: Colors.red,
-                                textColor: Colors.white,
-                                fontSize: 16.0,
-                              );
-                            }
-                          },
-                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            Obx(
+              () => GestureDetector(
+                onTap: controller.isLoading.value
+                    ? null
+                    : () {
+                        if (controller.amountController.text.isNotEmpty) {
+                          controller.createnow();
+                        } else {
+                          Fluttertoast.showToast(
+                            msg: "Fill data",
+                            toastLength: Toast.LENGTH_SHORT,
+                            gravity: ToastGravity.CENTER,
+                            timeInSecForIosWeb: 1,
+                            backgroundColor: Colors.red,
+                            textColor: Colors.white,
+                            fontSize: 16.0,
+                          );
+                        }
+                      },
+                child: Container(
+                  height: 54,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(18),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xffF4C542), Color(0xffD4A017)],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xffF4C542).withOpacity(.28),
+                        blurRadius: 14,
+                        offset: const Offset(0, 6),
                       ),
                     ],
+                  ),
+                  child: Center(
+                    child: Text(
+                      controller.isLoading.value == false
+                          ? languagesController.tr("CREATE_NOW")
+                          : languagesController.tr("PLEASE_WAIT"),
+                      style: const TextStyle(
+                        color: Color(0xff071B3B),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -223,6 +260,17 @@ class _CreateTransferScreenState extends State<CreateTransferScreen> {
       ),
     );
   }
+}
+
+Widget _fieldTitle(String title) {
+  return Text(
+    title,
+    style: TextStyle(
+      color: Colors.white.withOpacity(.72),
+      fontSize: 13.5,
+      fontWeight: FontWeight.w700,
+    ),
+  );
 }
 
 class ServiceBox extends StatelessWidget {

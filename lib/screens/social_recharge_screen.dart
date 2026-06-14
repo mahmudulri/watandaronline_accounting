@@ -292,7 +292,7 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
                                       child: CachedNetworkImage(
                                         imageUrl:
                                             data.company?.companyLogo ?? '',
-                                        fit: BoxFit.contain,
+                                        fit: BoxFit.fill,
 
                                         placeholder: (context, url) {
                                           return const Center(
@@ -740,7 +740,7 @@ class _SocialRechargeScreenState extends State<SocialRechargeScreen> {
                                                               .company!
                                                               .companyLogo
                                                               .toString(),
-                                                          fit: BoxFit.contain,
+                                                          fit: BoxFit.fill,
                                                         ),
                                                       ),
                                                     ),

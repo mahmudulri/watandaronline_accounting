@@ -31,52 +31,81 @@ class _HelpscreenState extends State<Helpscreen> {
     var screenHeight = MediaQuery.of(context).size.height;
     var screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          elevation: 0.0,
-          backgroundColor: Colors.white,
-          leading: GestureDetector(
-            onTap: () {
-              Get.back();
-            },
-            child: Icon(
-              Icons.arrow_back,
-              color: Colors.black,
-            ),
-          ),
-          centerTitle: true,
-          title: Text(
-            languagesController.tr("HELP"),
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
+      backgroundColor: const Color(0xff02153A),
+      appBar: AppBar(
+        scrolledUnderElevation: 0.0,
+        leading: GestureDetector(
+          onTap: () {
+            Navigator.pop(context);
+          },
+          child: const Icon(Icons.arrow_back, color: Colors.white),
+        ),
+        backgroundColor: const Color(0xff02153A),
+        elevation: 0.0,
+        centerTitle: true,
+        title: Text(
+          languagesController.tr("HELP"),
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
           ),
         ),
-        body: Container(
-          height: screenHeight,
-          width: screenWidth,
-          child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 15,
-              ),
-              child: Obx(
-                () => helpController.isLoading.value == false
-                    ? ListView.builder(
-                        itemCount: helpController
-                            .helpdata.value.data!.articles!.length,
-                        itemBuilder: (context, index) {
-                          final data = helpController
-                              .helpdata.value.data!.articles![index];
-                          return Card(
-                            elevation: 4,
-                            margin: const EdgeInsets.symmetric(vertical: 8.0),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+      ),
+      body: Container(
+        height: screenHeight,
+        width: screenWidth,
+        color: const Color(0xff02153A),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+          child: Obx(
+            () => helpController.isLoading.value == false
+                ? ListView.builder(
+                    physics: const BouncingScrollPhysics(),
+                    itemCount:
+                        helpController.helpdata.value.data?.articles?.length ??
+                        0,
+                    itemBuilder: (context, index) {
+                      final data =
+                          helpController.helpdata.value.data!.articles![index];
+
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(24),
+                          gradient: const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [Color(0xff112B5A), Color(0xff071B3B)],
+                          ),
+                          border: Border.all(
+                            color: Colors.white.withOpacity(.09),
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(.18),
+                              blurRadius: 12,
+                              offset: const Offset(0, 8),
                             ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(16.0),
+                          ],
+                        ),
+                        child: Stack(
+                          children: [
+                            Positioned(
+                              top: -22,
+                              right: -22,
+                              child: Container(
+                                height: 90,
+                                width: 90,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.white.withOpacity(.035),
+                                ),
+                              ),
+                            ),
+
+                            Padding(
+                              padding: const EdgeInsets.all(14),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -84,41 +113,83 @@ class _HelpscreenState extends State<Helpscreen> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Icon(
-                                        Icons.help_outline,
-                                        color: Colors.blueAccent,
+                                      Container(
+                                        height: 44,
+                                        width: 44,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: const Color(
+                                            0xffF4C542,
+                                          ).withOpacity(.14),
+                                          border: Border.all(
+                                            color: const Color(
+                                              0xffF4C542,
+                                            ).withOpacity(.22),
+                                          ),
+                                        ),
+                                        child: const Icon(
+                                          Icons.help_outline_rounded,
+                                          color: Color(0xffF4C542),
+                                          size: 24,
+                                        ),
                                       ),
-                                      const SizedBox(width: 8),
+                                      const SizedBox(width: 12),
                                       Expanded(
                                         child: Text(
                                           data.title.toString(),
+                                          maxLines: 3,
+                                          overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
-                                            fontSize: 18,
-                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white,
+                                            fontSize: 16,
+                                            height: 1.25,
+                                            fontWeight: FontWeight.w800,
                                           ),
                                         ),
                                       ),
                                     ],
                                   ),
-                                  Divider(
-                                    color: Colors.grey,
+
+                                  const SizedBox(height: 14),
+
+                                  Container(
+                                    height: 1,
+                                    width: double.infinity,
+                                    color: Colors.white.withOpacity(.10),
                                   ),
-                                  const SizedBox(height: 12),
+
+                                  const SizedBox(height: 14),
+
                                   Row(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Icon(
-                                        Icons.question_answer_outlined,
-                                        color: Colors.green,
+                                      Container(
+                                        height: 34,
+                                        width: 34,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: const Color(
+                                            0xff0A84FF,
+                                          ).withOpacity(.16),
+                                        ),
+                                        child: const Icon(
+                                          Icons.question_answer_outlined,
+                                          color: Color(0xff8BC7FF),
+                                          size: 18,
+                                        ),
                                       ),
-                                      const SizedBox(width: 8),
+                                      const SizedBox(width: 10),
                                       Expanded(
                                         child: Text(
                                           data.description.toString(),
-                                          style: const TextStyle(
-                                            fontSize: 16,
-                                            color: Colors.black87,
+                                          style: TextStyle(
+                                            color: Colors.white.withOpacity(
+                                              .72,
+                                            ),
+                                            fontSize: 13.5,
+                                            height: 1.45,
+                                            fontWeight: FontWeight.w500,
                                           ),
                                         ),
                                       ),
@@ -127,13 +198,17 @@ class _HelpscreenState extends State<Helpscreen> {
                                 ],
                               ),
                             ),
-                          );
-                        },
-                      )
-                    : Center(
-                        child: CircularProgressIndicator(),
-                      ),
-              )),
-        ));
+                          ],
+                        ),
+                      );
+                    },
+                  )
+                : const Center(
+                    child: CircularProgressIndicator(color: Color(0xffF4C542)),
+                  ),
+          ),
+        ),
+      ),
+    );
   }
 }

@@ -1041,17 +1041,9 @@ class _AddSubResellerScreenState extends State<AddSubResellerScreen> {
                       Row(
                         children: [
                           KText(
-                            text: languagesController.tr("IDENTITY_ATTACHMENT"),
+                            text: languagesController.tr("IDENTITY_PHOTO"),
                             color: Colors.grey.shade600,
                             fontSize: screenHeight * 0.020,
-                          ),
-                          SizedBox(width: 10),
-                          Text(
-                            "(${languagesController.tr("OPTIONAL")})",
-                            style: TextStyle(
-                              color: Colors.grey.shade600,
-                              fontSize: screenHeight * 0.015,
-                            ),
                           ),
                         ],
                       ),
@@ -1167,7 +1159,7 @@ class _AddSubResellerScreenState extends State<AddSubResellerScreen> {
 
                                             KText(
                                               text: languagesController.tr(
-                                                "TAP_TO_UPLOAD_IDENTITY_IMAGE",
+                                                "TAP_TO_UPLOAD_IDENTITY_PHOTO",
                                               ),
                                               color: Colors.white.withOpacity(
                                                 .70,
@@ -1189,18 +1181,18 @@ class _AddSubResellerScreenState extends State<AddSubResellerScreen> {
                       Row(
                         children: [
                           KText(
-                            text: languagesController.tr("EXTRA_PROOF"),
+                            text: languagesController.tr("IDENTITY_DOCUMENTS"),
                             color: Colors.grey.shade600,
                             fontSize: screenHeight * 0.020,
                           ),
-                          SizedBox(width: 10),
-                          Text(
-                            "(${languagesController.tr("OPTIONAL")})",
-                            style: TextStyle(
-                              color: Colors.grey.shade600,
-                              fontSize: screenHeight * 0.015,
-                            ),
-                          ),
+                          // SizedBox(width: 10),
+                          // Text(
+                          //   "(${languagesController.tr("OPTIONAL")})",
+                          //   style: TextStyle(
+                          //     color: Colors.grey.shade600,
+                          //     fontSize: screenHeight * 0.015,
+                          //   ),
+                          // ),
                         ],
                       ),
                       SizedBox(height: 6),
@@ -1316,7 +1308,7 @@ class _AddSubResellerScreenState extends State<AddSubResellerScreen> {
 
                                             KText(
                                               text: languagesController.tr(
-                                                "TAP_TO_UPLOAD_EXTRA_PROOF",
+                                                "TAP_TO_UPLOAD_IDENTITY_DOCUMENTS",
                                               ),
                                               color: Colors.white.withOpacity(
                                                 .70,

@@ -41,178 +41,239 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     var screenHeight = MediaQuery.of(context).size.height;
     var screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
+      backgroundColor: const Color(0xff02153A),
       appBar: AppBar(
+        scrolledUnderElevation: 0.0,
         leading: GestureDetector(
           onTap: () {
-            // historyController.finalList.clear();
-            // historyController.initialpage = 1;
-            Get.back();
+            Navigator.pop(context);
           },
-          child: Icon(Icons.arrow_back, color: Colors.black),
+          child: const Icon(Icons.arrow_back, color: Colors.white),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xff02153A),
         elevation: 0.0,
         centerTitle: true,
         title: Text(
           languagesController.tr("CHANGE_PASSWORD"),
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
-            color: Colors.black,
+            color: Colors.white,
           ),
         ),
       ),
+
       resizeToAvoidBottomInset: false,
       key: _scaffoldKey,
       body: Container(
-        color: AppColors.backgroundColor,
         height: screenHeight,
         width: screenWidth,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          child: ListView(
-            children: [
-              Container(
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        Obx(
-                          () => KText(
-                            text: languagesController.tr("CURRENT_PASSWORD"),
-                            color: Colors.grey.shade600,
-                            fontSize: screenHeight * 0.020,
-                          ),
-                        ),
-                      ],
+        color: const Color(0xff071B3B),
+        child: ListView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(14, 14, 14, 18),
+          children: [
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(24),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xff112B5A), Color(0xff071B3B)],
+                ),
+                border: Border.all(color: Colors.white.withOpacity(.09)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(.18),
+                    blurRadius: 12,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Obx(
+                    () =>
+                        _fieldTitle(languagesController.tr("CURRENT_PASSWORD")),
+                  ),
+                  const SizedBox(height: 8),
+                  ChangePinBox(
+                    hintText: languagesController.tr("CURRENT_PASSWORD"),
+                    controller: changePasswordController.currentpassController,
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  Obx(
+                    () => _fieldTitle(languagesController.tr("NEW_PASSWORD")),
+                  ),
+                  const SizedBox(height: 8),
+                  ChangePinBox(
+                    hintText: languagesController.tr("NEW_PASSWORD"),
+                    controller: changePasswordController.newpassController,
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  Obx(
+                    () => _fieldTitle(
+                      languagesController.tr("CONFIRM_NEW_PASSWORD"),
                     ),
-                    SizedBox(height: 8),
-                    ChangePinBox(
-                      // hintText:
-                      //     languagesController.tr("ENTER_CURRENT_PASSWORD"),
-                      controller:
-                          changePasswordController.currentpassController,
+                  ),
+                  const SizedBox(height: 8),
+                  ChangePinBox(
+                    hintText: languagesController.tr("CONFIRM_NEW_PASSWORD"),
+                    controller: changePasswordController.confirmpassController,
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            Obx(
+              () => GestureDetector(
+                onTap: changePasswordController.isLoading.value
+                    ? null
+                    : () {
+                        if (changePasswordController
+                                .currentpassController
+                                .text
+                                .isEmpty ||
+                            changePasswordController
+                                .newpassController
+                                .text
+                                .isEmpty ||
+                            changePasswordController
+                                .confirmpassController
+                                .text
+                                .isEmpty) {
+                          Fluttertoast.showToast(
+                            msg: languagesController.tr("FILL_DATA_CORRECTLY"),
+                            toastLength: Toast.LENGTH_SHORT,
+                            gravity: ToastGravity.BOTTOM,
+                            timeInSecForIosWeb: 1,
+                            backgroundColor: Colors.red,
+                            textColor: Colors.white,
+                            fontSize: 16.0,
+                          );
+                        } else {
+                          changePasswordController.change();
+                        }
+                      },
+                child: Container(
+                  height: 54,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(18),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xffF4C542), Color(0xffD4A017)],
                     ),
-                    SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Obx(
-                          () => KText(
-                            text: languagesController.tr("NEW_PASSWORD"),
-                            color: Colors.grey.shade600,
-                            fontSize: screenHeight * 0.020,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 8),
-                    ChangePinBox(
-                      // hintText:
-                      //     languagesController.tr("ENTER_NEW_PASSWORD"),
-                      controller: changePasswordController.newpassController,
-                    ),
-                    SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Obx(
-                          () => KText(
-                            text: languagesController.tr(
-                              "CONFIRM_NEW_PASSWORD",
-                            ),
-                            color: Colors.grey.shade600,
-                            fontSize: screenHeight * 0.020,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 8),
-                    ChangePinBox(
-                      // hintText:
-                      //     languagesController.tr("CONFIRM_NEW_PASSWORD"),
-                      controller:
-                          changePasswordController.confirmpassController,
-                    ),
-                    SizedBox(height: 25),
-                    Obx(
-                      () => DefaultButton(
-                        buttonName:
-                            changePasswordController.isLoading.value == false
-                            ? languagesController.tr("CHANGE_NOW")
-                            : languagesController.tr("PLEASE_WAIT"),
-                        onPressed: () {
-                          if (changePasswordController
-                                  .currentpassController
-                                  .text
-                                  .isEmpty ||
-                              changePasswordController
-                                  .newpassController
-                                  .text
-                                  .isEmpty ||
-                              changePasswordController
-                                  .confirmpassController
-                                  .text
-                                  .isEmpty) {
-                            Fluttertoast.showToast(
-                              msg: languagesController.tr(
-                                "FILL_DATA_CORRECTLY",
-                              ),
-                              toastLength: Toast.LENGTH_SHORT,
-                              gravity: ToastGravity.BOTTOM,
-                              timeInSecForIosWeb: 1,
-                              backgroundColor: Colors.black,
-                              textColor: Colors.white,
-                              fontSize: 16.0,
-                            );
-                          } else {
-                            changePasswordController.change();
-                          }
-                        },
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xffF4C542).withOpacity(.28),
+                        blurRadius: 14,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Center(
+                    child: Text(
+                      changePasswordController.isLoading.value == false
+                          ? languagesController.tr("CHANGE_NOW")
+                          : languagesController.tr("PLEASE_WAIT"),
+                      style: const TextStyle(
+                        color: Color(0xff071B3B),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w900,
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class ChangePinBox extends StatelessWidget {
-  ChangePinBox({super.key, this.hintText, this.controller});
+Widget _fieldTitle(String title) {
+  return Text(
+    title,
+    style: TextStyle(
+      color: Colors.white.withOpacity(.72),
+      fontSize: 13.5,
+      fontWeight: FontWeight.w700,
+    ),
+  );
+}
 
-  String? hintText;
-  TextEditingController? controller;
-  final box = GetStorage();
+class ChangePinBox extends StatefulWidget {
+  const ChangePinBox({super.key, this.hintText, this.controller});
+
+  final String? hintText;
+  final TextEditingController? controller;
+
+  @override
+  State<ChangePinBox> createState() => _ChangePinBoxState();
+}
+
+class _ChangePinBoxState extends State<ChangePinBox> {
+  bool isObscure = true;
+
   @override
   Widget build(BuildContext context) {
-    var screenHeight = MediaQuery.of(context).size.height;
-    var screenWidth = MediaQuery.of(context).size.width;
     return Container(
-      height: screenHeight * 0.065,
-      width: screenWidth,
+      height: 52,
+      padding: const EdgeInsets.symmetric(horizontal: 14),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(width: 1, color: Colors.grey.shade300),
-        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        color: Colors.white.withOpacity(.07),
+        border: Border.all(color: Colors.white.withOpacity(.10)),
       ),
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10),
-        child: Center(
-          child: TextField(
-            controller: controller,
-            decoration: InputDecoration(
-              hintStyle: TextStyle(fontSize: 15),
-              hintText: hintText,
-              border: InputBorder.none,
-              // suffixIcon: Icon(
-              //   Icons.visibility_off,
-              // ),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              controller: widget.controller,
+              obscureText: isObscure,
+              cursorColor: const Color(0xffF4C542),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+              decoration: InputDecoration(
+                hintText: widget.hintText,
+                border: InputBorder.none,
+                hintStyle: TextStyle(
+                  color: Colors.white.withOpacity(.42),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
             ),
           ),
-        ),
+          GestureDetector(
+            onTap: () {
+              setState(() {
+                isObscure = !isObscure;
+              });
+            },
+            child: Icon(
+              isObscure
+                  ? Icons.visibility_off_rounded
+                  : Icons.visibility_rounded,
+              color: Colors.white.withOpacity(.58),
+              size: 21,
+            ),
+          ),
+        ],
       ),
     );
   }

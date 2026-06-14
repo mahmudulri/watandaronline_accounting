@@ -370,99 +370,104 @@ class _RechargeScreenState extends State<RechargeScreen> {
                       ],
                     ),
 
-                    child: ListView.separated(
+                    child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: ListView.separated(
+                        physics: BouncingScrollPhysics(),
+                        scrollDirection: Axis.horizontal,
 
-                      scrollDirection: Axis.horizontal,
+                        separatorBuilder: (context, index) {
+                          return const SizedBox(width: 8);
+                        },
 
-                      separatorBuilder: (context, index) {
-                        return const SizedBox(width: 8);
-                      },
+                        itemCount: duration.length,
 
-                      itemCount: duration.length,
+                        itemBuilder: (context, index) {
+                          final bool isSelected =
+                              duration_selectedIndex == index;
 
-                      itemBuilder: (context, index) {
-                        final bool isSelected = duration_selectedIndex == index;
+                          return GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                duration_selectedIndex = index;
 
-                        return GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              duration_selectedIndex = index;
+                                box.write(
+                                  "validity_type",
+                                  duration[index]["Value"],
+                                );
 
-                              box.write(
-                                "validity_type",
-                                duration[index]["Value"],
-                              );
+                                bundleController.initialpage = 1;
 
-                              bundleController.initialpage = 1;
+                                bundleController.finalList.clear();
 
-                              bundleController.finalList.clear();
+                                bundleController.fetchallbundles();
+                              });
+                            },
 
-                              bundleController.fetchallbundles();
-                            });
-                          },
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 250),
 
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 250),
+                              margin: const EdgeInsets.symmetric(vertical: 8),
 
-                            margin: const EdgeInsets.symmetric(vertical: 8),
-
-                            padding: const EdgeInsets.symmetric(horizontal: 18),
-
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(22),
-
-                              gradient: isSelected
-                                  ? const LinearGradient(
-                                      colors: [
-                                        Color(0xff1E5EFF),
-                                        Color(0xff0A2F7A),
-                                      ],
-                                    )
-                                  : null,
-
-                              color: isSelected
-                                  ? null
-                                  : Colors.white.withOpacity(.04),
-
-                              border: Border.all(
-                                color: isSelected
-                                    ? Colors.white.withOpacity(.14)
-                                    : Colors.white.withOpacity(.05),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
                               ),
 
-                              boxShadow: isSelected
-                                  ? [
-                                      BoxShadow(
-                                        color: Colors.blue.withOpacity(.28),
-                                        blurRadius: 10,
-                                        spreadRadius: 1,
-                                        offset: const Offset(0, 4),
-                                      ),
-                                    ]
-                                  : [],
-                            ),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(22),
 
-                            child: Center(
-                              child: Text(
-                                duration[index]["Name"]!,
+                                gradient: isSelected
+                                    ? const LinearGradient(
+                                        colors: [
+                                          Color(0xff1E5EFF),
+                                          Color(0xff0A2F7A),
+                                        ],
+                                      )
+                                    : null,
 
-                                style: TextStyle(
-                                  fontSize: 13,
+                                color: isSelected
+                                    ? null
+                                    : Colors.white.withOpacity(.04),
 
+                                border: Border.all(
                                   color: isSelected
-                                      ? Colors.white
-                                      : Colors.white70,
+                                      ? Colors.white.withOpacity(.14)
+                                      : Colors.white.withOpacity(.05),
+                                ),
 
-                                  fontWeight: isSelected
-                                      ? FontWeight.w600
-                                      : FontWeight.w400,
+                                boxShadow: isSelected
+                                    ? [
+                                        BoxShadow(
+                                          color: Colors.blue.withOpacity(.28),
+                                          blurRadius: 10,
+                                          spreadRadius: 1,
+                                          offset: const Offset(0, 4),
+                                        ),
+                                      ]
+                                    : [],
+                              ),
+
+                              child: Center(
+                                child: Text(
+                                  duration[index]["Name"]!,
+
+                                  style: TextStyle(
+                                    fontSize: 13,
+
+                                    color: isSelected
+                                        ? Colors.white
+                                        : Colors.white70,
+
+                                    fontWeight: isSelected
+                                        ? FontWeight.w600
+                                        : FontWeight.w400,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
                   ),
                   SizedBox(height: 10),
@@ -774,7 +779,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
                                                   Text(
                                                     data.bundleTitle.toString(),
 
-                                                    maxLines: 1,
+                                                    maxLines: 4,
                                                     overflow:
                                                         TextOverflow.ellipsis,
 
@@ -1164,7 +1169,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
                                                   Text(
                                                     data.bundleTitle.toString(),
 
-                                                    maxLines: 1,
+                                                    maxLines: 4,
                                                     overflow:
                                                         TextOverflow.ellipsis,
 

@@ -29,13 +29,13 @@ class _TransactionsTypeState extends State<TransactionsType> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xff02153A),
+      backgroundColor: const Color(0xff010E2A),
 
       appBar: AppBar(
         elevation: 0,
         scrolledUnderElevation: 0,
 
-        backgroundColor: const Color(0xff02153A),
+        backgroundColor: const Color(0xff010E2A),
 
         automaticallyImplyLeading: false,
 
@@ -85,7 +85,10 @@ class _TransactionsTypeState extends State<TransactionsType> {
 
               "color": const Color(0xff3498db),
 
-              "onTap": () => Get.to(() => RequestLoanScreen()),
+              "onTap": () => Get.to(
+                () => RequestLoanScreen(),
+                transition: Transition.noTransition,
+              ),
             },
 
             {
@@ -95,7 +98,10 @@ class _TransactionsTypeState extends State<TransactionsType> {
 
               "color": const Color(0xffFE8F2D),
 
-              "onTap": () => Get.to(() => HawalaListScreen()),
+              "onTap": () => Get.to(
+                () => HawalaListScreen(),
+                transition: Transition.noTransition,
+              ),
             },
 
             {
@@ -105,7 +111,10 @@ class _TransactionsTypeState extends State<TransactionsType> {
 
               "color": const Color(0xff4B7AFC),
 
-              "onTap": () => Get.to(() => HawalaCurrencyScreen()),
+              "onTap": () => Get.to(
+                () => HawalaCurrencyScreen(),
+                transition: Transition.noTransition,
+              ),
             },
 
             {

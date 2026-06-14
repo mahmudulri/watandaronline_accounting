@@ -409,5 +409,12 @@
   "UPDATE_COUNTER_PARTY": "কাউন্টার পার্টি আপডেট করুন",
   "LANGUAGES": "ভাষাসমূহ",
   "BUYING": "ক্রয়",
-  "SELLING": "বিক্রয়"
+  "SELLING": "বিক্রয়",
+  "FINANCIAL_REPORT": "আর্থিক প্রতিবেদন",
+  "COMISSION": "কমিশন",
+  "IDENTITY_PHOTO": "পরিচয়পত্রের ছবি",
+  "IDENTITY_DOCUMENTS": "পরিচয়পত্রের নথি",
+  "PHOTO_DOCUMENTS": "ছবির নথি",
+  "TAP_TO_UPLOAD_IDENTITY_DOCUMENTS": "পরিচয়পত্রের নথি আপলোড করতে ট্যাপ করুন",
+  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "পরিচয়পত্রের ছবি আপলোড করতে ট্যাপ করুন"
 }

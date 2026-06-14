@@ -71,6 +71,7 @@ class _HawalaListScreenState extends State<HawalaListScreen> {
         body: Container(
           height: screenHeight,
           width: screenWidth,
+          color: Color(0xff010E2A),
 
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 12),

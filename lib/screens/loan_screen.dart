@@ -286,32 +286,35 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                     },
                   );
                 },
-                child: Container(
-                  height: 55,
-                  width: screenWidth,
-                  decoration: BoxDecoration(
-                    color: const Color(0xffF0B953),
-                    borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xffF0B953).withOpacity(.25),
-                        blurRadius: 12,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.add_rounded, color: Color(0xff010E2A)),
-                      const SizedBox(width: 8),
-                      KText(
-                        text: languagesController.tr("ADD_NEW_REQUEST"),
-                        color: const Color(0xff010E2A),
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ],
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 15),
+                  child: Container(
+                    height: 55,
+                    width: screenWidth,
+                    decoration: BoxDecoration(
+                      color: const Color(0xffF0B953),
+                      borderRadius: BorderRadius.circular(18),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xffF0B953).withOpacity(.25),
+                          blurRadius: 12,
+                          offset: const Offset(0, 5),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.add_rounded, color: Color(0xff010E2A)),
+                        const SizedBox(width: 8),
+                        KText(
+                          text: languagesController.tr("ADD_NEW_REQUEST"),
+                          color: const Color(0xff010E2A),
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

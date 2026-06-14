@@ -35,15 +35,15 @@ class _SetSubresellerPinState extends State<SetSubresellerPin> {
     var screenWidth = MediaQuery.of(context).size.width;
     // ignore: deprecated_member_use
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xff02153A),
       appBar: AppBar(
         leading: GestureDetector(
           onTap: () {
             Navigator.pop(context);
           },
-          child: Icon(Icons.arrow_back, color: Colors.black),
+          child: Icon(Icons.arrow_back, color: Colors.white),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xff02153A),
         elevation: 0.0,
         centerTitle: true,
         title: Text(
@@ -51,7 +51,7 @@ class _SetSubresellerPinState extends State<SetSubresellerPin> {
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
-            color: Colors.black,
+            color: Colors.white,
           ),
         ),
       ),
@@ -59,102 +59,157 @@ class _SetSubresellerPinState extends State<SetSubresellerPin> {
       body: Container(
         height: screenHeight,
         width: screenWidth,
-        child: Column(
+        color: const Color(0xff071B3B),
+        child: ListView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(14, 14, 14, 18),
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              child: Container(
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        Obx(
-                          () => KText(
-                            text: languagesController.tr("NEW_PIN"),
-                            color: Colors.grey.shade600,
-                            fontSize: screenHeight * 0.020,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 8),
-                    Pinbox(
-                      // hintText: languagesController.tr("ENTER_NEW_PIN"),
-                      controller: setpinController.newPinController,
-                      length: 4,
-                    ),
-                    SizedBox(height: 12),
-                    Row(
-                      children: [
-                        KText(
-                          text: languagesController.tr("CONFIRM_PIN"),
-                          color: Colors.grey.shade600,
-                          fontSize: screenHeight * 0.020,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 8),
-                    Pinbox(
-                      // hintText: languagesController.tr("ENTER_CONFIRM_PIN"),
-                      controller: setpinController.confirmPinController,
-                      length: 4,
-                    ),
-                    SizedBox(height: 25),
-                    Obx(
-                      () => DefaultButton(
-                        buttonName: setpinController.isLoading.value == false
-                            ? languagesController.tr("CONFIRMATION")
-                            : languagesController.tr("PLEASE_WAIT"),
-                        onPressed: () {
-                          final newPin = setpinController.newPinController.text
-                              .trim();
-                          final confirmPin = setpinController
-                              .confirmPinController
-                              .text
-                              .trim();
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(24),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xff112B5A), Color(0xff071B3B)],
+                ),
+                border: Border.all(color: Colors.white.withOpacity(.09)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(.18),
+                    blurRadius: 12,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Obx(() => _fieldTitle(languagesController.tr("NEW_PIN"))),
+                  const SizedBox(height: 8),
+                  Pinbox(
+                    controller: setpinController.newPinController,
+                    length: 4,
+                  ),
 
-                          if (newPin.isEmpty || confirmPin.isEmpty) {
-                            Fluttertoast.showToast(
-                              msg: languagesController.tr(
-                                "FILL_DATA_CORRECTLY",
-                              ),
-                              toastLength: Toast.LENGTH_SHORT,
-                              gravity: ToastGravity.BOTTOM,
-                              timeInSecForIosWeb: 1,
-                              backgroundColor: Colors.black,
-                              textColor: Colors.white,
-                              fontSize: 16.0,
-                            );
-                          } else if (newPin != confirmPin) {
-                            Fluttertoast.showToast(
-                              msg: languagesController.tr(
-                                "DONT_MATCH_BOTH_PIN",
-                              ),
-                              toastLength: Toast.LENGTH_SHORT,
-                              gravity: ToastGravity.BOTTOM,
-                              timeInSecForIosWeb: 1,
-                              backgroundColor: Colors.red,
-                              textColor: Colors.white,
-                              fontSize: 16.0,
-                            );
-                          } else {
-                            setpinController.setpin(widget.subID.toString());
-                          }
-                        },
+                  const SizedBox(height: 18),
+
+                  _fieldTitle(languagesController.tr("CONFIRM_PIN")),
+                  const SizedBox(height: 8),
+                  Pinbox(
+                    controller: setpinController.confirmPinController,
+                    length: 4,
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      color: const Color(0xffF4C542).withOpacity(.12),
+                      border: Border.all(
+                        color: const Color(0xffF4C542).withOpacity(.22),
                       ),
                     ),
-                    SizedBox(height: 40),
-                    Row(
+                    child: Row(
                       children: [
-                        Text(
-                          languagesController.tr(
-                            "PIN_LENGTH_SHOULD_BE_4_CHARACTER",
+                        const Icon(
+                          Icons.info_outline_rounded,
+                          color: Color(0xffF4C542),
+                          size: 18,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            languagesController.tr(
+                              "PIN_LENGTH_SHOULD_BE_4_CHARACTER",
+                            ),
+                            style: TextStyle(
+                              color: Colors.white.withOpacity(.72),
+                              fontSize: 12.5,
+                              height: 1.35,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                          style: TextStyle(color: Colors.black38),
                         ),
                       ],
                     ),
-                  ],
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            Obx(
+              () => GestureDetector(
+                onTap: setpinController.isLoading.value
+                    ? null
+                    : () {
+                        final newPin = setpinController.newPinController.text
+                            .trim();
+                        final confirmPin = setpinController
+                            .confirmPinController
+                            .text
+                            .trim();
+
+                        if (newPin.isEmpty || confirmPin.isEmpty) {
+                          Fluttertoast.showToast(
+                            msg: languagesController.tr("FILL_DATA_CORRECTLY"),
+                            toastLength: Toast.LENGTH_SHORT,
+                            gravity: ToastGravity.BOTTOM,
+                            timeInSecForIosWeb: 1,
+                            backgroundColor: Colors.red,
+                            textColor: Colors.white,
+                            fontSize: 16.0,
+                          );
+                        } else if (newPin != confirmPin) {
+                          Fluttertoast.showToast(
+                            msg: languagesController.tr("DONT_MATCH_BOTH_PIN"),
+                            toastLength: Toast.LENGTH_SHORT,
+                            gravity: ToastGravity.BOTTOM,
+                            timeInSecForIosWeb: 1,
+                            backgroundColor: Colors.red,
+                            textColor: Colors.white,
+                            fontSize: 16.0,
+                          );
+                        } else {
+                          setpinController.setpin(widget.subID.toString());
+                        }
+                      },
+                child: Container(
+                  height: 54,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(18),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xffF4C542), Color(0xffD4A017)],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xffF4C542).withOpacity(.28),
+                        blurRadius: 14,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Center(
+                    child: Text(
+                      setpinController.isLoading.value == false
+                          ? languagesController.tr("CONFIRMATION")
+                          : languagesController.tr("PLEASE_WAIT"),
+                      style: const TextStyle(
+                        color: Color(0xff071B3B),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -165,40 +220,100 @@ class _SetSubresellerPinState extends State<SetSubresellerPin> {
   }
 }
 
-class Pinbox extends StatelessWidget {
-  Pinbox({super.key, this.hintText, this.controller, this.length});
+Widget _fieldTitle(String title) {
+  return Text(
+    title,
+    style: TextStyle(
+      color: Colors.white.withOpacity(.72),
+      fontSize: 13.5,
+      fontWeight: FontWeight.w700,
+    ),
+  );
+}
 
-  String? hintText;
-  int? length;
-  TextEditingController? controller;
+class Pinbox extends StatefulWidget {
+  const Pinbox({super.key, this.hintText, this.controller, this.length});
+
+  final String? hintText;
+  final int? length;
+  final TextEditingController? controller;
+
+  @override
+  State<Pinbox> createState() => _PinboxState();
+}
+
+class _PinboxState extends State<Pinbox> {
+  bool isObscure = true;
   final box = GetStorage();
+
   @override
   Widget build(BuildContext context) {
-    var screenHeight = MediaQuery.of(context).size.height;
-    var screenWidth = MediaQuery.of(context).size.width;
     return Container(
-      height: screenHeight * 0.070,
-      width: screenWidth,
+      height: 54,
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 14),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(width: 1, color: Colors.grey.shade300),
-        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        color: Colors.white.withOpacity(.07),
+        border: Border.all(color: Colors.white.withOpacity(.10)),
       ),
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10),
-        child: Center(
-          child: TextField(
-            maxLength: length,
-            controller: controller,
-            decoration: InputDecoration(
-              counterText: "",
-              hintText: hintText,
-              border: InputBorder.none,
-              suffixIcon: Icon(Icons.visibility_off),
-              hintStyle: TextStyle(),
+      child: Row(
+        children: [
+          Container(
+            height: 34,
+            width: 34,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: const Color(0xffF4C542).withOpacity(.14),
+            ),
+            child: const Icon(
+              Icons.pin_rounded,
+              color: Color(0xffF4C542),
+              size: 18,
             ),
           ),
-        ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: TextField(
+              maxLength: widget.length,
+              controller: widget.controller,
+              obscureText: isObscure,
+              keyboardType: TextInputType.number,
+              cursorColor: const Color(0xffF4C542),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 15,
+                letterSpacing: 3,
+                fontWeight: FontWeight.w700,
+              ),
+              decoration: InputDecoration(
+                counterText: "",
+                hintText: widget.hintText,
+                border: InputBorder.none,
+                hintStyle: TextStyle(
+                  color: Colors.white.withOpacity(.42),
+                  fontSize: 14,
+                  letterSpacing: 0,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ),
+          GestureDetector(
+            onTap: () {
+              setState(() {
+                isObscure = !isObscure;
+              });
+            },
+            child: Icon(
+              isObscure
+                  ? Icons.visibility_off_rounded
+                  : Icons.visibility_rounded,
+              color: Colors.white.withOpacity(.58),
+              size: 21,
+            ),
+          ),
+        ],
       ),
     );
   }

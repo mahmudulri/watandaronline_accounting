@@ -104,83 +104,96 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           /// TOP SUCCESS CARD
-                          Container(
-                            height: 100,
-                            padding: const EdgeInsets.symmetric(horizontal: 18),
-                            decoration: BoxDecoration(
-                              color: const Color(0xff041941).withOpacity(.78),
-                              borderRadius: BorderRadius.circular(24),
-                              border: Border.all(
-                                color: const Color(0xff1A79FF).withOpacity(.65),
-                                width: 1.4,
+                          GestureDetector(
+                            onTap: () {
+                              widget.validityType!.isEmpty
+                                  ? print("credit")
+                                  : print("GB");
+                            },
+                            child: Container(
+                              height: 100,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
                               ),
-                              boxShadow: [
-                                BoxShadow(
+                              decoration: BoxDecoration(
+                                color: const Color(0xff041941).withOpacity(.78),
+                                borderRadius: BorderRadius.circular(24),
+                                border: Border.all(
                                   color: const Color(
-                                    0xff006BFF,
-                                  ).withOpacity(.16),
-                                  blurRadius: 18,
-                                  spreadRadius: 1,
+                                    0xff1A79FF,
+                                  ).withOpacity(.65),
+                                  width: 1.4,
                                 ),
-                              ],
-                            ),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                /// LEFT LOGO
-                                Expanded(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Image.asset(
-                                        "assets/icons/whitelogo.png",
-                                        height: 55,
-                                      ),
-                                    ],
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: const Color(
+                                      0xff006BFF,
+                                    ).withOpacity(.16),
+                                    blurRadius: 18,
+                                    spreadRadius: 1,
                                   ),
-                                ),
-
-                                /// CENTER STATUS
-                                SizedBox(
-                                  width: 90,
-                                  child: _topHeaderItem(
-                                    imageArea: _statusCircle(),
-                                    title: widget.status.toString() == "0"
-                                        ? languagesController.tr("PENDING")
-                                        : widget.status.toString() == "1"
-                                        ? languagesController.tr("SUCCESS")
-                                        : languagesController.tr("REJECTED"),
-                                    titleColor: widget.status.toString() == "0"
-                                        ? Colors.orange
-                                        : widget.status.toString() == "1"
-                                        ? const Color(0xff39EF76)
-                                        : Colors.red,
-                                    isStatusText: true,
+                                ],
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  /// LEFT LOGO
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Image.asset(
+                                          "assets/icons/whitelogo.png",
+                                          height: 55,
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
 
-                                /// RIGHT COMPANY LOGO
-                                Expanded(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        height: 42,
-                                        width: 42,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: Colors.white.withOpacity(.08),
-                                          border: Border.all(
+                                  /// CENTER STATUS
+                                  SizedBox(
+                                    width: 90,
+                                    child: _topHeaderItem(
+                                      imageArea: _statusCircle(),
+                                      title: widget.status.toString() == "0"
+                                          ? languagesController.tr("PENDING")
+                                          : widget.status.toString() == "1"
+                                          ? languagesController.tr("SUCCESS")
+                                          : languagesController.tr("REJECTED"),
+                                      titleColor:
+                                          widget.status.toString() == "0"
+                                          ? Colors.orange
+                                          : widget.status.toString() == "1"
+                                          ? const Color(0xff39EF76)
+                                          : Colors.red,
+                                      isStatusText: true,
+                                    ),
+                                  ),
+
+                                  /// RIGHT COMPANY LOGO
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          height: 25,
+                                          width: 30,
+                                          decoration: BoxDecoration(
                                             color: Colors.white.withOpacity(
-                                              .15,
+                                              .08,
+                                            ),
+                                            border: Border.all(
+                                              color: Colors.white.withOpacity(
+                                                .15,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                        child: ClipOval(
                                           child: Image.network(
                                             widget.companyLogo.toString(),
                                             fit: BoxFit.cover,
@@ -194,26 +207,26 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                                                 },
                                           ),
                                         ),
-                                      ),
 
-                                      const SizedBox(height: 10),
+                                        const SizedBox(height: 10),
 
-                                      Text(
-                                        widget.companyName ?? "",
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          color: Colors.yellow,
-                                          fontSize: 10,
-                                          height: 1.2,
-                                          fontWeight: FontWeight.w700,
-                                          letterSpacing: .2,
+                                        Text(
+                                          widget.companyName ?? "",
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            color: Colors.yellow,
+                                            fontSize: 10,
+                                            height: 1.2,
+                                            fontWeight: FontWeight.w700,
+                                            letterSpacing: .2,
+                                          ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -235,37 +248,46 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                             child: Column(
                               children: [
                                 _receiptRow(
-                                  title: languagesController.tr("TITLE"),
+                                  title: widget.validityType!.isEmpty
+                                      ? languagesController.tr("AMOUNT")
+                                      : languagesController.tr("TITLE"),
                                   value: widget.bundleTitle.toString(),
                                   icon: Icons.language_rounded,
                                 ),
-                                _receiptDivider(),
+                                Visibility(
+                                  visible: widget.validityType!.isNotEmpty,
+                                  child: _receiptDivider(),
+                                ),
 
-                                _receiptRow(
-                                  title: languagesController.tr("VALIDITY"),
-                                  value:
-                                      widget.validityType.toString() == "yearly"
-                                      ? languagesController.tr("YEARLY")
-                                      : widget.validityType.toString() ==
-                                            "unlimited"
-                                      ? languagesController.tr("UNLIMITED")
-                                      : widget.validityType.toString() ==
-                                            "monthly"
-                                      ? languagesController.tr("MONTHLY")
-                                      : widget.validityType.toString() ==
-                                            "weekly"
-                                      ? languagesController.tr("WEEKLY")
-                                      : widget.validityType.toString() ==
-                                            "daily"
-                                      ? languagesController.tr("DAILY")
-                                      : widget.validityType.toString() ==
-                                            "hourly"
-                                      ? languagesController.tr("HOURLY")
-                                      : widget.validityType.toString() ==
-                                            "nightly"
-                                      ? languagesController.tr("NIGHTLY")
-                                      : languagesController.tr("CREDIT"),
-                                  icon: Icons.bookmark_border_rounded,
+                                Visibility(
+                                  visible: widget.validityType!.isNotEmpty,
+                                  child: _receiptRow(
+                                    title: languagesController.tr("VALIDITY"),
+                                    value:
+                                        widget.validityType.toString() ==
+                                            "yearly"
+                                        ? languagesController.tr("YEARLY")
+                                        : widget.validityType.toString() ==
+                                              "unlimited"
+                                        ? languagesController.tr("UNLIMITED")
+                                        : widget.validityType.toString() ==
+                                              "monthly"
+                                        ? languagesController.tr("MONTHLY")
+                                        : widget.validityType.toString() ==
+                                              "weekly"
+                                        ? languagesController.tr("WEEKLY")
+                                        : widget.validityType.toString() ==
+                                              "daily"
+                                        ? languagesController.tr("DAILY")
+                                        : widget.validityType.toString() ==
+                                              "hourly"
+                                        ? languagesController.tr("HOURLY")
+                                        : widget.validityType.toString() ==
+                                              "nightly"
+                                        ? languagesController.tr("NIGHTLY")
+                                        : languagesController.tr("CREDIT"),
+                                    icon: Icons.bookmark_border_rounded,
+                                  ),
                                 ),
                                 _receiptDivider(),
 
@@ -663,6 +685,8 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
   }
 }
 
+final box = GetStorage();
+
 Widget _receiptRow({
   required String title,
   required String value,
@@ -684,12 +708,15 @@ Widget _receiptRow({
         ),
       ),
 
-      const SizedBox(width: 12),
+      Spacer(),
 
+      // direction
       Expanded(
         child: Text(
           value,
-          textAlign: TextAlign.right,
+          textAlign: box.read("direction") == "rtl"
+              ? TextAlign.left
+              : TextAlign.right,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(

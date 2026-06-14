@@ -409,5 +409,12 @@
   "UPDATE_COUNTER_PARTY": "مقابل لوری تازه کړئ",
   "LANGUAGES": "ژبې",
   "BUYING": "پېرود",
-  "SELLING": "پلور"
+  "SELLING": "پلور",
+  "FINANCIAL_REPORT": "مالي راپور",
+  "COMISSION": "کمیسیون",
+  "IDENTITY_PHOTO": "د هویت عکس",
+  "IDENTITY_DOCUMENTS": "د هویت اسناد",
+  "PHOTO_DOCUMENTS": "د عکس اسناد",
+  "TAP_TO_UPLOAD_IDENTITY_DOCUMENTS": "د هویت اسنادو اپلوډ کولو لپاره ټک وکړئ",
+  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "د هویت عکس اپلوډ کولو لپاره ټک وکړئ"
 }
