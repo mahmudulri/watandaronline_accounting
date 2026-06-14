@@ -42,113 +42,286 @@ class _HawalaCurrencyScreenState extends State<HawalaCurrencyScreen> {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
 
-    return Scaffold(
-      backgroundColor: bgColor,
-      appBar: AppBar(
+    return SafeArea(
+      top: false,
+      child: Scaffold(
         backgroundColor: bgColor,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          onPressed: () {
-            Get.back();
-          },
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: goldColor,
-            size: 20,
+        appBar: AppBar(
+          backgroundColor: bgColor,
+          surfaceTintColor: Colors.transparent,
+          elevation: 0,
+          titleSpacing: 0,
+          scrolledUnderElevation: 0,
+          leading: IconButton(
+            onPressed: () {
+              Get.back();
+            },
+            icon: const Icon(
+              Icons.arrow_back_ios_new_rounded,
+              color: goldColor,
+              size: 20,
+            ),
           ),
+          title: Text(
+            languagesController.tr("HAWALA_RATES"),
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+              letterSpacing: .3,
+            ),
+          ),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              child: Center(
+                child: GestureDetector(
+                  onTap: () {
+                    hawalacurrencycontroller.fetchcurrency();
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      color: const Color(0xff032A67).withOpacity(.35),
+                      border: Border.all(
+                        color: const Color(0xff1476FF).withOpacity(.25),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.refresh_rounded,
+                          size: 16,
+                          color: Color(0xff58A6FF),
+                        ),
+                        SizedBox(width: 4),
+                        Text(
+                          languagesController.tr("REFRESH"),
+
+                          style: TextStyle(
+                            color: Color(0xff58A6FF),
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
-        title: Text(
-          languagesController.tr("HAWALA_RATES"),
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: Colors.white,
-            letterSpacing: .3,
+        body: Container(
+          height: screenHeight,
+          width: screenWidth,
+          color: bgColor,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 14),
+            child: Obx(() {
+              if (hawalacurrencycontroller.isLoading.value) {
+                return const Center(
+                  child: CircularProgressIndicator(color: goldColor),
+                );
+              }
+
+              final rates =
+                  hawalacurrencycontroller.allcurrencylist.value.data?.rates ??
+                  [];
+
+              if (rates.isEmpty) {
+                return Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.currency_exchange_outlined,
+                        size: 60,
+                        color: Colors.white.withOpacity(.4),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        languagesController.tr("NO_DATA_FOUND"),
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }
+
+              return Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [tableBgOne, tableBgTwo],
+                  ),
+                  border: Border.all(color: borderBlue.withOpacity(.35)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: borderBlue.withOpacity(.18),
+                      blurRadius: 22,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: Column(
+                    children: [
+                      _exchangeRateBanner(),
+                      _tableHeader(),
+                      Expanded(
+                        child: ListView.builder(
+                          physics: const BouncingScrollPhysics(),
+                          padding: EdgeInsets.zero,
+                          itemCount: rates.length,
+                          itemBuilder: (context, index) {
+                            final data = rates[index];
+
+                            return _rateRow(
+                              amount: data.amount.toString(),
+                              from: data.fromCurrency?.name.toString() ?? "-",
+                              fromSymbol:
+                                  data.fromCurrency?.symbol.toString() ?? "",
+                              to: data.toCurrency?.name.toString() ?? "-",
+                              toSymbol:
+                                  data.toCurrency?.symbol.toString() ?? "",
+                              buying: data.buyRate.toString(),
+                              selling: data.sellRate.toString(),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
           ),
         ),
       ),
-      body: Container(
-        height: screenHeight,
-        width: screenWidth,
-        color: bgColor,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
-          child: Obx(() {
-            if (hawalacurrencycontroller.isLoading.value) {
-              return const Center(
-                child: CircularProgressIndicator(color: goldColor),
-              );
-            }
+    );
+  }
 
-            final rates =
-                hawalacurrencycontroller.allcurrencylist.value.data?.rates ??
-                [];
+  Widget _exchangeRateBanner() {
+    return Container(
+      margin: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xff032A67), Color(0xff02153A)],
+        ),
+        border: Border.all(color: Colors.white.withOpacity(.08)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            height: 40,
+            width: 40,
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xff1E63FF), Color(0xff0A3FAE)],
+              ),
+              border: Border.all(color: Colors.white.withOpacity(.15)),
+            ),
+            child: Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xffA7D0FF), Color(0xff4D8EFF)],
+                ),
+              ),
+              child: const Icon(
+                Icons.attach_money_rounded,
+                color: Color(0xff0A3FAE),
+                size: 18,
+              ),
+            ),
+          ),
 
-            if (rates.isEmpty) {
-              return Center(
-                child: Text(
-                  languagesController.tr("NO_DATA_FOUND"),
-                  style: const TextStyle(
+          const SizedBox(width: 5),
+
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  languagesController.tr("EXCHANGE_RATES"),
+                  style: TextStyle(
                     color: Colors.white,
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-              );
-            }
-
-            return Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [tableBgOne, tableBgTwo],
-                ),
-                border: Border.all(color: borderBlue.withOpacity(.35)),
-                boxShadow: [
-                  BoxShadow(
-                    color: borderBlue.withOpacity(.18),
-                    blurRadius: 22,
-                    offset: const Offset(0, 8),
+                const SizedBox(height: 3),
+                Text(
+                  "Live rates are updated every 60 seconds",
+                  style: TextStyle(
+                    color: Colors.white.withOpacity(.65),
+                    fontSize: 10,
                   ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(14),
-                child: Column(
-                  children: [
-                    _tableHeader(),
-                    Expanded(
-                      child: ListView.builder(
-                        physics: const BouncingScrollPhysics(),
-                        padding: EdgeInsets.zero,
-                        itemCount: rates.length,
-                        itemBuilder: (context, index) {
-                          final data = rates[index];
+                ),
+              ],
+            ),
+          ),
 
-                          return _rateRow(
-                            amount: data.amount.toString(),
-                            from: data.fromCurrency?.name.toString() ?? "-",
-                            fromSymbol:
-                                data.fromCurrency?.symbol.toString() ?? "",
-                            to: data.toCurrency?.name.toString() ?? "-",
-                            toSymbol: data.toCurrency?.symbol.toString() ?? "",
-                            buying: data.buyRate.toString(),
-                            selling: data.sellRate.toString(),
-                          );
-                        },
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.black.withOpacity(.15),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.white.withOpacity(.08)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.circle, color: Color(0xff36F2B2), size: 8),
+                    SizedBox(width: 4),
+                    Text(
+                      languagesController.tr("LIVE"),
+                      style: TextStyle(
+                        color: Color(0xff36F2B2),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
                 ),
-              ),
-            );
-          }),
-        ),
+                const SizedBox(height: 2),
+                Text(
+                  languagesController.tr("UPDATED_NOW"),
+                  style: TextStyle(
+                    color: Colors.white.withOpacity(.60),
+                    fontSize: 8,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -210,7 +383,7 @@ class _HawalaCurrencyScreenState extends State<HawalaCurrencyScreen> {
     required String selling,
   }) {
     return Container(
-      height: 74,
+      height: 45,
       decoration: BoxDecoration(
         border: Border(
           bottom: BorderSide(color: Colors.white.withOpacity(.08)),
@@ -304,18 +477,18 @@ class _HawalaCurrencyScreenState extends State<HawalaCurrencyScreen> {
             fontWeight: FontWeight.w900,
           ),
         ),
-        const SizedBox(height: 3),
-        Text(
-          name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: Colors.white.withOpacity(.60),
-            fontSize: 10,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        // const SizedBox(height: 3),
+        // Text(
+        //   name,
+        //   maxLines: 1,
+        //   overflow: TextOverflow.ellipsis,
+        //   textAlign: TextAlign.center,
+        //   style: TextStyle(
+        //     color: Colors.white.withOpacity(.60),
+        //     fontSize: 10,
+        //     fontWeight: FontWeight.w600,
+        //   ),
+        // ),
       ],
     );
   }

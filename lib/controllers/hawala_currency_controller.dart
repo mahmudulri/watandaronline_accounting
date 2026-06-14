@@ -38,7 +38,7 @@ class HawalaCurrencyController extends GetxController {
           payload: value.payload,
         );
 
-        print(hawalafilteredcurrency.toJson());
+        // print(hawalafilteredcurrency.toJson());
 
         isLoading(false);
       });

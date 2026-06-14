@@ -416,5 +416,13 @@
   "IDENTITY_DOCUMENTS": "পরিচয়পত্রের নথি",
   "PHOTO_DOCUMENTS": "ছবির নথি",
   "TAP_TO_UPLOAD_IDENTITY_DOCUMENTS": "পরিচয়পত্রের নথি আপলোড করতে ট্যাপ করুন",
-  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "পরিচয়পত্রের ছবি আপলোড করতে ট্যাপ করুন"
+  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "পরিচয়পত্রের ছবি আপলোড করতে ট্যাপ করুন",
+  "REFRESH": "রিফ্রেশ",
+  "EXCHANGE_RATES": "বিনিময় হার",
+  "LIVE_RATES_ARE_UPDATED_EVERY_60_SECONDS": "লাইভ রেট প্রতি ৬০ সেকেন্ডে আপডেট হয়",
+  "LIVE": "লাইভ",
+  "UPDATED_NOW": "এখনই আপডেট হয়েছে",
+  "UPDATED_JUST_NOW": "এইমাত্র আপডেট হয়েছে",
+  "FROM": "থেকে",
+  "TO": "পর্যন্ত"
 }

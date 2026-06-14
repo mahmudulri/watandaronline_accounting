@@ -416,5 +416,13 @@
   "IDENTITY_DOCUMENTS": "Kimlik Belgeleri",
   "PHOTO_DOCUMENTS": "Fotoğraf Belgeleri",
   "TAP_TO_UPLOAD_IDENTITY_DOCUMENTS": "Kimlik Belgelerini Yüklemek İçin Dokunun",
-  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "Kimlik Fotoğrafını Yüklemek İçin Dokunun"
+  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "Kimlik Fotoğrafını Yüklemek İçin Dokunun",
+  "REFRESH": "Yenile",
+  "EXCHANGE_RATES": "Döviz Kurları",
+  "LIVE_RATES_ARE_UPDATED_EVERY_60_SECONDS": "Canlı kurlar her 60 saniyede güncellenir",
+  "LIVE": "Canlı",
+  "UPDATED_NOW": "Şimdi Güncellendi",
+  "UPDATED_JUST_NOW": "Az Önce Güncellendi",
+  "FROM": "Başlangıç",
+  "TO": "Bitiş"
 }

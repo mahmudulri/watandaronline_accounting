@@ -416,5 +416,13 @@
   "IDENTITY_DOCUMENTS": "مستندات الهوية",
   "PHOTO_DOCUMENTS": "مستندات الصور",
   "TAP_TO_UPLOAD_IDENTITY_DOCUMENTS": "اضغط لرفع مستندات الهوية",
-  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "اضغط لرفع صورة الهوية"
+  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "اضغط لرفع صورة الهوية",
+  "REFRESH": "تحديث",
+  "EXCHANGE_RATES": "أسعار الصرف",
+  "LIVE_RATES_ARE_UPDATED_EVERY_60_SECONDS": "يتم تحديث الأسعار المباشرة كل 60 ثانية",
+  "LIVE": "مباشر",
+  "UPDATED_NOW": "تم التحديث الآن",
+  "UPDATED_JUST_NOW": "تم التحديث للتو",
+  "FROM": "من",
+  "TO": "إلى"
 }

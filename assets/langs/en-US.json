@@ -417,5 +417,13 @@
     "IDENTITY_DOCUMENTS": "Identity Documents",
     "PHOTO_DOCUMENTS": "Photo Documents",
     "TAP_TO_UPLOAD_IDENTITY_DOCUMENTS": "Tap to Upload Identity Documents",
-    "TAP_TO_UPLOAD_IDENTITY_PHOTO": "Tap to Upload Identity Photo"
+    "TAP_TO_UPLOAD_IDENTITY_PHOTO": "Tap to Upload Identity Photo",
+    "REFRESH": "Refresh",
+    "EXCHANGE_RATES": "Exchange Rates",
+    "LIVE_RATES_ARE_UPDATED_EVERY_60_SECONDS": "Live rates are updated every 60 seconds",
+    "LIVE": "Live",
+    "UPDATED_NOW": "Updated Now",
+    "UPDATED_JUST_NOW": "Updated Just Now",
+    "FROM": "From",
+    "TO": "To"
 }

@@ -5,6 +5,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:decimal/decimal.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -88,6 +89,13 @@ class _HomepageState extends State<Homepage> {
   @override
   void initState() {
     super.initState();
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light, // Android
+        statusBarBrightness: Brightness.dark, // iOS
+      ),
+    );
     _startAutoSlide();
     _checkforUpdate();
     currencyController.fetchCurrency();
@@ -380,7 +388,9 @@ class _HomepageState extends State<Homepage> {
                                             decoration: BoxDecoration(
                                               border: Border.all(
                                                 width: 1,
-                                                color: Color(0xffF0B953),
+                                                color: Color(
+                                                  0xffF0B953,
+                                                ).withOpacity(0.80),
                                               ),
                                               borderRadius:
                                                   BorderRadius.circular(10),
@@ -395,24 +405,15 @@ class _HomepageState extends State<Homepage> {
                                                   "FINANCIAL_REPORT",
                                                 ),
                                                 style: TextStyle(
-                                                  color: Color(0xffF0B953),
-                                                  fontSize: 12,
+                                                  color: Color(
+                                                    0xffF0B953,
+                                                  ).withOpacity(0.80),
+                                                  fontSize: 10,
                                                   fontWeight: FontWeight.w500,
                                                 ),
                                               ),
                                             ),
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(width: 5),
-                                    Column(
-                                      children: [
-                                        CircleAvatar(
-                                          backgroundImage: AssetImage(
-                                            "assets/icons/logo.png",
-                                          ),
-                                          radius: 15,
                                         ),
                                       ],
                                     ),

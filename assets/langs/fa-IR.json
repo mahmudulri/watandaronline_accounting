@@ -416,5 +416,13 @@
   "IDENTITY_DOCUMENTS": "مدارک هویتی",
   "PHOTO_DOCUMENTS": "مدارک تصویری",
   "TAP_TO_UPLOAD_IDENTITY_DOCUMENTS": "برای آپلود مدارک هویتی ضربه بزنید",
-  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "برای آپلود عکس هویتی ضربه بزنید"
+  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "برای آپلود عکس هویتی ضربه بزنید",
+  "REFRESH": "بروزرسانی",
+  "EXCHANGE_RATES": "نرخ ارز",
+  "LIVE_RATES_ARE_UPDATED_EVERY_60_SECONDS": "نرخ‌های زنده هر ۶۰ ثانیه بروزرسانی می‌شوند",
+  "LIVE": "زنده",
+  "UPDATED_NOW": "اکنون بروزرسانی شد",
+  "UPDATED_JUST_NOW": "لحظاتی پیش بروزرسانی شد",
+  "FROM": "از",
+  "TO": "به"
 }

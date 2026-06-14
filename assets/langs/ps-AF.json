@@ -416,5 +416,13 @@
   "IDENTITY_DOCUMENTS": "د هویت اسناد",
   "PHOTO_DOCUMENTS": "د عکس اسناد",
   "TAP_TO_UPLOAD_IDENTITY_DOCUMENTS": "د هویت اسنادو اپلوډ کولو لپاره ټک وکړئ",
-  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "د هویت عکس اپلوډ کولو لپاره ټک وکړئ"
+  "TAP_TO_UPLOAD_IDENTITY_PHOTO": "د هویت عکس اپلوډ کولو لپاره ټک وکړئ",
+  "REFRESH": "تازه کول",
+  "EXCHANGE_RATES": "د تبادلې نرخونه",
+  "LIVE_RATES_ARE_UPDATED_EVERY_60_SECONDS": "ژوندي نرخونه هر ۶۰ ثانیو کې تازه کېږي",
+  "LIVE": "ژوندی",
+  "UPDATED_NOW": "اوس تازه شو",
+  "UPDATED_JUST_NOW": "همدا اوس تازه شو",
+  "FROM": "له",
+  "TO": "تر"
 }
