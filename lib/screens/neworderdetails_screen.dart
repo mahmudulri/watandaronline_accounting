@@ -12,8 +12,8 @@ import '../helpers/language_helper.dart';
 import '../helpers/localtime_helper.dart';
 import '../helpers/share_image_helper.dart';
 
-class OrderSuccessScreen extends StatefulWidget {
-  OrderSuccessScreen({
+class NeworderdetailsScreen extends StatefulWidget {
+  NeworderdetailsScreen({
     super.key,
     this.createDate,
     this.status,
@@ -45,10 +45,10 @@ class OrderSuccessScreen extends StatefulWidget {
   String? companyLogo;
   String? amount;
   @override
-  State<OrderSuccessScreen> createState() => _OrderSuccessScreenState();
+  State<NeworderdetailsScreen> createState() => _NeworderdetailsScreenState();
 }
 
-class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
+class _NeworderdetailsScreenState extends State<NeworderdetailsScreen> {
   final TimeZoneController timeZoneController = Get.put(TimeZoneController());
 
   final languagesController = Get.find<LanguagesController>();
@@ -146,8 +146,8 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                                           CrossAxisAlignment.center,
                                       children: [
                                         Image.asset(
-                                          "assets/icons/whitelogo.png",
-                                          height: 55,
+                                          "assets/icons/logo.png",
+                                          height: 50,
                                         ),
                                       ],
                                     ),
@@ -182,8 +182,8 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                                           CrossAxisAlignment.center,
                                       children: [
                                         Container(
-                                          height: 25,
-                                          width: 30,
+                                          height: 35,
+                                          width: 35,
                                           decoration: BoxDecoration(
                                             color: Colors.white.withOpacity(
                                               .08,
@@ -344,7 +344,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                                 const SizedBox(height: 14),
 
                                 _receiptRow(
-                                  title: languagesController.tr("SENDER"),
+                                  title: languagesController.tr("SELLER"),
                                   value: widget.resellerName.toString(),
                                   icon: Icons.person_outline_rounded,
                                 ),
@@ -707,8 +707,6 @@ Widget _receiptRow({
           // fontFamily: "Iranyekanregular",
         ),
       ),
-
-      Spacer(),
 
       // direction
       Expanded(

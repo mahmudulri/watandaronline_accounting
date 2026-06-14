@@ -569,50 +569,60 @@ class _OrderPageState extends State<OrderPage> {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => OrderSuccessScreen(
-                                        createDate: data.createdAt.toString(),
-                                        status: data.status.toString(),
-                                        rejectReason: data.rejectReason
-                                            .toString(),
-                                        companyName: data
-                                            .bundle!
-                                            .service!
-                                            .company!
-                                            .companyName
-                                            .toString(),
-                                        bundleTitle: data.bundle!.bundleTitle!
-                                            .toString(),
-                                        rechargebleAccount: data
-                                            .rechargebleAccount!
-                                            .toString(),
-                                        validityType: data.bundle!.validityType!
-                                            .toString(),
-                                        sellingPrice: data.bundle!.sellingPrice
-                                            .toString(),
-                                        buyingPrice: data.bundle!.buyingPrice
-                                            .toString(),
-                                        orderID: data.id!.toString(),
-                                        resellerName: dashboardController
-                                            .alldashboardData
-                                            .value
-                                            .data!
-                                            .userInfo!
-                                            .contactName
-                                            .toString(),
-                                        resellerPhone: dashboardController
-                                            .alldashboardData
-                                            .value
-                                            .data!
-                                            .userInfo!
-                                            .phone
-                                            .toString(),
-                                        companyLogo: data
-                                            .bundle!
-                                            .service!
-                                            .company!
-                                            .companyLogo
-                                            .toString(),
-                                      ),
+                                      builder: (context) =>
+                                          NeworderdetailsScreen(
+                                            createDate: data.createdAt
+                                                .toString(),
+                                            status: data.status.toString(),
+                                            rejectReason: data.rejectReason
+                                                .toString(),
+                                            companyName: data
+                                                .bundle!
+                                                .service!
+                                                .company!
+                                                .companyName
+                                                .toString(),
+                                            bundleTitle: data
+                                                .bundle!
+                                                .bundleTitle!
+                                                .toString(),
+                                            rechargebleAccount: data
+                                                .rechargebleAccount!
+                                                .toString(),
+                                            validityType: data
+                                                .bundle!
+                                                .validityType!
+                                                .toString(),
+                                            sellingPrice: data
+                                                .bundle!
+                                                .sellingPrice
+                                                .toString(),
+                                            buyingPrice: data
+                                                .bundle!
+                                                .buyingPrice
+                                                .toString(),
+                                            orderID: data.id!.toString(),
+                                            resellerName: dashboardController
+                                                .alldashboardData
+                                                .value
+                                                .data!
+                                                .userInfo!
+                                                .contactName
+                                                .toString(),
+                                            resellerPhone: dashboardController
+                                                .alldashboardData
+                                                .value
+                                                .data!
+                                                .userInfo!
+                                                .phone
+                                                .toString(),
+                                            companyLogo: data
+                                                .bundle!
+                                                .service!
+                                                .company!
+                                                .companyLogo
+                                                .toString(),
+                                          ),
                                     ),
                                   );
                                 },
@@ -959,50 +969,60 @@ class _OrderPageState extends State<OrderPage> {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => OrderSuccessScreen(
-                                        createDate: data.createdAt.toString(),
-                                        status: data.status.toString(),
-                                        rejectReason: data.rejectReason
-                                            .toString(),
-                                        companyName: data
-                                            .bundle!
-                                            .service!
-                                            .company!
-                                            .companyName
-                                            .toString(),
-                                        bundleTitle: data.bundle!.bundleTitle!
-                                            .toString(),
-                                        rechargebleAccount: data
-                                            .rechargebleAccount!
-                                            .toString(),
-                                        validityType: data.bundle!.validityType!
-                                            .toString(),
-                                        sellingPrice: data.bundle!.sellingPrice
-                                            .toString(),
-                                        buyingPrice: data.bundle!.buyingPrice
-                                            .toString(),
-                                        orderID: data.id!.toString(),
-                                        resellerName: dashboardController
-                                            .alldashboardData
-                                            .value
-                                            .data!
-                                            .userInfo!
-                                            .contactName
-                                            .toString(),
-                                        resellerPhone: dashboardController
-                                            .alldashboardData
-                                            .value
-                                            .data!
-                                            .userInfo!
-                                            .phone
-                                            .toString(),
-                                        companyLogo: data
-                                            .bundle!
-                                            .service!
-                                            .company!
-                                            .companyLogo
-                                            .toString(),
-                                      ),
+                                      builder: (context) =>
+                                          NeworderdetailsScreen(
+                                            createDate: data.createdAt
+                                                .toString(),
+                                            status: data.status.toString(),
+                                            rejectReason: data.rejectReason
+                                                .toString(),
+                                            companyName: data
+                                                .bundle!
+                                                .service!
+                                                .company!
+                                                .companyName
+                                                .toString(),
+                                            bundleTitle: data
+                                                .bundle!
+                                                .bundleTitle!
+                                                .toString(),
+                                            rechargebleAccount: data
+                                                .rechargebleAccount!
+                                                .toString(),
+                                            validityType: data
+                                                .bundle!
+                                                .validityType!
+                                                .toString(),
+                                            sellingPrice: data
+                                                .bundle!
+                                                .sellingPrice
+                                                .toString(),
+                                            buyingPrice: data
+                                                .bundle!
+                                                .buyingPrice
+                                                .toString(),
+                                            orderID: data.id!.toString(),
+                                            resellerName: dashboardController
+                                                .alldashboardData
+                                                .value
+                                                .data!
+                                                .userInfo!
+                                                .contactName
+                                                .toString(),
+                                            resellerPhone: dashboardController
+                                                .alldashboardData
+                                                .value
+                                                .data!
+                                                .userInfo!
+                                                .phone
+                                                .toString(),
+                                            companyLogo: data
+                                                .bundle!
+                                                .service!
+                                                .company!
+                                                .companyLogo
+                                                .toString(),
+                                          ),
                                     ),
                                   );
                                 },
