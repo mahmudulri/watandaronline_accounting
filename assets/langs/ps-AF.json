@@ -425,5 +425,9 @@
   "UPDATED_JUST_NOW": "همدا اوس تازه شو",
   "FROM": "له",
   "TO": "تر",
-  "SELLER": "پلورونکی"
+  "SELLER": "پلورونکی",
+  "CURRENCY_AFN": "افغانۍ",
+  "CURRENCY_IRR": "تومان",
+  "CURRENCY_LIR": "ترکي لیره",
+  "IN_LETTER": "په تورو"
 }

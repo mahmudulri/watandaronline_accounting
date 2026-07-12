@@ -734,6 +734,7 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                           NeworderdetailsScreen(
                                             createDate: data.createdAt
                                                 .toString(),
+
                                             status: data.status.toString(),
                                             rejectReason: data.rejectReason
                                                 .toString(),
@@ -1034,6 +1035,7 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
                                             createDate: data.createdAt
                                                 .toString(),
                                             status: data.status.toString(),
+
                                             rejectReason: data.rejectReason
                                                 .toString(),
                                             companyName: data

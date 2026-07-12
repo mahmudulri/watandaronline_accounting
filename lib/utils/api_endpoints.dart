@@ -6,7 +6,7 @@ class ApiEndPoints {
       "https://api-vpro-hetz-25.watandaronline.com/api/reseller/";
 
   static String publicbaseUrl =
-      "https://app-api-vpro-wl-waslat.milliekit.com/api/public/";
+      "https://api-vpro-hetz-25.watandaronline.com/api/public/";
 
   // static String baseUrl =
   //     "https://app-api-vpro-wl-waslat.milliekit.com/api/reseller/";

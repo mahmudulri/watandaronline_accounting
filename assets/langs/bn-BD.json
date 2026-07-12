@@ -425,5 +425,9 @@
   "UPDATED_JUST_NOW": "এইমাত্র আপডেট হয়েছে",
   "FROM": "থেকে",
   "TO": "পর্যন্ত",
-  "SELLER": "বিক্রেতা"
+  "SELLER": "বিক্রেতা",
+  "CURRENCY_AFN": "আফগানি",
+  "CURRENCY_IRR": "তোমান",
+  "CURRENCY_LIR": "তুর্কি লিরা",
+  "IN_LETTER": "কথায়"
 }

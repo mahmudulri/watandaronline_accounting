@@ -426,5 +426,9 @@
     "UPDATED_JUST_NOW": "Updated Just Now",
     "FROM": "From",
     "TO": "To",
-    "SELLER": "Seller"
+    "SELLER": "Seller",
+    "CURRENCY_AFN": "Afghani",
+    "CURRENCY_IRR": "Toman",
+    "CURRENCY_LIR": "Turkish Lira",
+    "IN_LETTER": "In Letter"
 }

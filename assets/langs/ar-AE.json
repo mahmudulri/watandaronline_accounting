@@ -425,5 +425,9 @@
   "UPDATED_JUST_NOW": "تم التحديث للتو",
   "FROM": "من",
   "TO": "إلى",
-  "SELLER": "البائع"
+  "SELLER": "البائع",
+  "CURRENCY_AFN": "أفغاني",
+  "CURRENCY_IRR": "تومان",
+  "CURRENCY_LIR": "الليرة التركية",
+  "IN_LETTER": "المبلغ كتابةً"
 }

@@ -59,7 +59,8 @@ class Rate {
   final String? amount;
   final String? buyRate;
   final String? sellRate;
-
+  final dynamic description;
+  final String? amountInLetter;
   final Currency? fromCurrency;
   final Currency? toCurrency;
 
@@ -70,6 +71,8 @@ class Rate {
     this.amount,
     this.buyRate,
     this.sellRate,
+    this.description,
+    this.amountInLetter,
     this.fromCurrency,
     this.toCurrency,
   });
@@ -85,6 +88,10 @@ class Rate {
     amount: json["amount"] == null ? null : json["amount"],
     buyRate: json["buy_rate"] == null ? null : json["buy_rate"],
     sellRate: json["sell_rate"] == null ? null : json["sell_rate"],
+    amountInLetter: json["amount_in_letter"] == null
+        ? null
+        : json["amount_in_letter"],
+    description: json["description"] == null ? null : json["description"],
     fromCurrency: json["from_currency"] == null
         ? null
         : Currency.fromJson(json["from_currency"]),
@@ -100,6 +107,8 @@ class Rate {
     "amount": amount,
     "buy_rate": buyRate,
     "sell_rate": sellRate,
+    "amount_in_letter": amountInLetter,
+    "description": description,
     "from_currency": fromCurrency!.toJson(),
     "to_currency": toCurrency!.toJson(),
   };

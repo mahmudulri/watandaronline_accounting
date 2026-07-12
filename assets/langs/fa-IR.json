@@ -425,5 +425,9 @@
   "UPDATED_JUST_NOW": "لحظاتی پیش بروزرسانی شد",
   "FROM": "از",
   "TO": "به",
-  "SELLER": "فروشنده"
+  "SELLER": "فروشنده",
+  "CURRENCY_AFN": "افغانی",
+  "CURRENCY_IRR": "تومان",
+  "CURRENCY_LIR": "لیر ترکیه",
+  "IN_LETTER": "به حروف"
 }

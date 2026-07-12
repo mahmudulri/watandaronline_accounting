@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,7 +10,6 @@ import 'package:watandaronline/controllers/history_controller.dart';
 import 'package:watandaronline/controllers/sign_in_controller.dart';
 import 'package:watandaronline/routes/routes.dart';
 import 'package:watandaronline/utils/colors.dart';
-
 import '../global controller/languages_controller.dart';
 import 'sign_up_screen.dart';
 
@@ -237,7 +235,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                       //   ],
                                       // ),
                                       child: Image.asset(
-                                        "assets/icons/whitelogo.png",
+                                        "assets/icons/logo.png",
                                         fit: BoxFit.contain,
                                       ),
                                     ),
@@ -429,6 +427,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                         Expanded(
                                           child: _premiumSocialButton(
                                             title: "Google",
+                                            color: null,
                                             image:
                                                 "assets/images/googleicon.png",
                                             onTap: () {
@@ -440,6 +439,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                         Expanded(
                                           child: _premiumSocialButton(
                                             title: "Apple",
+                                            color: Colors.white,
                                             image:
                                                 "assets/images/appleicon.png",
                                             onTap: () {},
@@ -679,6 +679,7 @@ class _SignInScreenState extends State<SignInScreen> {
     required String title,
     required String image,
     required VoidCallback onTap,
+    Color? color,
   }) {
     return GestureDetector(
       onTap: onTap,
@@ -692,7 +693,7 @@ class _SignInScreenState extends State<SignInScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(image, height: 21, width: 21),
+            Image.asset(image, height: 21, width: 21, color: color),
             const SizedBox(width: 9),
             Text(
               title,

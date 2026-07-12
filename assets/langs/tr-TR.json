@@ -425,5 +425,9 @@
   "UPDATED_JUST_NOW": "Az Önce Güncellendi",
   "FROM": "Başlangıç",
   "TO": "Bitiş",
-  "SELLER": "Satıcı"
+  "SELLER": "Satıcı",
+  "CURRENCY_AFN": "Afganistan Afganisi",
+  "CURRENCY_IRR": "Tümen",
+  "CURRENCY_LIR": "Türk Lirası",
+  "IN_LETTER": "Yazıyla"
 }

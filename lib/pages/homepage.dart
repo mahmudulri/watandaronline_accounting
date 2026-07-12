@@ -888,7 +888,7 @@ class _HomepageState extends State<Homepage> {
                                 children: [
                                   CachedNetworkImage(
                                     imageUrl: data.adSliderImageUrl.toString(),
-                                    fit: BoxFit.cover,
+                                    fit: BoxFit.fill,
                                   ),
 
                                   Container(

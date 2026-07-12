@@ -61,6 +61,9 @@ class _NeworderdetailsScreenState extends State<NeworderdetailsScreen> {
   Widget build(BuildContext context) {
     var screenHeight = MediaQuery.of(context).size.height;
     var screenWidth = MediaQuery.of(context).size.width;
+
+    final bool hasValidity = widget.validityType?.isNotEmpty == true;
+    final bool isCustomOrder = !hasValidity;
     return Scaffold(
       backgroundColor: Colors.grey[700],
       body: Container(
@@ -106,9 +109,7 @@ class _NeworderdetailsScreenState extends State<NeworderdetailsScreen> {
                           /// TOP SUCCESS CARD
                           GestureDetector(
                             onTap: () {
-                              widget.validityType!.isEmpty
-                                  ? print("credit")
-                                  : print("GB");
+                              print(widget.validityType.toString());
                             },
                             child: Container(
                               height: 100,
@@ -138,6 +139,19 @@ class _NeworderdetailsScreenState extends State<NeworderdetailsScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   /// LEFT LOGO
+                                  // Expanded(
+                                  //   child: Column(
+                                  //     mainAxisAlignment: MainAxisAlignment.center,
+                                  //     crossAxisAlignment:
+                                  //         CrossAxisAlignment.center,
+                                  //     children: [
+                                  //       Image.asset(
+                                  //         "assets/icons/logo.png",
+                                  //         height: 50,
+                                  //       ),
+                                  //     ],
+                                  //   ),
+                                  // ),
                                   Expanded(
                                     child: Column(
                                       mainAxisAlignment:
@@ -145,9 +159,45 @@ class _NeworderdetailsScreenState extends State<NeworderdetailsScreen> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.center,
                                       children: [
-                                        Image.asset(
-                                          "assets/icons/logo.png",
-                                          height: 50,
+                                        Container(
+                                          height: 55,
+                                          width: 55,
+                                          padding: const EdgeInsets.all(3),
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
+                                            gradient: const LinearGradient(
+                                              begin: Alignment.topCenter,
+                                              end: Alignment.bottomCenter,
+                                              colors: [
+                                                Color(0xff082B58),
+                                                Color(0xff041A36),
+                                              ],
+                                            ),
+                                            border: Border.all(
+                                              color: const Color(0xff008CFF),
+                                              width: 1.5,
+                                            ),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: const Color(
+                                                  0xff008CFF,
+                                                ).withOpacity(.6),
+                                                blurRadius: 16,
+                                                spreadRadius: 1,
+                                              ),
+                                            ],
+                                          ),
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                            child: Image.asset(
+                                              "assets/icons/transwatan.png",
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -182,46 +232,84 @@ class _NeworderdetailsScreenState extends State<NeworderdetailsScreen> {
                                           CrossAxisAlignment.center,
                                       children: [
                                         Container(
-                                          height: 35,
-                                          width: 35,
+                                          height: 55,
+                                          width: 55,
+                                          padding: const EdgeInsets.all(3),
                                           decoration: BoxDecoration(
-                                            color: Colors.white.withOpacity(
-                                              .08,
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
+                                            gradient: const LinearGradient(
+                                              begin: Alignment.topCenter,
+                                              end: Alignment.bottomCenter,
+                                              colors: [
+                                                Color(0xff082B58),
+                                                Color(0xff041A36),
+                                              ],
                                             ),
                                             border: Border.all(
-                                              color: Colors.white.withOpacity(
-                                                .15,
+                                              color: const Color(0xff008CFF),
+                                              width: 1.5,
+                                            ),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: const Color(
+                                                  0xff008CFF,
+                                                ).withOpacity(.6),
+                                                blurRadius: 16,
+                                                spreadRadius: 1,
                                               ),
+                                            ],
+                                          ),
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                            child: Image.network(
+                                              widget.companyLogo.toString(),
+                                              fit: BoxFit.fill,
                                             ),
                                           ),
-                                          child: Image.network(
-                                            widget.companyLogo.toString(),
-                                            fit: BoxFit.cover,
-                                            errorBuilder:
-                                                (context, error, stackTrace) {
-                                                  return const Icon(
-                                                    Icons.business,
-                                                    color: Colors.white,
-                                                    size: 22,
-                                                  );
-                                                },
-                                          ),
                                         ),
+                                        // Container(
+                                        //   height: 50,
+                                        //   width: 50,
+                                        //   decoration: BoxDecoration(
+                                        //     color: Colors.white.withOpacity(.08),
+                                        //     border: Border.all(
+                                        //       color: Colors.white.withOpacity(
+                                        //         .15,
+                                        //       ),
+                                        //     ),
+                                        //   ),
+                                        //   child: Image.network(
+                                        //     widget.companyLogo.toString(),
+                                        //     fit: BoxFit.cover,
+                                        //     errorBuilder:
+                                        //         (context, error, stackTrace) {
+                                        //           return const Icon(
+                                        //             Icons.business,
+                                        //             color: Colors.white,
+                                        //             size: 22,
+                                        //           );
+                                        //         },
+                                        //   ),
+                                        // ),
 
-                                        const SizedBox(height: 10),
+                                        // const SizedBox(height: 10),
 
-                                        Text(
-                                          widget.companyName ?? "",
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                            color: Colors.yellow,
-                                            fontSize: 10,
-                                            height: 1.2,
-                                            fontWeight: FontWeight.w700,
-                                            letterSpacing: .2,
-                                          ),
-                                        ),
+                                        // Text(
+                                        //   widget.companyName ?? "",
+                                        //   maxLines: 2,
+                                        //   overflow: TextOverflow.ellipsis,
+                                        //   style: const TextStyle(
+                                        //     color: Colors.yellow,
+                                        //     fontSize: 10,
+                                        //     height: 1.2,
+                                        //     fontWeight: FontWeight.w700,
+                                        //     letterSpacing: .2,
+                                        //   ),
+                                        // ),
                                       ],
                                     ),
                                   ),
@@ -248,52 +336,50 @@ class _NeworderdetailsScreenState extends State<NeworderdetailsScreen> {
                             child: Column(
                               children: [
                                 _receiptRow(
-                                  title: widget.validityType!.isEmpty
-                                      ? languagesController.tr("AMOUNT")
-                                      : languagesController.tr("TITLE"),
-                                  value: widget.bundleTitle.toString(),
+                                  title: widget.validityType?.isNotEmpty == true
+                                      ? languagesController.tr("TITLE")
+                                      : languagesController.tr("AMOUNT"),
+                                  value: widget.validityType?.isNotEmpty == true
+                                      ? (widget.bundleTitle ?? "")
+                                      : (widget.bundleTitle ?? ""),
                                   icon: Icons.language_rounded,
                                 ),
+
                                 Visibility(
-                                  visible: widget.validityType!.isNotEmpty,
+                                  visible:
+                                      widget.validityType?.isNotEmpty == true,
                                   child: _receiptDivider(),
                                 ),
 
                                 Visibility(
-                                  visible: widget.validityType!.isNotEmpty,
+                                  visible:
+                                      widget.validityType?.isNotEmpty == true,
                                   child: _receiptRow(
                                     title: languagesController.tr("VALIDITY"),
-                                    value:
-                                        widget.validityType.toString() ==
-                                            "yearly"
+                                    value: widget.validityType == "yearly"
                                         ? languagesController.tr("YEARLY")
-                                        : widget.validityType.toString() ==
-                                              "unlimited"
+                                        : widget.validityType == "unlimited"
                                         ? languagesController.tr("UNLIMITED")
-                                        : widget.validityType.toString() ==
-                                              "monthly"
+                                        : widget.validityType == "monthly"
                                         ? languagesController.tr("MONTHLY")
-                                        : widget.validityType.toString() ==
-                                              "weekly"
+                                        : widget.validityType == "weekly"
                                         ? languagesController.tr("WEEKLY")
-                                        : widget.validityType.toString() ==
-                                              "daily"
+                                        : widget.validityType == "daily"
                                         ? languagesController.tr("DAILY")
-                                        : widget.validityType.toString() ==
-                                              "hourly"
+                                        : widget.validityType == "hourly"
                                         ? languagesController.tr("HOURLY")
-                                        : widget.validityType.toString() ==
-                                              "nightly"
+                                        : widget.validityType == "nightly"
                                         ? languagesController.tr("NIGHTLY")
                                         : languagesController.tr("CREDIT"),
                                     icon: Icons.bookmark_border_rounded,
                                   ),
                                 ),
+
                                 _receiptDivider(),
 
                                 _receiptRow(
                                   title: languagesController.tr("ORDER_ID"),
-                                  value: "WT#- ${widget.orderID}",
+                                  value: "WO#- ${widget.orderID}",
                                   icon: Icons.receipt_long_rounded,
                                 ),
                                 _receiptDivider(),
@@ -346,6 +432,7 @@ class _NeworderdetailsScreenState extends State<NeworderdetailsScreen> {
                                 _receiptRow(
                                   title: languagesController.tr("SELLER"),
                                   value: widget.resellerName.toString(),
+
                                   icon: Icons.person_outline_rounded,
                                 ),
 
@@ -715,7 +802,7 @@ Widget _receiptRow({
           textAlign: box.read("direction") == "rtl"
               ? TextAlign.left
               : TextAlign.right,
-          maxLines: 1,
+          maxLines: 3,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
             color: Colors.white,
