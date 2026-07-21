@@ -10,7 +10,7 @@ import '../models/account_currency_model.dart';
 class AccountingCurrencyApi {
   final box = GetStorage();
   Future<AccountCurrencyModel> fetchCurrency() async {
-    final url = Uri.parse(ApiEndPoints.baseUrl + "currencies");
+    final url = Uri.parse(ApiEndPoints.baseUrl + "accounting/currencies");
 
     var response = await http.get(
       url,

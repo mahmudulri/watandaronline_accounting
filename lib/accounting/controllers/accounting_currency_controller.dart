@@ -7,6 +7,12 @@ class AccountingCurrencyController extends GetxController {
 
   var allcurrencylist = AccountCurrencyModel().obs;
 
+  @override
+  void onInit() {
+    super.onInit();
+    fetchCurrencyList();
+  }
+
   void fetchCurrencyList() async {
     try {
       isLoading(true);

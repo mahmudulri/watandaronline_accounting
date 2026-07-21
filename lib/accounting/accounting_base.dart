@@ -7,6 +7,9 @@ import 'package:watandaronline/accounting/pages/inventory.dart';
 
 import '../global controller/languages_controller.dart';
 import '../utils/colors.dart';
+import 'controllers/accounting_currency_controller.dart';
+import 'controllers/statistic_controller.dart';
+import 'pages/accounts.dart';
 import 'pages/offices.dart';
 
 class AccountingBaseScreen extends StatefulWidget {
@@ -19,6 +22,11 @@ class AccountingBaseScreen extends StatefulWidget {
 class _AccountingBaseScreenState extends State<AccountingBaseScreen> {
   final languagesController = Get.find<LanguagesController>();
 
+  AccountingCurrencyController currencyController = Get.put(
+    AccountingCurrencyController(),
+  );
+  StatisticController statisticController = Get.put(StatisticController());
+
   bool showMain = false;
 
   int currentIndex = 0;
@@ -26,6 +34,7 @@ class _AccountingBaseScreenState extends State<AccountingBaseScreen> {
 
   final List<Widget> _pages = [
     Offices(),
+    AccountsPage(),
     CounterParty(),
     Alltransactions(),
     Inventory(),
@@ -74,7 +83,6 @@ class _AccountingBaseScreenState extends State<AccountingBaseScreen> {
     );
   }
 
-  /// 🔹 Intro animation image
   Widget _introImage() {
     return Center(
       child: Column(
@@ -99,7 +107,6 @@ class _AccountingBaseScreenState extends State<AccountingBaseScreen> {
     );
   }
 
-  /// 🔹 Main accounting UI
   Widget _mainScaffold() {
     return Scaffold(
       body: currentPage,
@@ -114,35 +121,50 @@ class _AccountingBaseScreenState extends State<AccountingBaseScreen> {
             ),
             child: BottomAppBar(
               elevation: 7,
-              shape: const CircularNotchedRectangle(),
+              shape: CircularNotchedRectangle(),
               notchMargin: 10,
               color: Colors.white,
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _navItem(
-                    icon: Icons.dashboard,
-                    index: 0,
-                    label: languagesController.tr("OFFICES"),
-                    page: Offices(),
+                  Expanded(
+                    child: _navItem(
+                      icon: Icons.dashboard,
+                      index: 0,
+                      label: languagesController.tr("OFFICES"),
+                      page: Offices(),
+                    ),
                   ),
-                  _navItem(
-                    icon: Icons.people_alt,
-                    index: 1,
-                    label: languagesController.tr("COUNTER_PARTY"),
-                    page: CounterParty(),
+                  Expanded(
+                    child: _navItem(
+                      icon: Icons.account_balance,
+                      index: 1,
+                      label: languagesController.tr("ACCOUNTS"),
+                      page: AccountsPage(),
+                    ),
                   ),
-                  _navItem(
-                    icon: Icons.swap_horiz,
-                    index: 2,
-                    label: languagesController.tr("TRANSACTIONS"),
-                    page: Alltransactions(),
+                  Expanded(
+                    child: _navItem(
+                      icon: Icons.people_alt,
+                      index: 2,
+                      label: languagesController.tr("COUNTER_PARTY"),
+                      page: CounterParty(),
+                    ),
                   ),
-                  _navItem(
-                    icon: Icons.inventory_2,
-                    index: 3,
-                    label: languagesController.tr("INVENTORY"),
-                    page: Inventory(),
+                  Expanded(
+                    child: _navItem(
+                      icon: Icons.swap_horiz,
+                      index: 3,
+                      label: languagesController.tr("TRANSACTIONS"),
+                      page: Alltransactions(),
+                    ),
+                  ),
+                  Expanded(
+                    child: _navItem(
+                      icon: Icons.inventory_2,
+                      index: 4,
+                      label: languagesController.tr("INVENTORY"),
+                      page: Inventory(),
+                    ),
                   ),
                 ],
               ),
@@ -162,27 +184,37 @@ class _AccountingBaseScreenState extends State<AccountingBaseScreen> {
   }) {
     final isActive = currentIndex == index;
 
-    return MaterialButton(
-      minWidth: 40,
-      onPressed: () {
+    return InkWell(
+      onTap: () {
         setState(() {
           currentIndex = index;
           currentPage = page;
         });
       },
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: isActive ? AppColors.defaultColor : Colors.black),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 10,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              icon,
+              size: 22,
               color: isActive ? AppColors.defaultColor : Colors.black,
-              fontWeight: isActive ? FontWeight.w700 : FontWeight.w400,
             ),
-          ),
-        ],
+            const SizedBox(height: 2),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 10,
+                color: isActive ? AppColors.defaultColor : Colors.black,
+                fontWeight: isActive ? FontWeight.w800 : FontWeight.w400,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

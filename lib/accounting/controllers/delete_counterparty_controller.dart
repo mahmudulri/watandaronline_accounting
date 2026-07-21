@@ -18,7 +18,7 @@ class DeleteCounterpartyController extends GetxController {
 
   RxBool isLoading = false.obs;
 
-  Future<void> deleteparty(officeID) async {
+  Future<void> deleteparty(id) async {
     try {
       isLoading.value = true;
 
@@ -28,11 +28,12 @@ class DeleteCounterpartyController extends GetxController {
         'Accept': 'application/json',
         'Authorization': 'Bearer ${box.read("userToken")}',
       };
-      var url = Uri.parse("${ApiEndPoints.baseUrl}counterparties/$officeID");
+      var url = Uri.parse("${ApiEndPoints.baseUrl}counterparties/$id");
+      print(url);
 
       http.Response response = await http.delete(url, headers: headers);
 
-      // print("body${response.body}");
+      print("body${response.body}");
       print("statuscode${response.statusCode}");
       final results = jsonDecode(response.body);
       if (response.statusCode == 200) {

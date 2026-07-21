@@ -11,7 +11,7 @@ class CounterPartyModel {
   final int? code;
   final String? message;
   final Data? data;
-  final List<dynamic>? payload;
+  final Payload? payload;
 
   CounterPartyModel({
     this.success,
@@ -23,40 +23,57 @@ class CounterPartyModel {
 
   factory CounterPartyModel.fromJson(Map<String, dynamic> json) =>
       CounterPartyModel(
-        success: json["success"],
-        code: json["code"],
-        message: json["message"],
-        data: Data.fromJson(json["data"]),
-        payload: List<dynamic>.from(json["payload"].map((x) => x)),
+        success: json["success"] == null ? null : json["success"],
+        code: json["code"] == null ? null : json["code"],
+        message: json["message"] == null ? null : json["message"],
+        data: json["data"] == null ? null : Data.fromJson(json["data"]),
+        payload: json["payload"] == null
+            ? null
+            : Payload.fromJson(json["payload"]),
       );
 
   Map<String, dynamic> toJson() => {
     "success": success,
     "code": code,
     "message": message,
-    "data": data!.toJson(),
-    "payload": List<dynamic>.from(payload!.map((x) => x)),
+    "data": data == null ? null : data!.toJson(),
+    "payload": payload == null ? null : payload!.toJson(),
   };
 }
 
 class Data {
   final List<Counterparty>? counterparties;
-  final Pagination? pagination;
 
-  Data({this.counterparties, this.pagination});
+  Data({this.counterparties});
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    counterparties: List<Counterparty>.from(
-      json["counterparties"].map((x) => Counterparty.fromJson(x)),
-    ),
-    pagination: Pagination.fromJson(json["pagination"]),
+    counterparties: json["counterparties"] == null
+        ? null
+        : List<Counterparty>.from(
+            json["counterparties"].map((x) => Counterparty.fromJson(x)),
+          ),
   );
 
   Map<String, dynamic> toJson() => {
-    "counterparties": List<dynamic>.from(
-      counterparties!.map((x) => x.toJson()),
-    ),
-    "pagination": pagination!.toJson(),
+    "counterparties": counterparties == null
+        ? null
+        : List<dynamic>.from(counterparties!.map((x) => x.toJson())),
+  };
+}
+
+class Payload {
+  final Pagination? pagination;
+
+  Payload({this.pagination});
+
+  factory Payload.fromJson(Map<String, dynamic> json) => Payload(
+    pagination: json["pagination"] == null
+        ? null
+        : Pagination.fromJson(json["pagination"]),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "pagination": pagination == null ? null : pagination!.toJson(),
   };
 }
 
@@ -70,13 +87,14 @@ class Counterparty {
   final String? email;
   final dynamic address;
   final String? defaultCurrencyCode;
-  final String? isFavorite;
+  final bool? isFavorite;
   final dynamic profileImageUrl;
   final dynamic notes;
   final String? createdBy;
   final DateTime? createdAt;
   final DateTime? updatedAt;
-  final dynamic deletedAt;
+  final DateTime? deletedAt;
+  final String? accountsCount;
 
   Counterparty({
     this.id,
@@ -95,6 +113,7 @@ class Counterparty {
     this.createdAt,
     this.updatedAt,
     this.deletedAt,
+    this.accountsCount,
   });
 
   factory Counterparty.fromJson(Map<String, dynamic> json) => Counterparty(
@@ -115,18 +134,18 @@ class Counterparty {
         : json["profile_image_url"],
     notes: json["notes"] == null ? null : json["notes"],
     createdBy: json["created_by"] == null ? null : json["created_by"],
-
     createdAt: json["created_at"] == null
         ? null
         : DateTime.tryParse(json["created_at"]),
-
     updatedAt: json["updated_at"] == null
         ? null
         : DateTime.tryParse(json["updated_at"]),
-
     deletedAt: json["deleted_at"] == null
         ? null
         : DateTime.tryParse(json["deleted_at"]),
+    accountsCount: json["accounts_count"] == null
+        ? null
+        : json["accounts_count"].toString(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -143,9 +162,10 @@ class Counterparty {
     "profile_image_url": profileImageUrl,
     "notes": notes,
     "created_by": createdBy,
-    "created_at": createdAt!.toIso8601String(),
-    "updated_at": updatedAt!.toIso8601String(),
-    "deleted_at": deletedAt,
+    "created_at": createdAt == null ? null : createdAt!.toIso8601String(),
+    "updated_at": updatedAt == null ? null : updatedAt!.toIso8601String(),
+    "deleted_at": deletedAt == null ? null : deletedAt!.toIso8601String(),
+    "accounts_count": accountsCount,
   };
 }
 
@@ -163,10 +183,10 @@ class Pagination {
   });
 
   factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
-    currentPage: json["current_page"],
-    perPage: json["per_page"],
-    totalItems: json["total_items"],
-    totalPages: json["total_pages"],
+    currentPage: json["current_page"] == null ? null : json["current_page"],
+    perPage: json["per_page"] == null ? null : json["per_page"],
+    totalItems: json["total_items"] == null ? null : json["total_items"],
+    totalPages: json["total_pages"] == null ? null : json["total_pages"],
   );
 
   Map<String, dynamic> toJson() => {

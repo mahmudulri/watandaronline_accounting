@@ -429,5 +429,22 @@
   "CURRENCY_AFN": "আফগানি",
   "CURRENCY_IRR": "তোমান",
   "CURRENCY_LIR": "তুর্কি লিরা",
-  "IN_LETTER": "কথায়"
+  "IN_LETTER": "কথায়",
+  "ACCOUNTS": "অ্যাকাউন্টসমূহ",
+  "ADD_NEW_ACCOUNT": "নতুন অ্যাকাউন্ট যোগ করুন",
+  "NO_ACCOUNTS_FOUND": "কোনো অ্যাকাউন্ট পাওয়া যায়নি",
+  "ACCOUNT_NAME": "অ্যাকাউন্টের নাম",
+  "SELECT_ACCOUNT_TYPE": "অ্যাকাউন্টের ধরন নির্বাচন করুন",
+  "CURRENT_BALANCE": "বর্তমান ব্যালেন্স",
+  "OFFICE": "অফিস",
+  "SELECT_OFFICE": "অফিস নির্বাচন করুন",
+  "OFFICE_CODE": "অফিস কোড",
+  "CREATE_NEW_ACCOUNT": "নতুন অ্যাকাউন্ট তৈরি করুন",
+  "ENTER_ACCOUNT_NAME": "অ্যাকাউন্টের নাম লিখুন",
+  "ENTER_ACCOUNT_NOTES": "অ্যাকাউন্টের নোট লিখুন",
+  "ACCOUNT_NAME_IS_REQUIRED": "অ্যাকাউন্টের নাম আবশ্যক",
+  "ENTER_VALID_OPENING_BALANCE": "সঠিক প্রারম্ভিক ব্যালেন্স লিখুন",
+  "ACCOUNT_CREATED_SUCCESSFULLY": "অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে",
+  "CURRENCY_CODE_IS_REQUIRED": "মুদ্রার কোড আবশ্যক",
+  "WORK": "কাজ"
 }

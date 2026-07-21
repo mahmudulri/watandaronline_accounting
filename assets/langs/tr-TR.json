@@ -429,5 +429,22 @@
   "CURRENCY_AFN": "Afganistan Afganisi",
   "CURRENCY_IRR": "Tümen",
   "CURRENCY_LIR": "Türk Lirası",
-  "IN_LETTER": "Yazıyla"
+  "IN_LETTER": "Yazıyla",
+  "ACCOUNTS": "Hesaplar",
+  "ADD_NEW_ACCOUNT": "Yeni Hesap Ekle",
+  "NO_ACCOUNTS_FOUND": "Hesap Bulunamadı",
+  "ACCOUNT_NAME": "Hesap Adı",
+  "SELECT_ACCOUNT_TYPE": "Hesap Türünü Seçin",
+  "CURRENT_BALANCE": "Mevcut Bakiye",
+  "OFFICE": "Ofis",
+  "SELECT_OFFICE": "Ofis Seçin",
+  "OFFICE_CODE": "Ofis Kodu",
+  "CREATE_NEW_ACCOUNT": "Yeni Hesap Oluştur",
+  "ENTER_ACCOUNT_NAME": "Hesap Adını Girin",
+  "ENTER_ACCOUNT_NOTES": "Hesap Notlarını Girin",
+  "ACCOUNT_NAME_IS_REQUIRED": "Hesap Adı Gereklidir",
+  "ENTER_VALID_OPENING_BALANCE": "Geçerli Bir Açılış Bakiyesi Girin",
+  "ACCOUNT_CREATED_SUCCESSFULLY": "Hesap Başarıyla Oluşturuldu",
+  "CURRENCY_CODE_IS_REQUIRED": "Para Birimi Kodu Gereklidir",
+  "WORK": "İş"
 }

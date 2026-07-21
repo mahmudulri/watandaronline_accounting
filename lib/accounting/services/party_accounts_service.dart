@@ -11,7 +11,7 @@ class PartyAccountsApi {
 
   Future<List<Datum>> fetchaccounts(partyID) async {
     final url = Uri.parse(
-      "${ApiEndPoints.baseUrl}counterparties/$partyID?include=accounts&page=1",
+      "${ApiEndPoints.baseUrl}accounting/counterparties/$partyID?include=accounts&page=1",
     );
     print(url);
 

@@ -20,9 +20,7 @@ class CreateOfficeScreen extends StatefulWidget {
 class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
   final languagesController = Get.find<LanguagesController>();
 
-  AccountingCurrencyController currencyController = Get.put(
-    AccountingCurrencyController(),
-  );
+  final currencyController = Get.find<AccountingCurrencyController>();
 
   CreateOfficeController createOfficeController = Get.put(
     CreateOfficeController(),
@@ -36,7 +34,6 @@ class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    currencyController.fetchCurrencyList();
   }
 
   final box = GetStorage();
@@ -51,12 +48,17 @@ class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
         automaticallyImplyLeading: false,
         title: Row(
           children: [
-            Text(
-              languagesController.tr("ADD_NEW_OFFICE"),
-              style: GoogleFonts.rubik(
-                color: Colors.black,
-                fontSize: 20,
-                fontWeight: FontWeight.w500,
+            GestureDetector(
+              onTap: () {
+                currencyController.fetchCurrencyList();
+              },
+              child: Text(
+                languagesController.tr("ADD_NEW_OFFICE"),
+                style: GoogleFonts.rubik(
+                  color: Colors.black,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
             Spacer(),
@@ -361,12 +363,14 @@ class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
                                   .allcurrencylist
                                   .value
                                   .data!
+                                  .currencies!
                                   .length,
                               itemBuilder: (context, index) {
                                 final data = currencyController
                                     .allcurrencylist
                                     .value
-                                    .data![index];
+                                    .data!
+                                    .currencies![index];
 
                                 final bool isSelected = selectedIndex == index;
                                 return GestureDetector(

@@ -12,7 +12,7 @@ class BalanceApi {
   Future<BalanceModel> fetchbalance(officeID) async {
     final url = Uri.parse(
       ApiEndPoints.baseUrl +
-          "offices/${officeID}?include=accounts.transactions&include_summary=1",
+          "accounting/offices/${officeID}?include=accounts.transactions&include_summary=1",
     );
 
     var response = await http.get(

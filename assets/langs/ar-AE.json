@@ -429,5 +429,22 @@
   "CURRENCY_AFN": "أفغاني",
   "CURRENCY_IRR": "تومان",
   "CURRENCY_LIR": "الليرة التركية",
-  "IN_LETTER": "المبلغ كتابةً"
+  "IN_LETTER": "المبلغ كتابةً",
+  "ACCOUNTS": "الحسابات",
+  "ADD_NEW_ACCOUNT": "إضافة حساب جديد",
+  "NO_ACCOUNTS_FOUND": "لم يتم العثور على حسابات",
+  "ACCOUNT_NAME": "اسم الحساب",
+  "SELECT_ACCOUNT_TYPE": "اختر نوع الحساب",
+  "CURRENT_BALANCE": "الرصيد الحالي",
+  "OFFICE": "المكتب",
+  "SELECT_OFFICE": "اختر المكتب",
+  "OFFICE_CODE": "رمز المكتب",
+  "CREATE_NEW_ACCOUNT": "إنشاء حساب جديد",
+  "ENTER_ACCOUNT_NAME": "أدخل اسم الحساب",
+  "ENTER_ACCOUNT_NOTES": "أدخل ملاحظات الحساب",
+  "ACCOUNT_NAME_IS_REQUIRED": "اسم الحساب مطلوب",
+  "ENTER_VALID_OPENING_BALANCE": "أدخل رصيد افتتاحي صالح",
+  "ACCOUNT_CREATED_SUCCESSFULLY": "تم إنشاء الحساب بنجاح",
+  "CURRENCY_CODE_IS_REQUIRED": "رمز العملة مطلوب",
+  "WORK": "العمل"
 }

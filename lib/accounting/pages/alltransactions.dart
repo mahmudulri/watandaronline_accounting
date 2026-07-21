@@ -8,6 +8,7 @@ import '../../helpers/localtime_helper.dart';
 import '../../widgets/accountextfield.dart';
 import '../controllers/account_transaction_controller.dart';
 import '../controllers/counter_party_controller.dart';
+import '../create_transaction_screen.dart';
 
 class Alltransactions extends StatefulWidget {
   Alltransactions({super.key});
@@ -355,6 +356,31 @@ class _AlltransactionsState extends State<Alltransactions> {
                             ),
                           ),
                         ],
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 5),
+                GestureDetector(
+                  onTap: () {
+                    Get.to(() => CreateTransactionScreen());
+                  },
+                  child: Container(
+                    height: 55,
+                    width: screenWidth,
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage("assets/svg/abutton.webp"),
+                      ),
+                    ),
+                    child: Center(
+                      child: Text(
+                        languagesController.tr("NEW_TRANSACTION"),
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 18,
+                        ),
                       ),
                     ),
                   ),

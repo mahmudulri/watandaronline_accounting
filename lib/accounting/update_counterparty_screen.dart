@@ -38,9 +38,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
     UpdatePartyController(),
   );
 
-  AccountingCurrencyController currencyController = Get.put(
-    AccountingCurrencyController(),
-  );
+  final currencyController = Get.find<AccountingCurrencyController>();
 
   final languageController = Get.find<LanguagesController>();
 
@@ -242,12 +240,14 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
                                 .allcurrencylist
                                 .value
                                 .data!
+                                .currencies!
                                 .length,
                             itemBuilder: (context, index) {
                               final data = currencyController
                                   .allcurrencylist
                                   .value
-                                  .data![index];
+                                  .data!
+                                  .currencies![index];
 
                               final bool isSelected = selectedIndex == index;
                               return GestureDetector(

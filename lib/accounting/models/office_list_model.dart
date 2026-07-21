@@ -73,7 +73,7 @@ class Office {
   final String? location;
   final String? address;
   final String? phone;
-  final String? isActive;
+  final bool? isActive;
   final String? notes;
   final String? createdBy;
   final DateTime? createdAt;

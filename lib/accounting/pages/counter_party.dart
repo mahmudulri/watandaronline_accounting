@@ -24,9 +24,7 @@ class _CounterPartyState extends State<CounterParty> {
     CounterPartyController(),
   );
 
-  AccountingCurrencyController accountingCurrencyController = Get.put(
-    AccountingCurrencyController(),
-  );
+  final accountingCurrencyController = Get.find<AccountingCurrencyController>();
   DeleteCounterpartyController deleteCounterpartyController = Get.put(
     DeleteCounterpartyController(),
   );
@@ -36,7 +34,6 @@ class _CounterPartyState extends State<CounterParty> {
     counterPartyController.initialpage = 1;
     counterPartyController.finalList.clear();
     counterPartyController.fetchcounterpary();
-    accountingCurrencyController.fetchCurrencyList();
   }
 
   @override
@@ -49,12 +46,17 @@ class _CounterPartyState extends State<CounterParty> {
         automaticallyImplyLeading: false,
         title: Row(
           children: [
-            Text(
-              languagesController.tr("COUNTER_PARTY"),
-              style: GoogleFonts.rubik(
-                color: Colors.black,
-                fontSize: 18,
-                fontWeight: FontWeight.w500,
+            GestureDetector(
+              onTap: () {
+                counterPartyController.fetchcounterpary();
+              },
+              child: Text(
+                languagesController.tr("COUNTER_PARTY"),
+                style: GoogleFonts.rubik(
+                  color: Colors.black,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
 
@@ -580,6 +582,7 @@ class _CounterPartyState extends State<CounterParty> {
                     ),
                   ),
                 ),
+
                 SizedBox(height: 3),
               ],
             ),

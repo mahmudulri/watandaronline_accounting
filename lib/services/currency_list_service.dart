@@ -11,13 +11,12 @@ class CurrencyApi {
   final box = GetStorage();
   Future<CurrencyModel> fetchCurrency() async {
     final url = Uri.parse(
-        "https://api-vpro-hetz-25.watandaronline.com/api/public/currencies");
+      "https://api-vpro-hetz-25.watandaronline.com/api/public/currencies",
+    );
 
     var response = await http.get(
       url,
-      headers: {
-        'Authorization': 'Bearer ${box.read("userToken")}',
-      },
+      headers: {'Authorization': 'Bearer ${box.read("userToken")}'},
     );
 
     if (response.statusCode == 200) {

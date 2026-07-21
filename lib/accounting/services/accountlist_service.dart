@@ -11,7 +11,7 @@ class AccountlistApi {
   final box = GetStorage();
   Future<AccountModel> fetchaccountlist(id) async {
     final url = Uri.parse(
-      ApiEndPoints.baseUrl + "offices/${id}?include=accounts",
+      ApiEndPoints.baseUrl + "accounting/offices/${id}?include=accounts",
     );
 
     var response = await http.get(

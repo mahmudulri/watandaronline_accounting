@@ -10,7 +10,7 @@ class OfficeTransactionApi {
   final box = GetStorage();
   Future<OfficeTransactionModel> fetchtransactions(int pageNo, int id) async {
     final url = Uri.parse(
-      "${ApiEndPoints.baseUrl}offices/${id}?page=${pageNo}&include=transactions",
+      "${ApiEndPoints.baseUrl}accounting/offices/${id}?page=${pageNo}&include=transactions",
     );
     print("order Url : " + url.toString());
 

@@ -24,8 +24,7 @@ class AccountTransactionController extends GetxController {
           finalList.addAll(alltransactions.value.data!.transactions!);
         }
 
-        print(finalList.length.toString());
-        print(alltransactions.value.toJson()); // ✔️
+        // print(alltransactions.value.toJson());
 
         isLoading(false);
       });

@@ -429,5 +429,22 @@
   "CURRENCY_AFN": "افغانۍ",
   "CURRENCY_IRR": "تومان",
   "CURRENCY_LIR": "ترکي لیره",
-  "IN_LETTER": "په تورو"
+  "IN_LETTER": "په تورو",
+  "ACCOUNTS": "حسابونه",
+  "ADD_NEW_ACCOUNT": "نوی حساب اضافه کړئ",
+  "NO_ACCOUNTS_FOUND": "هیڅ حساب ونه موندل شو",
+  "ACCOUNT_NAME": "د حساب نوم",
+  "SELECT_ACCOUNT_TYPE": "د حساب ډول وټاکئ",
+  "CURRENT_BALANCE": "اوسنی بیلانس",
+  "OFFICE": "دفتر",
+  "SELECT_OFFICE": "دفتر وټاکئ",
+  "OFFICE_CODE": "د دفتر کوډ",
+  "CREATE_NEW_ACCOUNT": "نوی حساب جوړ کړئ",
+  "ENTER_ACCOUNT_NAME": "د حساب نوم دننه کړئ",
+  "ENTER_ACCOUNT_NOTES": "د حساب یادښتونه دننه کړئ",
+  "ACCOUNT_NAME_IS_REQUIRED": "د حساب نوم اړین دی",
+  "ENTER_VALID_OPENING_BALANCE": "سم پرانیستونکی بیلانس دننه کړئ",
+  "ACCOUNT_CREATED_SUCCESSFULLY": "حساب په بریالیتوب سره جوړ شو",
+  "CURRENCY_CODE_IS_REQUIRED": "د اسعارو کوډ اړین دی",
+  "WORK": "کار"
 }

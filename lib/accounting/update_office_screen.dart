@@ -48,9 +48,7 @@ class UpdateOfficeScreen extends StatefulWidget {
 class _UpdateOfficeScreenState extends State<UpdateOfficeScreen> {
   final languagesController = Get.find<LanguagesController>();
 
-  AccountingCurrencyController currencyController = Get.put(
-    AccountingCurrencyController(),
-  );
+  final currencyController = Get.find<AccountingCurrencyController>();
 
   UpdateOfficeController updateController = Get.put(UpdateOfficeController());
 
@@ -398,12 +396,14 @@ class _UpdateOfficeScreenState extends State<UpdateOfficeScreen> {
                                   .allcurrencylist
                                   .value
                                   .data!
+                                  .currencies!
                                   .length,
                               itemBuilder: (context, index) {
                                 final data = currencyController
                                     .allcurrencylist
                                     .value
-                                    .data![index];
+                                    .data!
+                                    .currencies![index];
 
                                 final bool isSelected = selectedIndex == index;
                                 return GestureDetector(

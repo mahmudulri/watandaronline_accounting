@@ -208,7 +208,7 @@ class Counterparty {
   final dynamic email;
   final String? address;
   final dynamic defaultCurrencyCode;
-  final String? isFavorite;
+  final bool? isFavorite;
   final dynamic profileImageUrl;
   final String? notes;
   final String? createdBy;

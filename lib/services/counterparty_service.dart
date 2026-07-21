@@ -9,7 +9,7 @@ class CounterpartyApi {
   final box = GetStorage();
   Future<CounterPartyModel> fetchcounterpary(int pageNo) async {
     final url = Uri.parse(
-      "${ApiEndPoints.baseUrl}counterparties?page=${pageNo}",
+      "${ApiEndPoints.baseUrl}accounting/counterparties?page=${pageNo}",
     );
     print("order Url : " + url.toString());
 

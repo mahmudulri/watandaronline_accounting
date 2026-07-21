@@ -429,5 +429,22 @@
   "CURRENCY_AFN": "افغانی",
   "CURRENCY_IRR": "تومان",
   "CURRENCY_LIR": "لیر ترکیه",
-  "IN_LETTER": "به حروف"
+  "IN_LETTER": "به حروف",
+  "ACCOUNTS": "حساب‌ها",
+  "ADD_NEW_ACCOUNT": "افزودن حساب جدید",
+  "NO_ACCOUNTS_FOUND": "هیچ حسابی یافت نشد",
+  "ACCOUNT_NAME": "نام حساب",
+  "SELECT_ACCOUNT_TYPE": "نوع حساب را انتخاب کنید",
+  "CURRENT_BALANCE": "موجودی فعلی",
+  "OFFICE": "دفتر",
+  "SELECT_OFFICE": "دفتر را انتخاب کنید",
+  "OFFICE_CODE": "کد دفتر",
+  "CREATE_NEW_ACCOUNT": "ایجاد حساب جدید",
+  "ENTER_ACCOUNT_NAME": "نام حساب را وارد کنید",
+  "ENTER_ACCOUNT_NOTES": "یادداشت حساب را وارد کنید",
+  "ACCOUNT_NAME_IS_REQUIRED": "نام حساب الزامی است",
+  "ENTER_VALID_OPENING_BALANCE": "موجودی اولیه معتبر وارد کنید",
+  "ACCOUNT_CREATED_SUCCESSFULLY": "حساب با موفقیت ایجاد شد",
+  "CURRENCY_CODE_IS_REQUIRED": "کد ارز الزامی است",
+  "WORK": "کار"
 }

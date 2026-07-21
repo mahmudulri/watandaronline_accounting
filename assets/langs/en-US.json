@@ -430,5 +430,22 @@
     "CURRENCY_AFN": "Afghani",
     "CURRENCY_IRR": "Toman",
     "CURRENCY_LIR": "Turkish Lira",
-    "IN_LETTER": "In Letter"
+    "IN_LETTER": "In Letter",
+    "ACCOUNTS": "Accounts",
+    "ADD_NEW_ACCOUNT": "Add New Account",
+    "NO_ACCOUNTS_FOUND": "No Accounts Found",
+    "ACCOUNT_NAME": "Account Name",
+    "SELECT_ACCOUNT_TYPE": "Select Account Type",
+    "CURRENT_BALANCE": "Current Balance",
+    "OFFICE": "Office",
+    "SELECT_OFFICE": "Select Office",
+    "OFFICE_CODE": "Office Code",
+    "CREATE_NEW_ACCOUNT": "Create New Account",
+    "ENTER_ACCOUNT_NAME": "Enter Account Name",
+    "ENTER_ACCOUNT_NOTES": "Enter Account Notes",
+    "ACCOUNT_NAME_IS_REQUIRED": "Account Name is Required",
+    "ENTER_VALID_OPENING_BALANCE": "Enter a Valid Opening Balance",
+    "ACCOUNT_CREATED_SUCCESSFULLY": "Account Created Successfully",
+    "CURRENCY_CODE_IS_REQUIRED": "Currency Code is Required",
+    "WORK": "Work"
 }

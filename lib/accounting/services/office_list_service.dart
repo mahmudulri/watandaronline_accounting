@@ -9,8 +9,9 @@ import '../models/office_list_model.dart';
 class OfficeListApi {
   final box = GetStorage();
   Future<OfficelistModel> fetchoffice(int pageNo) async {
-    final url = Uri.parse("${ApiEndPoints.baseUrl}offices?page=${pageNo}");
-    print("order Url : " + url.toString());
+    final url = Uri.parse(
+      "${ApiEndPoints.baseUrl}accounting/offices?page=${pageNo}",
+    );
 
     var response = await http.get(
       url,

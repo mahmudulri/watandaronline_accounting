@@ -200,6 +200,15 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                                 Get.toNamed(myprofilescreen);
                               },
                             ),
+                            premiumMenuItem(
+                              title: languagesController.tr("ACCOUNTING"),
+
+                              icon: Icons.account_balance,
+
+                              onTap: () {
+                                Get.toNamed(accounting);
+                              },
+                            ),
 
                             premiumMenuItem(
                               title: languagesController.tr("SET_SALE_PRICE"),
