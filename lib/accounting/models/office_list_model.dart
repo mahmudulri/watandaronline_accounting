@@ -79,6 +79,8 @@ class Office {
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final dynamic deletedAt;
+  final String? accountsCount;
+  final String? transactionCount;
 
   Office({
     this.id,
@@ -95,6 +97,8 @@ class Office {
     this.createdAt,
     this.updatedAt,
     this.deletedAt,
+    this.accountsCount,
+    this.transactionCount,
   });
 
   factory Office.fromJson(Map<String, dynamic> json) => Office(
@@ -119,6 +123,12 @@ class Office {
         : DateTime.parse(json["updated_at"]),
 
     deletedAt: json["deleted_at"] == null ? null : json["deleted_at"],
+    accountsCount: json["accounts_count"] == null
+        ? null
+        : json["accounts_count"],
+    transactionCount: json["transactions_count"] == null
+        ? null
+        : json["transactions_count"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -136,6 +146,8 @@ class Office {
     "created_at": createdAt!.toIso8601String(),
     "updated_at": updatedAt!.toIso8601String(),
     "deleted_at": deletedAt,
+    "accounts_count": accountsCount,
+    "transactions_count": transactionCount,
   };
 }
 

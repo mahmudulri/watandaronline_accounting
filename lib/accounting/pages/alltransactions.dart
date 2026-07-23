@@ -361,31 +361,31 @@ class _AlltransactionsState extends State<Alltransactions> {
                   ),
                 ),
                 SizedBox(height: 5),
-                GestureDetector(
-                  onTap: () {
-                    Get.to(() => CreateTransactionScreen());
-                  },
-                  child: Container(
-                    height: 55,
-                    width: screenWidth,
-                    decoration: BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage("assets/svg/abutton.webp"),
-                      ),
-                    ),
-                    child: Center(
-                      child: Text(
-                        languagesController.tr("NEW_TRANSACTION"),
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 18,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(height: 5),
+                // GestureDetector(
+                //   onTap: () {
+                //     Get.to(() => CreateTransactionScreen());
+                //   },
+                //   child: Container(
+                //     height: 55,
+                //     width: screenWidth,
+                //     decoration: BoxDecoration(
+                //       image: DecorationImage(
+                //         image: AssetImage("assets/svg/abutton.webp"),
+                //       ),
+                //     ),
+                //     child: Center(
+                //       child: Text(
+                //         languagesController.tr("NEW_TRANSACTION"),
+                //         style: TextStyle(
+                //           color: Colors.white,
+                //           fontWeight: FontWeight.w600,
+                //           fontSize: 18,
+                //         ),
+                //       ),
+                //     ),
+                //   ),
+                // ),
+                // SizedBox(height: 5),
               ],
             ),
           ),

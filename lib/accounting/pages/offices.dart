@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:watandaronline/utils/colors.dart';
-
 import '../../global controller/languages_controller.dart';
 import '../controllers/delete_office_controller.dart';
 import '../controllers/office_list_controller.dart';
 import '../controllers/office_transactions_controller.dart';
 import '../controllers/statistic_controller.dart';
-import '../create_office_screen.dart';
 import '../update_office_screen.dart';
 import '../view_office_screen.dart';
 
@@ -642,7 +638,7 @@ class _OfficesState extends State<Offices> {
                                                   children: [
                                                     Text(
                                                       languagesController.tr(
-                                                        "ID",
+                                                        "ACCOUNTS",
                                                       ),
                                                       style: TextStyle(
                                                         fontSize: 14,
@@ -663,7 +659,8 @@ class _OfficesState extends State<Offices> {
                                                     ),
                                                     SizedBox(width: 2),
                                                     Text(
-                                                      data.code.toString(),
+                                                      data.accountsCount
+                                                          .toString(),
                                                       style: TextStyle(
                                                         fontSize: 14,
                                                         color: Colors
@@ -678,7 +675,7 @@ class _OfficesState extends State<Offices> {
                                                   children: [
                                                     Text(
                                                       languagesController.tr(
-                                                        "LOCATION",
+                                                        "TRANSACTIONS",
                                                       ),
                                                       style: TextStyle(
                                                         fontSize: 14,
@@ -699,43 +696,8 @@ class _OfficesState extends State<Offices> {
                                                     ),
                                                     SizedBox(width: 2),
                                                     Text(
-                                                      data.location.toString(),
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                        color: Colors
-                                                            .grey
-                                                            .shade500,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                SizedBox(height: 5),
-                                                Row(
-                                                  children: [
-                                                    Text(
-                                                      languagesController.tr(
-                                                        "PHONE_NUMBER",
-                                                      ),
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                        color: Colors
-                                                            .grey
-                                                            .shade500,
-                                                      ),
-                                                    ),
-                                                    SizedBox(width: 2),
-                                                    Text(
-                                                      ":",
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                        color: Colors
-                                                            .grey
-                                                            .shade500,
-                                                      ),
-                                                    ),
-                                                    SizedBox(width: 2),
-                                                    Text(
-                                                      data.phone.toString(),
+                                                      data.transactionCount
+                                                          .toString(),
                                                       style: TextStyle(
                                                         fontSize: 14,
                                                         color: Colors

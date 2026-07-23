@@ -1,18 +1,16 @@
 import 'dart:convert';
-
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
-
 import '../../utils/api_endpoints.dart';
-import '../models/account_model.dart';
-import '../models/branch_model.dart';
+import '../models/accountof_office_model.dart';
 
-class AccountlistApi {
+class AccountsofOfficeApi {
   final box = GetStorage();
-  Future<AccountModel> fetchaccountlist(id) async {
+  Future<AccountofOfficeModel> fetchaccountlist(id) async {
     final url = Uri.parse(
       ApiEndPoints.baseUrl + "accounting/offices/${id}?include=accounts",
     );
+    print(url);
 
     var response = await http.get(
       url,
@@ -20,8 +18,7 @@ class AccountlistApi {
     );
 
     if (response.statusCode == 200) {
-      // print(response.body.toString());
-      final accountlistModel = AccountModel.fromJson(
+      final accountlistModel = AccountofOfficeModel.fromJson(
         json.decode(response.body),
       );
 

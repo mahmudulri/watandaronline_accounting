@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:watandaronline/accounting/services/all_accountlist_service.dart';
 
 import '../models/allaccount_model.dart';
-import '../services/accountlist_service.dart';
+import '../services/accountsof_office_service.dart';
 
 class AllAccountListController extends GetxController {
   var isLoading = false.obs;
