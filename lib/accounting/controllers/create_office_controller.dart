@@ -34,7 +34,7 @@ class CreateOfficeController extends GetxController {
         'Accept': 'application/json',
         'Authorization': 'Bearer ${box.read("userToken")}',
       };
-      var url = Uri.parse("${ApiEndPoints.baseUrl}offices");
+      var url = Uri.parse("${ApiEndPoints.baseUrl}accounting/offices");
 
       Map body = {
         'name': nameController.text,

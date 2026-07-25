@@ -8,25 +8,25 @@ class ComissionGroupApi {
   final box = GetStorage();
   Future<ComissionGroupModel> fetchgroup() async {
     final url = Uri.parse(
-        ApiEndPoints.baseUrl + ApiEndPoints.otherendpoints.commsiongrouplist);
+      ApiEndPoints.baseUrl + ApiEndPoints.otherendpoints.commsiongrouplist,
+    );
     print("commission group $url");
 
     var response = await http.get(
       url,
-      headers: {
-        'Authorization': 'Bearer ${box.read("userToken")}',
-      },
+      headers: {'Authorization': 'Bearer ${box.read("userToken")}'},
     );
 
     if (response.statusCode == 200) {
       // print(response.statusCode.toString());
 
-      final comissionGroupModel =
-          ComissionGroupModel.fromJson(json.decode(response.body));
+      final comissionGroupModel = ComissionGroupModel.fromJson(
+        json.decode(response.body),
+      );
 
       return comissionGroupModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch commission group list');
     }
   }
 }

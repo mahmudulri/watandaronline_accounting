@@ -12,13 +12,12 @@ class DistrictApi {
   final box = GetStorage();
   Future<DistrictModel> fetchDistrict() async {
     final url = Uri.parse(
-        "https://api-vpro-hetz-25.watandaronline.com/api/public/districts");
+      "https://api-vpro-hetz-25.watandaronline.com/api/public/districts",
+    );
 
     var response = await http.get(
       url,
-      headers: {
-        'Authorization': 'Bearer ${box.read("userToken")}',
-      },
+      headers: {'Authorization': 'Bearer ${box.read("userToken")}'},
     );
 
     if (response.statusCode == 200) {
@@ -27,7 +26,7 @@ class DistrictApi {
 
       return districtModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch districts');
     }
   }
 }

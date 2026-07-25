@@ -12,23 +12,23 @@ class TransactionApi {
   final box = GetStorage();
   Future<TransactionModel> fetchTransaction() async {
     final url = Uri.parse(
-        ApiEndPoints.baseUrl + ApiEndPoints.otherendpoints.transactions);
+      ApiEndPoints.baseUrl + ApiEndPoints.otherendpoints.transactions,
+    );
 
     var response = await http.get(
       url,
-      headers: {
-        'Authorization': 'Bearer ${box.read("userToken")}',
-      },
+      headers: {'Authorization': 'Bearer ${box.read("userToken")}'},
     );
 
     if (response.statusCode == 200) {
       // print(response.body.toString());
-      final transactionModel =
-          TransactionModel.fromJson(json.decode(response.body));
+      final transactionModel = TransactionModel.fromJson(
+        json.decode(response.body),
+      );
 
       return transactionModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch transactions');
     }
   }
 }

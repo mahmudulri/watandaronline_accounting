@@ -10,26 +10,27 @@ import '../models/sub_reseller_model.dart';
 import '../models/subreseller_details_model.dart';
 import '../utils/api_endpoints.dart';
 
-final UpdateSubResellerController controller =
-    Get.put(UpdateSubResellerController());
+final UpdateSubResellerController controller = Get.put(
+  UpdateSubResellerController(),
+);
 
 class SubResellerDetailsApi {
   final box = GetStorage();
   Future<SubresellerDetailsModel> fetchSubResellerDetails(String id) async {
     final url = Uri.parse(
-        "${ApiEndPoints.baseUrl}${ApiEndPoints.otherendpoints.subresellerDetails}$id");
+      "${ApiEndPoints.baseUrl}${ApiEndPoints.otherendpoints.subresellerDetails}$id",
+    );
 
     var response = await http.get(
       url,
-      headers: {
-        'Authorization': 'Bearer ${box.read("userToken")}',
-      },
+      headers: {'Authorization': 'Bearer ${box.read("userToken")}'},
     );
 
     if (response.statusCode == 200) {
       // print(response.body.toString());
-      final subresellerDetailsModel =
-          SubresellerDetailsModel.fromJson(json.decode(response.body));
+      final subresellerDetailsModel = SubresellerDetailsModel.fromJson(
+        json.decode(response.body),
+      );
       var mydata = subresellerDetailsModel.toJson()['data']['reseller'];
 
       controller.resellerNameController.text = mydata['reseller_name'];
@@ -43,7 +44,7 @@ class SubResellerDetailsApi {
 
       return subresellerDetailsModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch sub reseller details');
     }
   }
 }

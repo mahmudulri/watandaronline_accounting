@@ -25,7 +25,7 @@ class TransactionOfAccountApi {
 
       return transactionlistmodel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch transaction of account service');
     }
   }
 }

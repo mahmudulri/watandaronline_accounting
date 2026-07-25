@@ -26,7 +26,7 @@ class OfficeListApi {
 
       return officelistModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch office list service');
     }
   }
 }

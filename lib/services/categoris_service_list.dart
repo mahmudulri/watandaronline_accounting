@@ -11,25 +11,25 @@ class CategoriesListApi {
   final box = GetStorage();
   Future<CategoriesModel> fetchcategoriesList() async {
     final url = Uri.parse(
-        ApiEndPoints.baseUrl + ApiEndPoints.otherendpoints.servicecategories);
+      ApiEndPoints.baseUrl + ApiEndPoints.otherendpoints.servicecategories,
+    );
     print("myurl " + url.toString());
 
     var response = await http.get(
       url,
-      headers: {
-        'Authorization': 'Bearer ${box.read("userToken")}',
-      },
+      headers: {'Authorization': 'Bearer ${box.read("userToken")}'},
     );
 
     if (response.statusCode == 200) {
       // print(response.body.toString());
-      final categorieslistModel =
-          CategoriesModel.fromJson(json.decode(response.body));
+      final categorieslistModel = CategoriesModel.fromJson(
+        json.decode(response.body),
+      );
       // print(categorieslistModel.toJson());
 
       return categorieslistModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch categories');
     }
   }
 }

@@ -22,7 +22,7 @@ class AllAccountlistApi {
 
       return allaccountlistModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch all accountlist service');
     }
   }
 }

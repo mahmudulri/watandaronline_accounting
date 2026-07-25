@@ -23,7 +23,7 @@ class TransferlistApi {
       );
       return transferlistmode;
     } else {
-      throw Exception("Failde to fetch gateway");
+      throw Exception("Failde to fetch transfer list");
     }
   }
 }

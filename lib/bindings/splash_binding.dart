@@ -11,7 +11,7 @@ class SplashBinding implements Bindings {
   void dependencies() {
     Get.lazyPut<LanguagesController>(() => LanguagesController());
     Get.lazyPut<IscoCodeController>(() => IscoCodeController());
-    Get.lazyPut<SliderController>(() => SliderController());
+    // Get.lazyPut<SliderController>(() => SliderController());
     Get.lazyPut<BundleController>(() => BundleController());
   }
 }

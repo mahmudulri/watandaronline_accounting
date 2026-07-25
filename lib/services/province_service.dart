@@ -11,13 +11,12 @@ class ProvinceApi {
   final box = GetStorage();
   Future<ProvincesModel> fetchProvince() async {
     final url = Uri.parse(
-        "https://api-vpro-hetz-25.watandaronline.com/api/public/provinces");
+      "https://api-vpro-hetz-25.watandaronline.com/api/public/provinces",
+    );
 
     var response = await http.get(
       url,
-      headers: {
-        'Authorization': 'Bearer ${box.read("userToken")}',
-      },
+      headers: {'Authorization': 'Bearer ${box.read("userToken")}'},
     );
 
     if (response.statusCode == 200) {
@@ -26,7 +25,7 @@ class ProvinceApi {
 
       return provinceModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch province');
     }
   }
 }

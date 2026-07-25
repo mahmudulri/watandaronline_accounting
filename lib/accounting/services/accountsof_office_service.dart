@@ -24,7 +24,7 @@ class AccountsofOfficeApi {
 
       return accountlistModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch account of office services');
     }
   }
 }

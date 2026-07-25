@@ -25,7 +25,7 @@ class PartyAccountsApi {
 
       return model.data?.counterparty?.accounts?.data ?? [];
     } else {
-      throw Exception('Failed to fetch accounts');
+      throw Exception('Failed to fetch party account service');
     }
   }
 }

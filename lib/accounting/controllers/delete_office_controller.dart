@@ -25,7 +25,9 @@ class DeleteOfficeController extends GetxController {
         'Accept': 'application/json',
         'Authorization': 'Bearer ${box.read("userToken")}',
       };
-      var url = Uri.parse("${ApiEndPoints.baseUrl}offices/$officeID");
+      var url = Uri.parse(
+        "${ApiEndPoints.baseUrl}accounting/offices/$officeID",
+      );
 
       http.Response response = await http.delete(url, headers: headers);
 

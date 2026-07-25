@@ -13,15 +13,14 @@ import '../utils/api_endpoints.dart';
 class IsoCodeApi {
   final box = GetStorage();
   Future<IsoCodeModel> fetchIsoCode() async {
-    final url =
-        Uri.parse(ApiEndPoints.baseUrl + ApiEndPoints.otherendpoints.languages);
+    final url = Uri.parse(
+      ApiEndPoints.baseUrl + ApiEndPoints.otherendpoints.languages,
+    );
     print(url);
 
     var response = await http.get(
       url,
-      headers: {
-        'Authorization': 'Bearer ${box.read("userToken")}',
-      },
+      headers: {'Authorization': 'Bearer ${box.read("userToken")}'},
     );
 
     if (response.statusCode == 200) {
@@ -30,7 +29,7 @@ class IsoCodeApi {
 
       return isoCodeModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch languages');
     }
   }
 }

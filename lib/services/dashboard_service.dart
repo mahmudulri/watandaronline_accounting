@@ -38,7 +38,7 @@ class DashboardApi {
         textColor: Colors.white,
         fontSize: 16.0,
       );
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch dashboard');
     }
   }
 }

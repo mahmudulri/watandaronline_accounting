@@ -14,7 +14,7 @@ import 'package:watandaronline/utils/api_endpoints.dart';
 class SignInController extends GetxController {
   // final DashboardController dashboardController =
   //     Get.put(DashboardController());
-  final SliderController sliderController = Get.put(SliderController());
+  // final SliderController sliderController = Get.put(SliderController());
   final box = GetStorage();
   TextEditingController usernameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
@@ -83,7 +83,7 @@ class SignInController extends GetxController {
 
         if (results["success"] == true) {
           // dashboardController.fetchDashboardData();
-          sliderController.fetchSliderData();
+          // sliderController.fetchSliderData();
           loginsuccess.value = false;
           print(loginsuccess.value);
 

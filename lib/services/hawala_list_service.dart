@@ -26,7 +26,7 @@ class HawalalistApi {
 
       return hawalamodel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch hawala list');
     }
   }
 }

@@ -69,7 +69,12 @@ class _HomepageState extends State<Homepage> {
       if (!mounted) return;
 
       final ads =
-          sliderController.allsliderlist.value.data?.advertisements ?? [];
+          dashboardController
+              .alldashboardData
+              .value
+              .data
+              ?.advertisementSliders ??
+          [];
 
       if (ads.isEmpty) return;
 
@@ -116,7 +121,7 @@ class _HomepageState extends State<Homepage> {
   final countryListController = Get.find<CountryListController>();
   final historyController = Get.find<HistoryController>();
   final languagesController = Get.find<LanguagesController>();
-  final sliderController = Get.find<SliderController>();
+  // final sliderController = Get.find<SliderController>();
   final categorisListController = Get.find<CategorisListController>();
   final bundleController = Get.find<BundleController>();
   final settingController = Get.find<SettingController>();
@@ -818,17 +823,17 @@ class _HomepageState extends State<Homepage> {
                   width: screenWidth,
 
                   child: Obx(() {
-                    if (sliderController.isLoading.value) {
+                    if (dashboardController.isLoading.value) {
                       return const SizedBox();
                     }
 
-                    final ads = sliderController
-                        .allsliderlist
+                    final ads = dashboardController
+                        .alldashboardData
                         .value
                         .data!
-                        .advertisements;
+                        .advertisementSliders;
 
-                    final data = ads[currentSliderindex];
+                    final data = ads![currentSliderindex];
 
                     return AnimatedSwitcher(
                       duration: const Duration(milliseconds: 500),

@@ -27,7 +27,7 @@ class OfficeTransactionApi {
 
       return transactionsModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch office transactions');
     }
   }
 }

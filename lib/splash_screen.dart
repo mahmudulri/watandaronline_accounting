@@ -40,7 +40,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   final languagesController = Get.find<LanguagesController>();
   final iscoCodeController = Get.find<IscoCodeController>();
-  final sliderController = Get.find<SliderController>();
+  // final sliderController = Get.find<SliderController>();
 
   checkData() async {
     String languageShortName = box.read("language") ?? "Fa";
@@ -95,7 +95,7 @@ class _SplashScreenState extends State<SplashScreen> {
       Get.toNamed(signinscreen);
     } else {
       // Fetch initial data
-      sliderController.fetchSliderData();
+      // sliderController.fetchSliderData();
 
       Get.toNamed(bottomnavscreen);
     }

@@ -62,7 +62,7 @@ class CreateCounterPartyController extends GetxController {
     try {
       isLoading.value = true;
 
-      var url = Uri.parse(ApiEndPoints.baseUrl + "counterparties");
+      var url = Uri.parse(ApiEndPoints.baseUrl + "accounting/counterparties");
 
       Map<String, dynamic> body = getCounterPartyData();
       print("Request Body: $body");

@@ -29,7 +29,7 @@ class SellingPriceApi {
 
       return sellingpriceModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch selling price services');
     }
   }
 }

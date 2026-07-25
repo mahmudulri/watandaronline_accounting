@@ -12,19 +12,18 @@ class OnlyServiceListApi {
 
     var response = await http.get(
       url,
-      headers: {
-        'Authorization': 'Bearer ${box.read("userToken")}',
-      },
+      headers: {'Authorization': 'Bearer ${box.read("userToken")}'},
     );
 
     if (response.statusCode == 200) {
-      final servicelistModel =
-          ServiceModel.fromJson(json.decode(response.body));
+      final servicelistModel = ServiceModel.fromJson(
+        json.decode(response.body),
+      );
       // print(servicelistModel.toJson());
 
       return servicelistModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch services');
     }
   }
 }

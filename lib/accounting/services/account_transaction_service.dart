@@ -25,7 +25,7 @@ class AccountTransactionApi {
 
       return alltransactions;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch accounting transactions service');
     }
   }
 }

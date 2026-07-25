@@ -25,7 +25,7 @@ class SettingServiceApi {
 
       return settingModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch setting services');
     }
   }
 }

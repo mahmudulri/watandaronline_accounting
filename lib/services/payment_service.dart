@@ -22,7 +22,7 @@ class PaymentsApi {
 
       return paymentsModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch payment services');
     }
   }
 }

@@ -24,7 +24,7 @@ class TrasactionsofOfficeApi {
 
       return transactionlistmodel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch transaction of office');
     }
   }
 }

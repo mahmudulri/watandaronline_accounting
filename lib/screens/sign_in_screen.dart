@@ -9,7 +9,6 @@ import 'package:watandaronline/controllers/country_list_controller.dart';
 import 'package:watandaronline/controllers/history_controller.dart';
 import 'package:watandaronline/controllers/sign_in_controller.dart';
 import 'package:watandaronline/routes/routes.dart';
-import 'package:watandaronline/utils/colors.dart';
 import '../global controller/languages_controller.dart';
 import 'sign_up_screen.dart';
 

@@ -27,7 +27,7 @@ class LoanBalanceApi {
 
       return loanbalanceModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch loan service');
     }
   }
 }

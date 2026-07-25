@@ -28,7 +28,9 @@ class DeleteCounterpartyController extends GetxController {
         'Accept': 'application/json',
         'Authorization': 'Bearer ${box.read("userToken")}',
       };
-      var url = Uri.parse("${ApiEndPoints.baseUrl}counterparties/$id");
+      var url = Uri.parse(
+        "${ApiEndPoints.baseUrl}accounting/counterparties/$id",
+      );
       print(url);
 
       http.Response response = await http.delete(url, headers: headers);

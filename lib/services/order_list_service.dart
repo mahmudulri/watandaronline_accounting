@@ -32,7 +32,7 @@ class OrderListApi {
 
       return orderlistModel;
     } else {
-      throw Exception('Failed to fetch gateway');
+      throw Exception('Failed to fetch orderlist');
     }
   }
 }
