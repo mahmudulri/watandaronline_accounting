@@ -12,7 +12,7 @@ class OfficeListController extends GetxController {
 
   var allofficelist = OfficelistModel().obs;
 
-  void fetchofficelist() async {
+  Future fetchofficelist() async {
     try {
       isLoading(true);
       await OfficeListApi().fetchoffice(initialpage).then((value) {
@@ -21,8 +21,6 @@ class OfficeListController extends GetxController {
         if (allofficelist.value.data != null) {
           finalList.addAll(allofficelist.value.data!.offices!);
         }
-        // print(finalList.length.toString());
-        // print(allofficelist.toJson());
 
         isLoading(false);
       });

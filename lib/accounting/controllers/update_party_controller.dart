@@ -1,117 +1,362 @@
+import 'dart:async';
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
-import '../../global controller/languages_controller.dart';
 import '../../utils/api_endpoints.dart';
-import '../models/account_currency_model.dart';
 import 'counter_party_controller.dart';
 
 class UpdatePartyController extends GetxController {
-  final box = GetStorage();
+  final GetStorage box = GetStorage();
 
-  final LanguagesController languagesController = Get.put(
-    LanguagesController(),
-  );
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController balanceController = TextEditingController();
 
-  TextEditingController nameController = TextEditingController();
-  TextEditingController phoneController = TextEditingController();
-  TextEditingController emailController = TextEditingController();
+  final RxString selectedType = 'supplier'.obs;
+  final RxString selectedAccountType = 'saving'.obs;
 
-  TextEditingController currencyController = TextEditingController();
-  TextEditingController balanceController = TextEditingController();
+  final RxString selectedCurrencyCode = ''.obs;
+  final RxnInt selectedAccountingCurrencyId = RxnInt();
 
-  RxBool createDefaultAccount = true.obs;
+  final RxBool createDefaultAccount = false.obs;
+  final RxnInt selectedOfficeId = RxnInt();
 
-  RxString selectedType = "supplier".obs;
-  RxString selectedAccountType = "saving".obs;
+  final RxBool isLoading = false.obs;
 
-  CounterPartyController counterPartyListController = Get.put(
-    CounterPartyController(),
-  );
+  CounterPartyController get counterPartyListController {
+    if (Get.isRegistered<CounterPartyController>()) {
+      return Get.find<CounterPartyController>();
+    }
 
-  // String? currencyFullName(List<Datum> allCurrencies) {
-  //   final c = allCurrencies.firstWhereOrNull(
-  //     (e) => e.code == selectedCurrency.value,
-  //   );
-  //   return c != null ? "${c.name} (${c.code})" : null;
-  // }
-
-  Map<String, dynamic> getCounterPartyData() {
-    return {
-      "name": nameController.text,
-      "type": selectedType.value.toLowerCase(),
-      "phone": phoneController.text,
-      "email": emailController.text,
-      "default_currency_code": currencyController.text,
-      "create_default_account": createDefaultAccount.value,
-      "currency_code": currencyController.text,
-      "account_type": selectedAccountType.value,
-      "opening_balance": balanceController.text.isEmpty
-          ? 0
-          : int.tryParse(balanceController.text) ?? 0,
-    };
+    return Get.put(CounterPartyController());
   }
 
-  RxBool isLoading = false.obs;
+  void initializeForm({
+    required String? name,
+    required String? phone,
+    required String? email,
+    required String? type,
+    required String? currencyCode,
+    int? accountingCurrencyId,
+    int? officeId,
+    String? accountType,
+    dynamic openingBalance,
+    bool? shouldCreateDefaultAccount,
+  }) {
+    nameController.text = _cleanNullableString(name);
+    phoneController.text = _cleanNullableString(phone);
+    emailController.text = _cleanNullableString(email);
 
-  Future<void> createNow() async {
-    try {
-      isLoading.value = true;
+    selectedType.value = _normalizeType(type);
+    selectedAccountType.value = _normalizeAccountType(accountType);
 
-      var url = Uri.parse(ApiEndPoints.baseUrl + "counterparties");
+    selectedCurrencyCode.value = _cleanNullableString(currencyCode);
+    selectedAccountingCurrencyId.value = accountingCurrencyId;
 
-      Map<String, dynamic> body = getCounterPartyData();
-      print("Request Body: $body");
-      print("API URL: $url");
+    selectedOfficeId.value = officeId;
 
-      final response = await http.post(
-        url,
-        body: jsonEncode(body),
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer ${box.read("userToken")}",
-        },
+    createDefaultAccount.value =
+        shouldCreateDefaultAccount ??
+        officeId != null || accountingCurrencyId != null;
+
+    if (openingBalance == null ||
+        openingBalance.toString().trim().isEmpty ||
+        openingBalance.toString().toLowerCase() == 'null') {
+      balanceController.clear();
+    } else {
+      balanceController.text = openingBalance.toString();
+    }
+  }
+
+  String _cleanNullableString(dynamic value) {
+    if (value == null) {
+      return '';
+    }
+
+    final String result = value.toString().trim();
+
+    if (result.toLowerCase() == 'null') {
+      return '';
+    }
+
+    return result;
+  }
+
+  String _normalizeType(String? value) {
+    final String normalized = _cleanNullableString(value).toLowerCase();
+
+    if (normalized == 'customer') {
+      return 'customer';
+    }
+
+    if (normalized == 'distributor') {
+      return 'distributor';
+    }
+
+    return 'supplier';
+  }
+
+  String _normalizeAccountType(String? value) {
+    final String normalized = _cleanNullableString(value).toLowerCase();
+
+    if (normalized == 'current') {
+      return 'current';
+    }
+
+    if (normalized == 'fixed') {
+      return 'fixed';
+    }
+
+    return 'saving';
+  }
+
+  void changeDefaultAccountStatus(bool value) {
+    createDefaultAccount.value = value;
+
+    if (!value) {
+      selectedOfficeId.value = null;
+    }
+  }
+
+  void selectOffice(int? officeId) {
+    selectedOfficeId.value = officeId;
+  }
+
+  void selectCurrency({required int? id, required String code}) {
+    selectedAccountingCurrencyId.value = id;
+    selectedCurrencyCode.value = code.trim();
+  }
+
+  num getOpeningBalance() {
+    final String value = balanceController.text.trim();
+
+    if (value.isEmpty) {
+      return 0;
+    }
+
+    return num.tryParse(value) ?? 0;
+  }
+
+  Map<String, dynamic> getCounterPartyData() {
+    final Map<String, dynamic> body = {
+      'name': nameController.text.trim(),
+      'type': selectedType.value.trim().toLowerCase(),
+      'phone': phoneController.text.trim(),
+      'email': emailController.text.trim(),
+      'default_currency_code': selectedCurrencyCode.value.trim(),
+      'create_default_account': createDefaultAccount.value,
+      'currency_code': selectedCurrencyCode.value.trim(),
+      'account_type': selectedAccountType.value.trim().toLowerCase(),
+      'opening_balance': getOpeningBalance(),
+    };
+
+    if (createDefaultAccount.value) {
+      if (selectedOfficeId.value != null) {
+        body['office_id'] = selectedOfficeId.value;
+      }
+
+      if (selectedAccountingCurrencyId.value != null) {
+        body['accounting_currency_id'] = selectedAccountingCurrencyId.value;
+      }
+    }
+
+    return body;
+  }
+
+  String getErrorMessage(dynamic responseData) {
+    if (responseData is! Map) {
+      return 'Something went wrong';
+    }
+
+    final dynamic errors = responseData['errors'];
+
+    if (errors is Map && errors.isNotEmpty) {
+      for (final dynamic error in errors.values) {
+        if (error is List && error.isNotEmpty) {
+          return error.first.toString();
+        }
+
+        if (error != null) {
+          return error.toString();
+        }
+      }
+    }
+
+    return responseData['message']?.toString() ?? 'Something went wrong';
+  }
+
+  Future<bool> updateNow({required String partyId}) async {
+    if (isLoading.value) {
+      return false;
+    }
+
+    final String cleanPartyId = partyId.trim();
+
+    if (cleanPartyId.isEmpty || cleanPartyId.toLowerCase() == 'null') {
+      Get.snackbar(
+        'Error',
+        'Counterparty ID was not found.',
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+        snackPosition: SnackPosition.BOTTOM,
       );
 
-      print("Response: ${response.body}");
+      return false;
+    }
 
-      final result = jsonDecode(response.body);
+    if (createDefaultAccount.value && selectedOfficeId.value == null) {
+      Get.snackbar(
+        'Error',
+        'Please select an office.',
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+        snackPosition: SnackPosition.BOTTOM,
+      );
 
-      if (response.statusCode == 201) {
-        counterPartyListController.initialpage = 1;
-        counterPartyListController.finalList.clear();
-        counterPartyListController.fetchcounterpary();
+      return false;
+    }
 
-        nameController.clear();
-        phoneController.clear();
-        emailController.clear();
-        balanceController.clear();
-        currencyController.clear();
-        selectedType.value = "supplier";
-        selectedAccountType.value = "saving";
-        createDefaultAccount.value = true;
+    if (createDefaultAccount.value &&
+        selectedAccountingCurrencyId.value == null) {
+      Get.snackbar(
+        'Error',
+        'Please select a currency.',
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+        snackPosition: SnackPosition.BOTTOM,
+      );
+
+      return false;
+    }
+
+    isLoading.value = true;
+
+    try {
+      final Uri url = Uri.parse(
+        '${ApiEndPoints.baseUrl}accounting/counterparties/$cleanPartyId',
+      );
+
+      final Map<String, dynamic> body = getCounterPartyData();
+
+      debugPrint('Update counterparty URL: $url');
+      debugPrint('Update counterparty body: ${jsonEncode(body)}');
+
+      final String token = box.read('userToken')?.toString() ?? '';
+
+      final http.Response response = await http
+          .put(
+            url,
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              'Authorization': 'Bearer $token',
+            },
+            body: jsonEncode(body),
+          )
+          .timeout(const Duration(seconds: 30));
+
+      debugPrint('Update counterparty status: ${response.statusCode}');
+      debugPrint('Update counterparty response: ${response.body}');
+
+      dynamic responseData;
+
+      try {
+        responseData = jsonDecode(response.body);
+      } catch (_) {
+        responseData = {'message': 'Invalid response received from server'};
+      }
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final String message = responseData is Map
+            ? responseData['message']?.toString() ?? 'Updated successfully'
+            : 'Updated successfully';
 
         Fluttertoast.showToast(
-          msg: result["message"] ?? "Created Successfully",
+          msg: message,
           backgroundColor: Colors.green,
           textColor: Colors.white,
+          gravity: ToastGravity.CENTER,
         );
-      } else {
-        Get.snackbar(
-          "Error",
-          result["message"] ?? "Something went wrong",
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
+
+        try {
+          counterPartyListController.initialpage = 1;
+          counterPartyListController.finalList.clear();
+
+          await counterPartyListController.fetchcounterpary();
+        } catch (e, stackTrace) {
+          debugPrint('Counterparty list refresh error: $e');
+          debugPrintStack(stackTrace: stackTrace);
+        }
+
+        return true;
       }
-    } catch (e) {
-      print("Error Creating CounterParty: $e");
+
+      Get.snackbar(
+        'Error',
+        getErrorMessage(responseData),
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+        snackPosition: SnackPosition.BOTTOM,
+      );
+
+      return false;
+    } on TimeoutException {
+      Get.snackbar(
+        'Timeout',
+        'The request took too long. Please try again.',
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+        snackPosition: SnackPosition.BOTTOM,
+      );
+
+      return false;
+    } catch (e, stackTrace) {
+      debugPrint('Update counterparty exception: $e');
+      debugPrintStack(stackTrace: stackTrace);
+
+      Get.snackbar(
+        'Error',
+        'Unable to update counterparty. Please try again.',
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+        snackPosition: SnackPosition.BOTTOM,
+      );
+
+      return false;
     } finally {
       isLoading.value = false;
     }
+  }
+
+  void clearForm() {
+    nameController.clear();
+    phoneController.clear();
+    emailController.clear();
+    balanceController.clear();
+
+    selectedType.value = 'supplier';
+    selectedAccountType.value = 'saving';
+
+    selectedCurrencyCode.value = '';
+    selectedAccountingCurrencyId.value = null;
+
+    createDefaultAccount.value = false;
+    selectedOfficeId.value = null;
+  }
+
+  @override
+  void onClose() {
+    nameController.dispose();
+    phoneController.dispose();
+    emailController.dispose();
+    balanceController.dispose();
+
+    super.onClose();
   }
 }

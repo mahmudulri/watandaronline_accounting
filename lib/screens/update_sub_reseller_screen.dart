@@ -25,11 +25,13 @@ class UpdateSubResellerScreen extends StatefulWidget {
 }
 
 class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
-  final CountryListController countryListController =
-      Get.put(CountryListController());
+  final CountryListController countryListController = Get.put(
+    CountryListController(),
+  );
 
-  final CurrencyListController currencyListController =
-      Get.put(CurrencyListController());
+  final CurrencyListController currencyListController = Get.put(
+    CurrencyListController(),
+  );
 
   final ProvinceController provinceController = Get.put(ProvinceController());
 
@@ -40,8 +42,9 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
   // final AddSubResellerController addSubResellerController =
   //     Get.put(AddSubResellerController());
 
-  final UpdateSubResellerController controller =
-      Get.put(UpdateSubResellerController());
+  final UpdateSubResellerController controller = Get.put(
+    UpdateSubResellerController(),
+  );
 
   String selected_currency = "Afghani (AFN)";
 
@@ -62,10 +65,7 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
           onTap: () {
             Navigator.pop(context);
           },
-          child: Icon(
-            Icons.arrow_back,
-            color: Colors.black,
-          ),
+          child: Icon(Icons.arrow_back, color: Colors.black),
         ),
         backgroundColor: Colors.white,
         elevation: 1.0,
@@ -83,10 +83,7 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
         height: screenHeight,
         width: screenHeight,
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 13,
-            vertical: 10,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
           child: ListView(
             physics: BouncingScrollPhysics(),
             children: [
@@ -146,95 +143,58 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                   ),
                 ],
               ),
-              SizedBox(
-                height: 20,
-              ),
+              SizedBox(height: 20),
               Text(
                 "Sub Reseller Name",
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               RegisterField(
-                  hintText: "Sub reseller name",
-                  controller: controller.resellerNameController),
-              SizedBox(
-                height: 5,
+                hintText: "Sub reseller name",
+                controller: controller.resellerNameController,
               ),
+              SizedBox(height: 5),
               Text(
                 "Contact Name",
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               RegisterField(
                 hintText: "Contact Name",
                 controller: controller.contactNameController,
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               Text(
                 "Email",
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               RegisterField(
                 hintText: "Email Address",
                 controller: controller.emailController,
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               Text(
                 "Phone",
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               RegisterField(
                 hintText: "Phone Number",
                 controller: controller.phoneController,
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               Text(
                 "Currency Preference",
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               Container(
                 height: 45,
                 width: screenWidth,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    width: 1,
-                    color: AppColors.borderColor,
-                  ),
+                  border: Border.all(width: 1, color: AppColors.borderColor),
                 ),
                 child: Padding(
                   padding: EdgeInsets.only(left: 15),
@@ -244,9 +204,7 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                         child: Text(
                           box.read("currencyName") +
                               " (${box.read("currency_code")})",
-                          style: TextStyle(
-                            fontWeight: FontWeight.w300,
-                          ),
+                          style: TextStyle(fontWeight: FontWeight.w300),
                         ),
                       ),
                       GestureDetector(
@@ -320,40 +278,28 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                           //   },
                           // );
                         },
-                        child: Icon(
+                        child: FaIcon(
                           FontAwesomeIcons.chevronDown,
                           color: Colors.grey,
                         ),
                       ),
-                      SizedBox(
-                        width: 10,
-                      ),
+                      SizedBox(width: 10),
                     ],
                   ),
                 ),
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               Text(
                 "Country",
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               Container(
                 height: 45,
                 width: screenWidth,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    width: 1,
-                    color: AppColors.borderColor,
-                  ),
+                  border: Border.all(width: 1, color: AppColors.borderColor),
                 ),
                 child: Padding(
                   padding: EdgeInsets.only(left: 15),
@@ -362,9 +308,7 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                       Expanded(
                         child: Text(
                           selected_country,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w300,
-                          ),
+                          style: TextStyle(fontWeight: FontWeight.w300),
                         ),
                       ),
                       GestureDetector(
@@ -393,11 +337,11 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                                       return GestureDetector(
                                         onTap: () {
                                           setState(() {
-                                            selected_country =
-                                                data.countryName.toString();
+                                            selected_country = data.countryName
+                                                .toString();
                                           });
-                                          controller.countryId.value =
-                                              data.id.toString();
+                                          controller.countryId.value = data.id
+                                              .toString();
 
                                           print(controller.countryId);
                                           Navigator.pop(context);
@@ -420,12 +364,8 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                                                 width: 60,
                                                 fit: BoxFit.cover,
                                               ),
-                                              SizedBox(
-                                                width: 10,
-                                              ),
-                                              Text(
-                                                data.countryName.toString(),
-                                              ),
+                                              SizedBox(width: 10),
+                                              Text(data.countryName.toString()),
                                             ],
                                           ),
                                         ),
@@ -437,40 +377,28 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                             },
                           );
                         },
-                        child: Icon(
+                        child: FaIcon(
                           FontAwesomeIcons.chevronDown,
                           color: Colors.grey,
                         ),
                       ),
-                      SizedBox(
-                        width: 10,
-                      ),
+                      SizedBox(width: 10),
                     ],
                   ),
                 ),
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               Text(
                 "Province",
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               Container(
                 height: 45,
                 width: screenWidth,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    width: 1,
-                    color: AppColors.borderColor,
-                  ),
+                  border: Border.all(width: 1, color: AppColors.borderColor),
                 ),
                 child: Padding(
                   padding: EdgeInsets.only(left: 15),
@@ -479,9 +407,7 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                       Expanded(
                         child: Text(
                           selected_province,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w300,
-                          ),
+                          style: TextStyle(fontWeight: FontWeight.w300),
                         ),
                       ),
                       GestureDetector(
@@ -510,11 +436,12 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                                       return GestureDetector(
                                         onTap: () {
                                           setState(() {
-                                            selected_province =
-                                                data.provinceName.toString();
+                                            selected_province = data
+                                                .provinceName
+                                                .toString();
                                           });
-                                          controller.provinceId.value =
-                                              data.id.toString();
+                                          controller.provinceId.value = data.id
+                                              .toString();
 
                                           print(controller.provinceId);
                                           Navigator.pop(context);
@@ -530,9 +457,7 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                                           ),
                                           child: Row(
                                             children: [
-                                              SizedBox(
-                                                width: 10,
-                                              ),
+                                              SizedBox(width: 10),
                                               Text(
                                                 data.provinceName.toString(),
                                               ),
@@ -547,40 +472,28 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                             },
                           );
                         },
-                        child: Icon(
+                        child: FaIcon(
                           FontAwesomeIcons.chevronDown,
                           color: Colors.grey,
                         ),
                       ),
-                      SizedBox(
-                        width: 10,
-                      ),
+                      SizedBox(width: 10),
                     ],
                   ),
                 ),
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               Text(
                 "District",
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
               ),
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
               Container(
                 height: 45,
                 width: screenWidth,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    width: 1,
-                    color: AppColors.borderColor,
-                  ),
+                  border: Border.all(width: 1, color: AppColors.borderColor),
                 ),
                 child: Padding(
                   padding: EdgeInsets.only(left: 15),
@@ -589,9 +502,7 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                       Expanded(
                         child: Text(
                           selected_district,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w300,
-                          ),
+                          style: TextStyle(fontWeight: FontWeight.w300),
                         ),
                       ),
                       GestureDetector(
@@ -620,11 +531,12 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                                       return GestureDetector(
                                         onTap: () {
                                           setState(() {
-                                            selected_district =
-                                                data.districtName.toString();
+                                            selected_district = data
+                                                .districtName
+                                                .toString();
                                           });
-                                          controller.districtID.value =
-                                              data.id.toString();
+                                          controller.districtID.value = data.id
+                                              .toString();
                                           print(controller.districtID);
                                           Navigator.pop(context);
                                         },
@@ -639,9 +551,7 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                                           ),
                                           child: Row(
                                             children: [
-                                              SizedBox(
-                                                width: 10,
-                                              ),
+                                              SizedBox(width: 10),
                                               Text(
                                                 data.districtName.toString(),
                                               ),
@@ -656,21 +566,17 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                             },
                           );
                         },
-                        child: Icon(
+                        child: FaIcon(
                           FontAwesomeIcons.chevronDown,
                           color: Colors.grey,
                         ),
                       ),
-                      SizedBox(
-                        width: 10,
-                      ),
+                      SizedBox(width: 10),
                     ],
                   ),
                 ),
               ),
-              SizedBox(
-                height: 15,
-              ),
+              SizedBox(height: 15),
               Obx(
                 () => DefaultButton(
                   onPressed: () {
@@ -683,13 +589,14 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                         controller.districtID.value == '') {
                       controller.updatenow();
                       Fluttertoast.showToast(
-                          msg: "Fill all Data correctly",
-                          toastLength: Toast.LENGTH_SHORT,
-                          gravity: ToastGravity.BOTTOM,
-                          timeInSecForIosWeb: 1,
-                          backgroundColor: Colors.black,
-                          textColor: Colors.white,
-                          fontSize: 16.0);
+                        msg: "Fill all Data correctly",
+                        toastLength: Toast.LENGTH_SHORT,
+                        gravity: ToastGravity.BOTTOM,
+                        timeInSecForIosWeb: 1,
+                        backgroundColor: Colors.black,
+                        textColor: Colors.white,
+                        fontSize: 16.0,
+                      );
                     } else {
                       controller.updatenow();
                     }
@@ -698,7 +605,7 @@ class _UpdateSubResellerScreenState extends State<UpdateSubResellerScreen> {
                       ? "Update Now"
                       : "Please wait...",
                 ),
-              )
+              ),
             ],
           ),
         ),

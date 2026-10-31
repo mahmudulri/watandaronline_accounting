@@ -4,9 +4,6 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:watandaronline/controllers/time_zone_controller.dart';
 import 'package:watandaronline/routes/routes.dart';
-import 'package:watandaronline/splash_screen.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
-
 import 'dependency_injection.dart';
 
 void main() async {
@@ -14,8 +11,6 @@ void main() async {
   await EasyLocalization.ensureInitialized();
 
   await GetStorage.init();
-
-  DependencyInjection.init();
 
   runApp(
     EasyLocalization(
@@ -48,6 +43,7 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
     initTimezone();
+    DependencyInjection.init();
   }
 
   void initTimezone() {

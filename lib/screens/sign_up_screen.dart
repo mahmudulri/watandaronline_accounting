@@ -687,7 +687,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     return CircleAvatar(
       backgroundColor: const Color(0xff4A6CF7).withOpacity(.85),
       radius: 16,
-      child: const Icon(
+      child: const FaIcon(
         FontAwesomeIcons.chevronDown,
         color: Colors.white,
         size: 14,

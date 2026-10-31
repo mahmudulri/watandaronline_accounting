@@ -22,7 +22,7 @@ class DashboardApi {
 
     if (response.statusCode == 200) {
       // print(response.statusCode.toString());
-      // print(response.body.toString());
+      print(response.body.toString());
       final dashboardModel = DashboardDataModel.fromJson(
         json.decode(response.body),
       );

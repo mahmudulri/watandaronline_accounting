@@ -301,7 +301,7 @@ class _OrderPageState extends State<OrderPage> {
 
                           const SizedBox(width: 8),
 
-                          Icon(
+                          FaIcon(
                             FontAwesomeIcons.filter,
                             color: isvisible
                                 ? const Color(0xff010E2A)

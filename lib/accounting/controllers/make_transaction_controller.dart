@@ -9,17 +9,21 @@ import 'package:http/http.dart' as http;
 import '../../utils/api_endpoints.dart';
 
 class MakeTransactionController extends GetxController {
-  final box = GetStorage();
+  final GetStorage box = GetStorage();
 
-  RxBool isLoading = false.obs;
-  RxString errorMessage = ''.obs;
+  final RxBool isLoading = false.obs;
+  final RxString errorMessage = ''.obs;
 
   Future<bool> makeTransaction({
     required dynamic counterpartyAccountId,
     required String transactionType,
     required dynamic amount,
-    required String description,
+    String? description,
   }) async {
+    if (isLoading.value) {
+      return false;
+    }
+
     try {
       isLoading.value = true;
       errorMessage.value = '';
@@ -35,7 +39,7 @@ class MakeTransactionController extends GetxController {
       }
 
       final int? parsedAccountId = int.tryParse(
-        counterpartyAccountId.toString(),
+        counterpartyAccountId.toString().trim(),
       );
 
       if (parsedAccountId == null || parsedAccountId <= 0) {
@@ -50,35 +54,32 @@ class MakeTransactionController extends GetxController {
         return false;
       }
 
-      final String trimmedDescription = description.trim();
+      final String trimmedDescription = description?.trim() ?? '';
 
-      if (trimmedDescription.isEmpty) {
-        errorMessage.value = 'Description is required.';
-        return false;
-      }
+      final String token = box.read('userToken')?.toString() ?? '';
 
-      var headers = {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'Authorization': 'Bearer ${box.read("userToken")}',
-      };
+      final Uri url = Uri.parse(
+        '${ApiEndPoints.baseUrl}accounting/transactions',
+      );
 
-      var url = Uri.parse('${ApiEndPoints.baseUrl}accounting/transactions');
-
-      var body = jsonEncode({
+      final Map<String, dynamic> requestBody = {
         'counterparty_account_id': parsedAccountId,
         'transaction_type': normalizedTransactionType,
         'amount': parsedAmount,
         'description': trimmedDescription,
-      });
+      };
 
       debugPrint('Make transaction URL: $url');
-      debugPrint('Make transaction payload: $body');
+      debugPrint('Make transaction payload: ${jsonEncode(requestBody)}');
 
-      http.Response response = await http.post(
+      final http.Response response = await http.post(
         url,
-        headers: headers,
-        body: body,
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: jsonEncode(requestBody),
       );
 
       debugPrint('Make transaction status code: ${response.statusCode}');
@@ -88,7 +89,7 @@ class MakeTransactionController extends GetxController {
 
       try {
         results = jsonDecode(response.body);
-      } catch (e) {
+      } catch (_) {
         errorMessage.value = 'Invalid response received from server.';
         return false;
       }
@@ -99,14 +100,14 @@ class MakeTransactionController extends GetxController {
 
           Fluttertoast.showToast(
             msg:
-                results['message'] ??
+                results['message']?.toString() ??
                 'Accounting transaction recorded successfully.',
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
             timeInSecForIosWeb: 1,
             backgroundColor: Colors.green,
             textColor: Colors.white,
-            fontSize: 16.0,
+            fontSize: 16,
           );
 
           return true;
@@ -119,7 +120,7 @@ class MakeTransactionController extends GetxController {
       errorMessage.value = _getErrorMessage(results);
       return false;
     } catch (e, stackTrace) {
-      debugPrint('Make transaction error: ${e.toString()}');
+      debugPrint('Make transaction error: $e');
       debugPrintStack(stackTrace: stackTrace);
 
       errorMessage.value = 'Something went wrong. Please try again.';

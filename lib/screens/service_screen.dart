@@ -50,237 +50,253 @@ class _NewServiceScreenState extends State<NewServiceScreen> {
     var screenHeight = MediaQuery.of(context).size.height;
     var screenWidth = MediaQuery.of(context).size.width;
 
-    return Scaffold(
-      backgroundColor: const Color(0xff02153A),
-      appBar: AppBar(
-        scrolledUnderElevation: 0.0,
-        leading: GestureDetector(
-          onTap: () {
-            Navigator.pop(context);
-          },
-          child: Icon(Icons.arrow_back, color: Colors.white),
-        ),
+    return SafeArea(
+      top: false,
+      child: Scaffold(
         backgroundColor: const Color(0xff02153A),
-        elevation: 0.0,
-        centerTitle: true,
-        title: Text(
-          languagesController.tr("SERVICES"),
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+        appBar: AppBar(
+          scrolledUnderElevation: 0.0,
+          leading: GestureDetector(
+            onTap: () {
+              Navigator.pop(context);
+            },
+            child: Icon(Icons.arrow_back, color: Colors.white),
+          ),
+          backgroundColor: const Color(0xff02153A),
+          elevation: 0.0,
+          centerTitle: true,
+          title: Text(
+            languagesController.tr("SERVICES"),
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
           ),
         ),
-      ),
-      body: Container(
-        color: const Color(0xff02153A),
-        height: screenHeight,
-        width: screenWidth,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Obx(
-            () => categorisListController.isLoading.value == false
-                ? GridView.builder(
-                    shrinkWrap: true,
+        body: Container(
+          color: const Color(0xff02153A),
+          height: screenHeight,
+          width: screenWidth,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Obx(
+              () => categorisListController.isLoading.value == false
+                  ? GridView.builder(
+                      shrinkWrap: true,
 
-                    physics: const NeverScrollableScrollPhysics(),
+                      physics: const BouncingScrollPhysics(),
 
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
 
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
 
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
 
-                          childAspectRatio: .70,
-                        ),
+                            childAspectRatio: .70,
+                          ),
 
-                    itemCount: categorisListController.finalArrayCatList.length,
+                      itemCount:
+                          categorisListController.finalArrayCatList.length,
 
-                    itemBuilder: (context, index) {
-                      final data =
-                          categorisListController.finalArrayCatList[index];
+                      itemBuilder: (context, index) {
+                        final data =
+                            categorisListController.finalArrayCatList[index];
 
-                      return GestureDetector(
-                        onTap: () {
-                          serviceController.reserveDigit.clear();
+                        return GestureDetector(
+                          onTap: () {
+                            serviceController.reserveDigit.clear();
 
-                          bundleController.finalList.clear();
+                            bundleController.finalList.clear();
 
-                          box.write("maxlength", data["phoneNumberLength"]);
+                            box.write("maxlength", data["phoneNumberLength"]);
 
-                          box.write("validity_type", "");
+                            box.write("validity_type", "");
 
-                          box.write("company_id", "");
+                            box.write("company_id", "");
 
-                          box.write("search_tag", "");
+                            box.write("search_tag", "");
 
-                          box.write("country_id", data["countryId"]);
+                            box.write("country_id", data["countryId"]);
 
-                          box.write("service_category_id", data["categoryId"]);
-
-                          box.write("catName", data["categoryName"]);
-
-                          bundleController.initialpage = 1;
-
-                          if (data["type"] == "social") {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => SocialRechargeScreen(),
-                              ),
+                            box.write(
+                              "service_category_id",
+                              data["categoryId"],
                             );
-                          } else {
+
                             box.write("catName", data["categoryName"]);
 
-                            Get.toNamed(rechargescreen);
-                          }
-                        },
+                            bundleController.initialpage = 1;
 
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(24),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(24),
-
-                              gradient: const LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-
-                                colors: [Color(0xff0B2A66), Color(0xff04163E)],
-                              ),
-
-                              border: Border.all(
-                                color: Colors.white.withOpacity(.08),
-                                width: 1,
-                              ),
-
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.blue.withOpacity(.20),
-
-                                  blurRadius: 12,
-                                  spreadRadius: 1,
-
-                                  offset: const Offset(0, 5),
+                            if (data["type"] == "social") {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => SocialRechargeScreen(),
                                 ),
-                              ],
-                            ),
+                              );
+                            } else {
+                              box.write("catName", data["categoryName"]);
 
-                            child: Stack(
-                              children: [
-                                /// GLOW EFFECT
-                                Positioned(
-                                  top: -20,
-                                  right: -20,
+                              Get.toNamed(rechargescreen);
+                            }
+                          },
 
-                                  child: Container(
-                                    height: 80,
-                                    width: 80,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(24),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(24),
 
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
+                                gradient: const LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
 
-                                      color: Colors.white.withOpacity(.04),
+                                  colors: [
+                                    Color(0xff0B2A66),
+                                    Color(0xff04163E),
+                                  ],
+                                ),
+
+                                border: Border.all(
+                                  color: Colors.white.withOpacity(.08),
+                                  width: 1,
+                                ),
+
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.blue.withOpacity(.20),
+
+                                    blurRadius: 12,
+                                    spreadRadius: 1,
+
+                                    offset: const Offset(0, 5),
+                                  ),
+                                ],
+                              ),
+
+                              child: Stack(
+                                children: [
+                                  /// GLOW EFFECT
+                                  Positioned(
+                                    top: -20,
+                                    right: -20,
+
+                                    child: Container(
+                                      height: 80,
+                                      width: 80,
+
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+
+                                        color: Colors.white.withOpacity(.04),
+                                      ),
                                     ),
                                   ),
-                                ),
 
-                                Padding(
-                                  padding: const EdgeInsets.all(10),
+                                  Padding(
+                                    padding: const EdgeInsets.all(10),
 
-                                  child: Column(
-                                    children: [
-                                      /// TOP IMAGE
-                                      Expanded(
-                                        flex: 5,
+                                    child: Column(
+                                      children: [
+                                        /// TOP IMAGE
+                                        Expanded(
+                                          flex: 5,
 
-                                        child: Center(
-                                          child: Container(
-                                            height: 65,
-                                            width: 65,
+                                          child: Center(
+                                            child: Container(
+                                              height: 65,
+                                              width: 65,
 
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(22),
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(22),
 
-                                              gradient: LinearGradient(
-                                                colors: [
-                                                  Colors.white.withOpacity(.08),
+                                                gradient: LinearGradient(
+                                                  colors: [
+                                                    Colors.white.withOpacity(
+                                                      .08,
+                                                    ),
 
-                                                  Colors.white.withOpacity(.03),
-                                                ],
+                                                    Colors.white.withOpacity(
+                                                      .03,
+                                                    ),
+                                                  ],
+                                                ),
+
+                                                border: Border.all(
+                                                  color: Colors.white
+                                                      .withOpacity(.08),
+                                                ),
                                               ),
 
-                                              border: Border.all(
-                                                color: Colors.white.withOpacity(
-                                                  .08,
+                                              child: Padding(
+                                                padding: const EdgeInsets.all(
+                                                  6,
+                                                ),
+
+                                                child: ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(18),
+
+                                                  child:
+                                                      data["type"] ==
+                                                          "nonsocial"
+                                                      ? Image.network(
+                                                          data["countryImage"],
+
+                                                          fit: BoxFit.cover,
+                                                        )
+                                                      : Image.asset(
+                                                          imageList[index],
+
+                                                          fit: BoxFit.contain,
+                                                        ),
                                                 ),
                                               ),
                                             ),
+                                          ),
+                                        ),
 
-                                            child: Padding(
-                                              padding: const EdgeInsets.all(6),
+                                        /// TITLE
+                                        Expanded(
+                                          flex: 3,
 
-                                              child: ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(18),
+                                          child: Center(
+                                            child: Text(
+                                              data["categoryName"],
 
-                                                child:
-                                                    data["type"] == "nonsocial"
-                                                    ? Image.network(
-                                                        data["countryImage"],
+                                              textAlign: TextAlign.center,
 
-                                                        fit: BoxFit.cover,
-                                                      )
-                                                    : Image.asset(
-                                                        imageList[index],
+                                              maxLines: 2,
 
-                                                        fit: BoxFit.contain,
-                                                      ),
+                                              overflow: TextOverflow.ellipsis,
+
+                                              style: const TextStyle(
+                                                color: Colors.white,
+
+                                                fontSize: 12,
+
+                                                fontWeight: FontWeight.w600,
                                               ),
                                             ),
                                           ),
                                         ),
-                                      ),
-
-                                      /// TITLE
-                                      Expanded(
-                                        flex: 3,
-
-                                        child: Center(
-                                          child: Text(
-                                            data["categoryName"],
-
-                                            textAlign: TextAlign.center,
-
-                                            maxLines: 2,
-
-                                            overflow: TextOverflow.ellipsis,
-
-                                            style: const TextStyle(
-                                              color: Colors.white,
-
-                                              fontSize: 12,
-
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                      );
-                    },
-                  )
-                : Center(child: CircularProgressIndicator()),
+                        );
+                      },
+                    )
+                  : Center(child: CircularProgressIndicator()),
+            ),
           ),
         ),
       ),

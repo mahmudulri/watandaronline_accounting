@@ -1,131 +1,187 @@
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:watandaronline/controllers/categories_list_controller.dart';
 import 'package:watandaronline/controllers/country_list_controller.dart';
 import 'package:watandaronline/controllers/history_controller.dart';
-import 'package:watandaronline/controllers/language_controller.dart';
 import 'package:watandaronline/controllers/sub_reseller_controller.dart';
 import 'package:watandaronline/controllers/transaction_controller.dart';
-import 'package:watandaronline/pages/more.dart';
 import 'package:watandaronline/pages/orders.dart';
-import 'package:watandaronline/pages/transactions.dart';
-
 import 'package:watandaronline/pages/sub_reseller_screen.dart';
 import 'package:watandaronline/routes/routes.dart';
-import 'package:watandaronline/utils/colors.dart';
 
 import 'controllers/order_list_controller.dart';
 import 'controllers/page_controller.dart';
 import 'global controller/languages_controller.dart';
 import 'pages/homepage.dart';
-
 import 'pages/transaction_type.dart';
-import 'screens/change_pin.dart';
 
 class BottomNavigationbar extends StatefulWidget {
-  BottomNavigationbar({super.key});
+  const BottomNavigationbar({super.key});
 
   @override
   State<BottomNavigationbar> createState() => _BottomNavigationbarState();
 }
 
 class _BottomNavigationbarState extends State<BottomNavigationbar> {
-  final box = GetStorage();
-  int currentIndex = 0;
-  MyPageController myPageController = Get.put(MyPageController());
+  final GetStorage box = GetStorage();
 
-  final orderlistController = Get.find<OrderlistController>();
-  final transactionController = Get.find<TransactionController>();
-  final historyController = Get.find<HistoryController>();
-  final languagesController = Get.find<LanguagesController>();
-  final subresellerController = Get.find<SubresellerController>();
-  final countryListController = Get.find<CountryListController>();
-  final categorisListController = Get.find<CategorisListController>();
+  int currentIndex = 0;
+
+  final MyPageController myPageController = Get.put(MyPageController());
+
+  final OrderlistController orderlistController =
+      Get.find<OrderlistController>();
+
+  final TransactionController transactionController =
+      Get.find<TransactionController>();
+
+  final HistoryController historyController = Get.find<HistoryController>();
+
+  final LanguagesController languagesController =
+      Get.find<LanguagesController>();
+
+  final SubresellerController subresellerController =
+      Get.find<SubresellerController>();
+
+  final CountryListController countryListController =
+      Get.find<CountryListController>();
+
+  final CategorisListController categorisListController =
+      Get.find<CategorisListController>();
 
   final PageStorageBucket bucket = PageStorageBucket();
 
   late Widget currentPage;
 
-  PageController controller = PageController();
-
   @override
   void initState() {
     super.initState();
+
+    // Homepage-এর initState থেকেই Dashboard API call হবে।
     currentPage = Homepage();
   }
 
-  void nextpage(index) {
+  Future<bool> _showExitPopup() async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(languagesController.tr("EXIT_APP")),
+          content: Text(languagesController.tr("DO_YOU_WANT_TO_EXIT_APP")),
+          actions: [
+            ElevatedButton(
+              onPressed: () {
+                Navigator.of(context).pop(false);
+              },
+              child: Text(languagesController.tr("NO")),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                SystemNavigator.pop();
+              },
+              child: Text(languagesController.tr("YES")),
+            ),
+          ],
+        );
+      },
+    );
+
+    return result ?? false;
+  }
+
+  void _changePage(int index) {
+    // একই selected tab আবার চাপলেও Home হলে নতুন Homepage তৈরি হবে,
+    // ফলে Homepage-এর initState থেকে Dashboard API আবার call হবে।
     setState(() {
       currentIndex = index;
-      controller.jumpToPage(index);
+
+      if (index == 0) {
+        box.write("orderstatus", "");
+
+        historyController.initialpage = 1;
+
+        orderlistController.finalList.clear();
+        orderlistController.initialpage = 1;
+
+        // প্রতিবার নতুন instance তৈরি হচ্ছে।
+        // তাই Homepage initState প্রতিবার execute হবে।
+        currentPage = Homepage();
+      } else if (index == 1) {
+        categorisListController.nonsocialArray.clear();
+
+        box.write("orderstatus", "");
+
+        historyController.initialpage = 1;
+        historyController.finalList.clear();
+
+        currentPage = const TransactionsType();
+      } else if (index == 2) {
+        categorisListController.nonsocialArray.clear();
+
+        box.write("orderstatus", "");
+
+        orderlistController.finalList.clear();
+        orderlistController.initialpage = 1;
+
+        historyController.finalList.clear();
+
+        currentPage = OrderPage();
+      } else if (index == 3) {
+        categorisListController.nonsocialArray.clear();
+
+        box.write("orderstatus", "");
+
+        orderlistController.finalList.clear();
+        orderlistController.initialpage = 1;
+
+        historyController.finalList.clear();
+        historyController.initialpage = 1;
+
+        currentPage = SubResellerScreen();
+      }
+    });
+
+    // API calls setState-এর বাইরে রাখা হয়েছে,
+    // যেন build চলাকালে Rx/update conflict না হয়।
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      if (index == 1) {
+        transactionController.fetchTransactionData();
+      } else if (index == 2) {
+        orderlistController.fetchOrderlistdata();
+      } else if (index == 3) {
+        subresellerController.fetchSubReseller();
+      }
+
+      // index == 0 হলে এখানে Dashboard API call করব না।
+      // Homepage-এর initState সেটা করবে।
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    Future<bool> showExitPopup() async {
-      return await showDialog(
-            //show confirm dialogue
-            //the return value will be from "Yes" or "No" options
-            context: context,
-            builder: (context) => AlertDialog(
-              title: Text(languagesController.tr("EXIT_APP")),
-              content: Text(languagesController.tr("DO_YOU_WANT_TO_EXIT_APP")),
-              actions: [
-                ElevatedButton(
-                  onPressed: () => Navigator.of(context).pop(false),
-                  //return false when click on "NO"
-                  child: Text(languagesController.tr("NO")),
-                ),
-                ElevatedButton(
-                  onPressed: () {
-                    // await  exit(0);
-
-                    SystemNavigator.pop();
-                  },
-                  //return true when click on "Yes"
-                  child: Text(languagesController.tr("YES")),
-                ),
-              ],
-            ),
-          ) ??
-          false; //if showDialouge had returned null, then return false
-    }
-
-    // ignore: deprecated_member_use
     return WillPopScope(
-      onWillPop: () async {
-        final shouldExit = await showExitPopup();
-        return shouldExit;
-      },
+      onWillPop: _showExitPopup,
       child: Scaffold(
         backgroundColor: const Color(0xff02153A),
         body: PageStorage(bucket: bucket, child: currentPage),
-
         bottomNavigationBar: SafeArea(
           child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
-
             height: 82,
-
+            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(30),
-
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-
                 colors: [Color(0xff0B2A66), Color(0xff04163E)],
               ),
-
               border: Border.all(color: Colors.white.withOpacity(.08)),
-
               boxShadow: [
                 BoxShadow(
                   color: Colors.blue.withOpacity(.25),
@@ -135,18 +191,15 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                 ),
               ],
             ),
-
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
-
               children: [
-                bottomItem(
+                _bottomItem(
                   image: "assets/icons/homeicon.png",
                   title: languagesController.tr("HOME"),
                   index: 0,
                 ),
-
-                bottomItem(
+                _bottomItem(
                   image: "assets/icons/transactionsicon.png",
                   title: languagesController.tr("TRANSACTIONS"),
                   index: 1,
@@ -156,7 +209,6 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                 GestureDetector(
                   onTap: () {
                     categorisListController.nonsocialArray.clear();
-
                     categorisListController.fetchcategories();
 
                     Get.toNamed(newservicescreen);
@@ -167,8 +219,6 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                     padding: const EdgeInsets.all(2),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-
-                      /// gold outer border glow
                       gradient: const LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
@@ -178,7 +228,6 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                           Color(0xffC9A227),
                         ],
                       ),
-
                       boxShadow: [
                         BoxShadow(
                           color: const Color(0xffE8C355).withOpacity(.35),
@@ -188,18 +237,14 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                         ),
                       ],
                     ),
-
                     child: Container(
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-
-                        /// original blue inside
                         gradient: const LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                           colors: [Color(0xff1E5EFF), Color(0xff0A2F7A)],
                         ),
-
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withOpacity(.18),
@@ -208,7 +253,6 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                           ),
                         ],
                       ),
-
                       child: const Icon(
                         Icons.add,
                         color: Colors.white,
@@ -218,13 +262,12 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                   ),
                 ),
 
-                bottomItem(
+                _bottomItem(
                   image: "assets/icons/notificationicon.png",
                   title: languagesController.tr("ORDERS"),
                   index: 2,
                 ),
-
-                bottomItem(
+                _bottomItem(
                   image: "assets/icons/sub_reseller.png",
                   title: languagesController.tr("SUB_RESELLER"),
                   index: 3,
@@ -237,7 +280,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
     );
   }
 
-  Widget bottomItem({
+  Widget _bottomItem({
     required String image,
     required String title,
     required int index,
@@ -246,91 +289,25 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
 
     return GestureDetector(
       onTap: () {
-        setState(() {
-          currentIndex = index;
-
-          if (index == 0) {
-            box.write("orderstatus", "");
-
-            historyController.initialpage = 1;
-
-            currentPage = Homepage();
-
-            orderlistController.finalList.clear();
-
-            orderlistController.initialpage = 1;
-          } else if (index == 1) {
-            categorisListController.nonsocialArray.clear();
-
-            box.write("orderstatus", "");
-
-            historyController.initialpage = 1;
-
-            historyController.finalList.clear();
-
-            currentPage = TransactionsType();
-
-            transactionController.fetchTransactionData();
-          } else if (index == 2) {
-            categorisListController.nonsocialArray.clear();
-
-            box.write("orderstatus", "");
-
-            orderlistController.finalList.clear();
-
-            orderlistController.initialpage = 1;
-
-            historyController.finalList.clear();
-
-            currentPage = OrderPage();
-
-            orderlistController.fetchOrderlistdata();
-          } else if (index == 3) {
-            categorisListController.nonsocialArray.clear();
-
-            box.write("orderstatus", "");
-
-            orderlistController.finalList.clear();
-
-            orderlistController.initialpage = 1;
-
-            historyController.finalList.clear();
-
-            historyController.initialpage = 1;
-
-            currentPage = SubResellerScreen();
-
-            subresellerController.fetchSubReseller();
-          }
-        });
+        _changePage(index);
       },
-
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
-
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-
           children: [
             Image.asset(
               image,
               height: 24,
-
               color: isSelected ? const Color(0xffF6C350) : Colors.white54,
             ),
-
             const SizedBox(height: 4),
-
             Text(
               title,
-
               style: TextStyle(
                 color: isSelected ? const Color(0xffF6C350) : Colors.white54,
-
                 fontSize: 10,
-
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w400,
               ),
             ),

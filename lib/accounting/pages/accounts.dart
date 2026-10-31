@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-
 import '../../global controller/languages_controller.dart';
 import '../controllers/accounting_currency_controller.dart';
 import '../controllers/allaccount_list_controller.dart';
@@ -9,6 +8,7 @@ import '../controllers/counter_party_controller.dart';
 import '../controllers/office_list_controller.dart';
 import '../create_account_screen.dart';
 import '../models/allaccount_model.dart';
+import '../screens/account_details_screen.dart';
 
 class AccountsPage extends StatefulWidget {
   const AccountsPage({super.key});
@@ -85,22 +85,21 @@ class _AccountsPageState extends State<AccountsPage> {
 
               const Spacer(),
 
-              CircleAvatar(
-                radius: 20,
-                backgroundColor: Colors.grey.shade100,
-                child: Image.asset("assets/icons/headphone.png", height: 25),
-              ),
+              // CircleAvatar(
+              //   radius: 20,
+              //   backgroundColor: Colors.grey.shade100,
+              //   child: Image.asset("assets/icons/headphone.png", height: 25),
+              // ),
 
-              const SizedBox(width: 5),
+              // const SizedBox(width: 5),
 
-              CircleAvatar(
-                radius: 20,
-                backgroundColor: Colors.grey.shade100,
-                child: Image.asset("assets/icons/bell.png", height: 25),
-              ),
+              // CircleAvatar(
+              //   radius: 20,
+              //   backgroundColor: Colors.grey.shade100,
+              //   child: Image.asset("assets/icons/bell.png", height: 25),
+              // ),
 
-              const SizedBox(width: 5),
-
+              // const SizedBox(width: 5),
               CircleAvatar(
                 radius: 20,
                 backgroundColor: Colors.grey.shade100,
@@ -214,7 +213,11 @@ class _AccountsPageState extends State<AccountsPage> {
 
                         return InkWell(
                           onTap: () {
-                            _showAccountDetails(account);
+                            Get.to(
+                              () => AccountDetailsScreen(
+                                accountID: account.id.toString(),
+                              ),
+                            );
                           },
                           borderRadius: BorderRadius.circular(12),
                           child: Container(

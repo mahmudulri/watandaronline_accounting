@@ -1349,15 +1349,25 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        _formatTransactionType(transaction.transactionType),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        transaction.transactionType.toString() == "PAYABLE"
+                            ? "I Received"
+                            : "I Paid",
                         style: const TextStyle(
                           color: Color(0xFF1D2733),
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
+                      // Text(
+                      //   _formatTransactionType(transaction.transactionType),
+                      //   maxLines: 1,
+                      //   overflow: TextOverflow.ellipsis,
+                      //   style: const TextStyle(
+                      //     color: Color(0xFF1D2733),
+                      //     fontSize: 13,
+                      //     fontWeight: FontWeight.w600,
+                      //   ),
+                      // ),
                       const SizedBox(height: 4),
                       Text(
                         _text(

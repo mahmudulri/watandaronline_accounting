@@ -400,7 +400,7 @@ class _HawalaScreenState extends State<HawalaScreen> {
                                 backgroundColor: AppColors.defaultColor
                                     .withOpacity(0.7),
                                 radius: 15,
-                                child: Icon(
+                                child: FaIcon(
                                   FontAwesomeIcons.chevronDown,
                                   color: Colors.white,
                                   size: 17,
@@ -532,7 +532,7 @@ class _HawalaScreenState extends State<HawalaScreen> {
                               0.7,
                             ),
                             radius: 15,
-                            child: Icon(
+                            child: FaIcon(
                               FontAwesomeIcons.chevronDown,
                               color: Colors.white,
                               size: 17,
@@ -697,7 +697,7 @@ class _HawalaScreenState extends State<HawalaScreen> {
                               0.7,
                             ),
                             radius: 15,
-                            child: Icon(
+                            child: FaIcon(
                               FontAwesomeIcons.chevronDown,
                               color: Colors.white,
                               size: 17,

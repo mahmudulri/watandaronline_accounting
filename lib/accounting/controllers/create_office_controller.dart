@@ -4,9 +4,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
-
-import '../../utils/api_endpoints.dart';
 import 'office_list_controller.dart';
+import '../../utils/api_endpoints.dart';
 
 class CreateOfficeController extends GetxController {
   TextEditingController nameController = TextEditingController();
@@ -50,6 +49,7 @@ class CreateOfficeController extends GetxController {
         'account_type': "cash",
         'opening_balance': amountController.text,
       };
+      print(body);
       http.Response response = await http.post(
         url,
         body: jsonEncode(body),

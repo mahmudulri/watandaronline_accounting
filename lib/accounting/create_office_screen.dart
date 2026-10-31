@@ -4,7 +4,7 @@ import 'package:flutter_advanced_drawer/flutter_advanced_drawer.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../controllers/create_office_controller.dart';
+import 'controllers/create_office_controller.dart';
 import '../global controller/languages_controller.dart';
 import '../widgets/accountextfield.dart';
 import '../widgets/drawer.dart';
@@ -62,20 +62,20 @@ class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
               ),
             ),
             Spacer(),
-            CircleAvatar(
-              radius: 20,
-              backgroundColor: Colors.grey.shade100,
+            // CircleAvatar(
+            //   radius: 20,
+            //   backgroundColor: Colors.grey.shade100,
 
-              child: Image.asset("assets/icons/headphone.png", height: 25),
-            ),
-            SizedBox(width: 5),
-            CircleAvatar(
-              radius: 20,
-              backgroundColor: Colors.grey.shade100,
+            //   child: Image.asset("assets/icons/headphone.png", height: 25),
+            // ),
+            // SizedBox(width: 5),
+            // CircleAvatar(
+            //   radius: 20,
+            //   backgroundColor: Colors.grey.shade100,
 
-              child: Image.asset("assets/icons/bell.png", height: 25),
-            ),
-            SizedBox(width: 5),
+            //   child: Image.asset("assets/icons/bell.png", height: 25),
+            // ),
+            // SizedBox(width: 5),
             GestureDetector(
               onTap: () {
                 showDialog(
@@ -219,18 +219,18 @@ class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
           padding: EdgeInsets.symmetric(horizontal: 13, vertical: 5),
           child: Container(
             margin: EdgeInsets.only(bottom: 60),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 10,
-                  spreadRadius: 2,
-                  offset: Offset(0, 4),
-                ),
-              ],
-            ),
+            // decoration: BoxDecoration(
+            //   color: Colors.white,
+            //   borderRadius: BorderRadius.circular(12),
+            //   boxShadow: [
+            //     BoxShadow(
+            //       color: Colors.black12,
+            //       blurRadius: 10,
+            //       spreadRadius: 2,
+            //       offset: Offset(0, 4),
+            //     ),
+            //   ],
+            // ),
             child: Padding(
               padding: EdgeInsets.only(top: 8, left: 8, right: 8),
               child: ListView(

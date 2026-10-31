@@ -410,7 +410,7 @@ class _AddSubResellerScreenState extends State<AddSubResellerScreen> {
                                     ),
                                   ),
                                   child: const Center(
-                                    child: Icon(
+                                    child: FaIcon(
                                       FontAwesomeIcons.chevronDown,
                                       color: Color(0xffF0B953),
                                       size: 13,
@@ -599,7 +599,7 @@ class _AddSubResellerScreenState extends State<AddSubResellerScreen> {
                                     ),
                                   ),
                                   child: const Center(
-                                    child: Icon(
+                                    child: FaIcon(
                                       FontAwesomeIcons.chevronDown,
                                       color: Color(0xffF0B953),
                                       size: 13,
@@ -764,7 +764,7 @@ class _AddSubResellerScreenState extends State<AddSubResellerScreen> {
                                     ),
                                   ),
                                   child: const Center(
-                                    child: Icon(
+                                    child: FaIcon(
                                       FontAwesomeIcons.chevronDown,
                                       color: Color(0xffF0B953),
                                       size: 13,
@@ -930,7 +930,7 @@ class _AddSubResellerScreenState extends State<AddSubResellerScreen> {
                                     ),
                                   ),
                                   child: const Center(
-                                    child: Icon(
+                                    child: FaIcon(
                                       FontAwesomeIcons.chevronDown,
                                       color: Color(0xffF0B953),
                                       size: 13,

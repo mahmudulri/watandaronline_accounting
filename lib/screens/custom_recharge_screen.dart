@@ -87,6 +87,8 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
   void initState() {
     super.initState();
 
+    box.write("maxlength", "10");
+
     customhistoryController.finalList.clear();
     customhistoryController.initialpage = 1;
     // historyController.fetchHistory();
@@ -128,12 +130,17 @@ class _CustomRechargeScreenState extends State<CustomRechargeScreen> {
           ),
         ),
 
-        title: Text(
-          languagesController.tr("DIRECT_RECHARGE"),
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
+        title: GestureDetector(
+          onTap: () {
+            print(box.read("maxlength"));
+          },
+          child: Text(
+            languagesController.tr("DIRECT_RECHARGE"),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ),

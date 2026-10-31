@@ -4,28 +4,23 @@ import 'package:watandaronline/services/dashboard_service.dart';
 import '../models/dashboard_data_model.dart';
 
 class DashboardController extends GetxController {
-  @override
-  void onInit() {
-    fetchDashboardData();
-    super.onInit();
-  }
+  final isLoading = false.obs;
 
-  var isLoading = false.obs;
+  final alldashboardData = DashboardDataModel().obs;
 
-  var alldashboardData = DashboardDataModel().obs;
+  Future<void> fetchDashboardData() async {
+    if (isLoading.value) return;
 
-  void fetchDashboardData() async {
     try {
-      isLoading(true);
-      await DashboardApi().fetchDashboard().then((value) {
-        alldashboardData.value = value;
+      isLoading.value = true;
 
-        isLoading(false);
-      });
+      final value = await DashboardApi().fetchDashboard();
 
-      isLoading(false);
+      alldashboardData.value = value;
     } catch (e) {
-      print(e.toString());
+      print("Dashboard API Error: $e");
+    } finally {
+      isLoading.value = false;
     }
   }
 }

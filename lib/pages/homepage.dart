@@ -5,12 +5,14 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:decimal/decimal.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'package:intl/intl.dart';
+import 'package:number_to_words_english/number_to_words_english.dart';
 import 'package:watandaronline/controllers/bundles_controller.dart';
 import 'package:watandaronline/controllers/categories_list_controller.dart';
 import 'package:watandaronline/controllers/country_list_controller.dart';
@@ -78,10 +80,26 @@ class _HomepageState extends State<Homepage> {
 
       if (ads.isEmpty) return;
 
-      setState(() {
+      _safeSetState(() {
         currentSliderindex = (currentSliderindex + 1) % ads.length;
       });
     });
+  }
+
+  void _safeSetState(VoidCallback callback) {
+    if (!mounted) return;
+
+    final phase = WidgetsBinding.instance.schedulerPhase;
+
+    if (phase == SchedulerPhase.idle ||
+        phase == SchedulerPhase.postFrameCallbacks) {
+      setState(callback);
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        setState(callback);
+      });
+    }
   }
 
   @override
@@ -94,27 +112,30 @@ class _HomepageState extends State<Homepage> {
   @override
   void initState() {
     super.initState();
+
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.light, // Android
-        statusBarBrightness: Brightness.dark, // iOS
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
       ),
     );
+
     _startAutoSlide();
     _checkforUpdate();
     currencyController.fetchCurrency();
     companyController.fetchCompany();
     configController.fetchrechargeConfig();
     historyController.fetchHistory();
+
     categorisListController.nonsocialArray.clear();
     categorisListController.fetchcategories();
 
-    // scrollController.addListener(refresh);
-    dashboardController.fetchDashboardData();
-    // languageController.fetchlanData(box.read("isoCode"));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {});
+      dashboardController.fetchDashboardData();
+    });
   }
 
   final dashboardController = Get.find<DashboardController>();
@@ -136,18 +157,19 @@ class _HomepageState extends State<Homepage> {
 
   Future<void> _checkforUpdate() async {
     print("checking");
-    await InAppUpdate.checkForUpdate()
-        .then((info) {
-          setState(() {
-            if (info.updateAvailability == UpdateAvailability.updateAvailable) {
-              print("update available");
-              _update();
-            }
-          });
-        })
-        .catchError((error) {
-          print(error.toString());
-        });
+
+    try {
+      final info = await InAppUpdate.checkForUpdate();
+
+      if (!mounted) return;
+
+      if (info.updateAvailability == UpdateAvailability.updateAvailable) {
+        print("update available");
+        _update();
+      }
+    } catch (error) {
+      print(error.toString());
+    }
   }
 
   void _update() async {
@@ -156,6 +178,127 @@ class _HomepageState extends State<Homepage> {
     InAppUpdate.completeFlexibleUpdate().then((_) {}).catchError((error) {
       print(error.toString());
     });
+  }
+
+  String getShortBalanceInWords(
+    String fullText,
+    LanguagesController languagesController,
+  ) {
+    final units = [
+      languagesController.tr("NUMBER_BILLION"),
+      languagesController.tr("NUMBER_MILLION"),
+      languagesController.tr("NUMBER_THOUSAND"),
+      languagesController.tr("NUMBER_HUNDRED"),
+    ];
+
+    for (final unit in units) {
+      final unitIndex = fullText.toLowerCase().indexOf(unit.toLowerCase());
+
+      if (unitIndex != -1) {
+        final endIndex = unitIndex + unit.length;
+
+        return fullText.substring(0, endIndex).trim();
+      }
+    }
+
+    final words = fullText.trim().split(RegExp(r'\s+'));
+
+    return words.isNotEmpty ? words.first : fullText;
+  }
+
+  String numberToLocalizedWords({
+    required int integerValue,
+    required String decimalValue,
+    required LanguagesController languagesController,
+  }) {
+    final integerWords = _convertIntegerToWords(
+      integerValue,
+      languagesController,
+    );
+
+    final normalizedDecimal = decimalValue.padRight(2, '0').substring(0, 2);
+
+    final decimalWords = normalizedDecimal
+        .split('')
+        .map((digit) => languagesController.tr('NUMBER_$digit'))
+        .join(' ');
+
+    return '$integerWords '
+        '${languagesController.tr("NUMBER_POINT")} '
+        '$decimalWords';
+  }
+
+  String _convertIntegerToWords(
+    int number,
+    LanguagesController languagesController,
+  ) {
+    if (number == 0) {
+      return languagesController.tr('NUMBER_0');
+    }
+
+    if (number < 0) {
+      return '${languagesController.tr("NUMBER_MINUS")} '
+          '${_convertIntegerToWords(number.abs(), languagesController)}';
+    }
+
+    final parts = <String>[];
+
+    if (number >= 1000000000) {
+      parts.add(
+        '${_convertIntegerToWords(number ~/ 1000000000, languagesController)} ${languagesController.tr("NUMBER_BILLION")}',
+      );
+
+      number %= 1000000000;
+    }
+
+    if (number >= 1000000) {
+      parts.add(
+        '${_convertIntegerToWords(number ~/ 1000000, languagesController)} ${languagesController.tr("NUMBER_MILLION")}',
+      );
+
+      number %= 1000000;
+    }
+
+    if (number >= 1000) {
+      parts.add(
+        '${_convertIntegerToWords(number ~/ 1000, languagesController)} ${languagesController.tr("NUMBER_THOUSAND")}',
+      );
+
+      number %= 1000;
+    }
+
+    if (number >= 100) {
+      parts.add(
+        '${_convertIntegerToWords(number ~/ 100, languagesController)} ${languagesController.tr("NUMBER_HUNDRED")}',
+      );
+
+      number %= 100;
+    }
+
+    if (number > 0) {
+      parts.add(_convertBelowHundred(number, languagesController));
+    }
+
+    return parts.join(' ');
+  }
+
+  String _convertBelowHundred(
+    int number,
+    LanguagesController languagesController,
+  ) {
+    if (number < 20) {
+      return languagesController.tr('NUMBER_$number');
+    }
+
+    final tens = (number ~/ 10) * 10;
+    final ones = number % 10;
+
+    if (ones == 0) {
+      return languagesController.tr('NUMBER_$tens');
+    }
+
+    return '${languagesController.tr("NUMBER_$tens")} '
+        '${languagesController.tr("NUMBER_$ones")}';
   }
 
   @override
@@ -188,241 +331,304 @@ class _HomepageState extends State<Homepage> {
                     ),
                     child: Stack(
                       children: [
-                        Obx(
-                          () => dashboardController.isLoading.value == false
-                              ? Positioned(
-                                  top: 50,
-                                  left: 0,
-                                  right: 0,
-                                  child: Center(
-                                    child: Container(
+                        Obx(() {
+                          final dashboardData =
+                              dashboardController.alldashboardData.value.data;
+
+                          if (dashboardData == null) {
+                            return const SizedBox.shrink();
+                          }
+
+                          final balanceString =
+                              dashboardData.balance?.toString() ?? "0";
+
+                          final balance = double.tryParse(balanceString) ?? 0.0;
+
+                          final currencyCode =
+                              box
+                                  .read("currency_code")
+                                  ?.toString()
+                                  .toUpperCase() ??
+                              "";
+
+                          // Digit সব currency-এর জন্য original balance
+                          final formattedBalance = NumberFormat(
+                            '#,##0.00',
+                            'en_US',
+                          ).format(balance);
+
+                          final fixedBalance = balance
+                              .toStringAsFixed(2)
+                              .split('.');
+
+                          final integerPart =
+                              int.tryParse(fixedBalance.first) ?? 0;
+
+                          final decimalPart = fixedBalance.length > 1
+                              ? fixedBalance.last
+                              : "00";
+
+                          final int wordIntegerValue;
+
+                          if (currencyCode == "IRR") {
+                            // শুধু letter/word-এর integer অংশ 1000 দিয়ে multiply হবে
+                            wordIntegerValue = integerPart * 1000;
+                          } else {
+                            wordIntegerValue = integerPart;
+                          }
+
+                          final balanceInWords = numberToLocalizedWords(
+                            integerValue: wordIntegerValue,
+                            decimalValue: decimalPart,
+                            languagesController: languagesController,
+                          );
+
+                          final fullBalanceText = balanceInWords.toString();
+
+                          final shortBalanceText = getShortBalanceInWords(
+                            fullBalanceText,
+                            languagesController,
+                          );
+
+                          final hasMoreText =
+                              shortBalanceText.length <
+                              fullBalanceText.trim().length;
+
+                          return Positioned(
+                            top: 50,
+                            left: 0,
+                            right: 0,
+                            child: Center(
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.black45,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          formattedBalance,
+                                          style: const TextStyle(
+                                            color: Color(0xffF0B953),
+                                            fontSize: 25,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 4),
+                                        Text(
+                                          currencyCode,
+                                          style: const TextStyle(
+                                            color: Color(0xffF0B953),
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    Padding(
                                       padding: const EdgeInsets.symmetric(
-                                        horizontal: 12,
-                                        vertical: 4,
+                                        horizontal: 30,
                                       ),
-                                      decoration: BoxDecoration(
-                                        color: Colors.black45,
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          box.read("currency_code") == "IRR"
-                                              ? Text(
-                                                  NumberFormat(
-                                                    '#,###',
-                                                    'en_US',
-                                                  ).format(
-                                                    int.parse(
-                                                      (Decimal.parse(
-                                                                dashboardController
-                                                                    .alldashboardData
-                                                                    .value
-                                                                    .data!
-                                                                    .balance
-                                                                    .toString(),
-                                                              ) *
-                                                              Decimal.parse(
-                                                                '10000',
-                                                              ))
-                                                          .toBigInt()
-                                                          .toString(),
+                                      child: Text.rich(
+                                        TextSpan(
+                                          children: [
+                                            TextSpan(
+                                              text: shortBalanceText,
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 13,
+                                              ),
+                                            ),
+
+                                            if (hasMoreText) ...[
+                                              const TextSpan(
+                                                text: " ... ",
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 13,
+                                                ),
+                                              ),
+                                              WidgetSpan(
+                                                alignment:
+                                                    PlaceholderAlignment.middle,
+                                                child: GestureDetector(
+                                                  onTap: () {
+                                                    Get.to(
+                                                      () => FinancialScreen(),
+                                                    );
+                                                  },
+                                                  child: Text(
+                                                    languagesController.tr(
+                                                      "CLICK_ME",
+                                                    ),
+                                                    style: const TextStyle(
+                                                      color: Colors.amber,
+                                                      fontSize: 10,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      decoration: TextDecoration
+                                                          .underline,
+                                                      decorationColor:
+                                                          Colors.amber,
                                                     ),
                                                   ),
-                                                  style: const TextStyle(
-                                                    color: Color(0xffF0B953),
-                                                    fontSize: 25,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                )
-                                              : Text(
-                                                  "${double.tryParse(dashboardController.alldashboardData.value.data!.balance.toString())!.toStringAsFixed(2)}",
-                                                  style: const TextStyle(
-                                                    color: Color(0xffF0B953),
-                                                    fontSize: 25,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
                                                 ),
-                                          const SizedBox(width: 4),
-                                          Text(
-                                            box.read("currency_code"),
-                                            style: const TextStyle(
-                                              color: Color(0xffF0B953),
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                        ],
+                                              ),
+                                            ],
+                                          ],
+                                        ),
+                                        textAlign: TextAlign.center,
                                       ),
                                     ),
-                                  ),
-                                )
-                              : SizedBox(),
-                        ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
                         Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 12,
                             vertical: 5,
                           ),
-                          child: Container(
+                          child: SizedBox(
                             height: 60,
                             width: screenWidth,
-
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
-
                               children: [
-                                Column(
-                                  children: [
-                                    Row(
-                                      children: [
-                                        GestureDetector(
-                                          onTap: () {
-                                            drawerController();
-                                          },
+                                Expanded(
+                                  child: Row(
+                                    children: [
+                                      GestureDetector(
+                                        onTap: () {
+                                          drawerController();
+                                        },
+                                        child: Obx(() {
+                                          final userInfo = dashboardController
+                                              .alldashboardData
+                                              .value
+                                              .data
+                                              ?.userInfo;
 
-                                          child: Column(
-                                            children: [
-                                              Obx(() {
-                                                final userInfo =
-                                                    dashboardController
-                                                        .alldashboardData
-                                                        .value
-                                                        .data
-                                                        ?.userInfo;
+                                          final imageUrl =
+                                              userInfo?.profileImageUrl
+                                                  ?.toString() ??
+                                              "";
 
-                                                if (dashboardController
-                                                        .isLoading
-                                                        .value ||
-                                                    userInfo == null) {
-                                                  return const SizedBox();
-                                                }
-
-                                                final imageUrl =
-                                                    userInfo.profileImageUrl;
-
-                                                if (imageUrl == null ||
-                                                    imageUrl.isEmpty ||
-                                                    imageUrl == "null") {
-                                                  return Container(
-                                                    padding:
-                                                        const EdgeInsets.all(2),
-                                                    decoration: BoxDecoration(
-                                                      shape: BoxShape.circle,
-                                                      border: Border.all(
-                                                        color: const Color(
-                                                          0xffF0B953,
-                                                        ),
-                                                        width: 2,
-                                                      ),
-                                                    ),
-                                                    child: const CircleAvatar(
-                                                      radius: 15,
-                                                      backgroundColor:
-                                                          Colors.white,
-                                                    ),
-                                                  );
-                                                }
-
-                                                return Container(
-                                                  padding: const EdgeInsets.all(
-                                                    2,
-                                                  ),
-                                                  decoration: BoxDecoration(
-                                                    shape: BoxShape.circle,
-                                                    border: Border.all(
-                                                      color: const Color(
-                                                        0xffF0B953,
-                                                      ),
-                                                      width: 2,
-                                                    ),
-                                                  ),
-                                                  child: CircleAvatar(
-                                                    radius: 15,
-                                                    backgroundColor:
-                                                        Colors.grey,
-                                                    backgroundImage:
-                                                        CachedNetworkImageProvider(
-                                                          imageUrl,
-                                                        ),
-                                                  ),
-                                                );
-                                              }),
-                                            ],
-                                          ),
-                                        ),
-                                        SizedBox(width: 7),
-                                        Obx(
-                                          () =>
-                                              dashboardController
-                                                      .isLoading
-                                                      .value ==
-                                                  false
-                                              ? Text(
-                                                  dashboardController
-                                                      .alldashboardData
-                                                      .value
-                                                      .data!
-                                                      .userInfo!
-                                                      .resellerName
-                                                      .toString(),
-                                                  style: GoogleFonts.rubik(
-                                                    color: Color(0xffF0B953),
-
-                                                    fontSize: 15,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                )
-                                              : SizedBox(),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-
-                                Spacer(),
-                                Row(
-                                  children: [
-                                    Column(
-                                      children: [
-                                        GestureDetector(
-                                          onTap: () {
-                                            Get.to(() => FinancialScreen());
-                                          },
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              border: Border.all(
-                                                width: 1,
-                                                color: Color(
-                                                  0xffF0B953,
-                                                ).withOpacity(0.80),
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                            ),
-                                            child: Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                horizontal: 8,
-                                                vertical: 8,
-                                              ),
-                                              child: Text(
-                                                languagesController.tr(
-                                                  "FINANCIAL_REPORT",
-                                                ),
-                                                style: TextStyle(
-                                                  color: Color(
+                                          if (imageUrl.isEmpty ||
+                                              imageUrl == "null") {
+                                            return Container(
+                                              padding: const EdgeInsets.all(2),
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                border: Border.all(
+                                                  color: const Color(
                                                     0xffF0B953,
-                                                  ).withOpacity(0.80),
-                                                  fontSize: 10,
-                                                  fontWeight: FontWeight.w500,
+                                                  ),
+                                                  width: 2,
                                                 ),
                                               ),
+                                              child: const CircleAvatar(
+                                                radius: 15,
+                                                backgroundColor: Colors.white,
+                                              ),
+                                            );
+                                          }
+
+                                          return Container(
+                                            padding: const EdgeInsets.all(2),
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              border: Border.all(
+                                                color: const Color(0xffF0B953),
+                                                width: 2,
+                                              ),
                                             ),
-                                          ),
-                                        ),
-                                      ],
+                                            child: CircleAvatar(
+                                              radius: 15,
+                                              backgroundColor: Colors.grey,
+                                              backgroundImage:
+                                                  CachedNetworkImageProvider(
+                                                    imageUrl,
+                                                  ),
+                                            ),
+                                          );
+                                        }),
+                                      ),
+                                      const SizedBox(width: 7),
+                                      Expanded(
+                                        child: Obx(() {
+                                          final resellerName =
+                                              dashboardController
+                                                  .alldashboardData
+                                                  .value
+                                                  .data
+                                                  ?.userInfo
+                                                  ?.resellerName
+                                                  ?.toString() ??
+                                              "";
+
+                                          return Text(
+                                            resellerName == "null"
+                                                ? ""
+                                                : resellerName,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: GoogleFonts.rubik(
+                                              color: const Color(0xffF0B953),
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          );
+                                        }),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                GestureDetector(
+                                  onTap: () {
+                                    Get.to(() => FinancialScreen());
+                                  },
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        width: 1,
+                                        color: const Color(
+                                          0xffF0B953,
+                                        ).withOpacity(0.80),
+                                      ),
+                                      borderRadius: BorderRadius.circular(10),
                                     ),
-                                  ],
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 8,
+                                      ),
+                                      child: Text(
+                                        languagesController.tr(
+                                          "FINANCIAL_REPORT",
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          color: const Color(
+                                            0xffF0B953,
+                                          ).withOpacity(0.80),
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ],
                             ),
@@ -703,7 +909,9 @@ class _HomepageState extends State<Homepage> {
                                                             ],
                                                             image: DecorationImage(
                                                               image: NetworkImage(
-                                                                data["countryImage"],
+                                                                data["countryImage"]
+                                                                        ?.toString() ??
+                                                                    "",
                                                               ),
                                                               fit: BoxFit.cover,
                                                             ),
@@ -716,7 +924,9 @@ class _HomepageState extends State<Homepage> {
                                                             decoration: BoxDecoration(
                                                               image: DecorationImage(
                                                                 image: AssetImage(
-                                                                  imageList[index],
+                                                                  imageList[index %
+                                                                      imageList
+                                                                          .length],
                                                                 ),
                                                               ),
                                                               border: Border.all(
@@ -823,23 +1033,34 @@ class _HomepageState extends State<Homepage> {
                   width: screenWidth,
 
                   child: Obx(() {
-                    if (dashboardController.isLoading.value) {
-                      return const SizedBox();
+                    final ads =
+                        dashboardController
+                            .alldashboardData
+                            .value
+                            .data
+                            ?.advertisementSliders ??
+                        [];
+
+                    if (ads.isEmpty) {
+                      return const SizedBox.shrink();
                     }
 
-                    final ads = dashboardController
-                        .alldashboardData
-                        .value
-                        .data!
-                        .advertisementSliders;
+                    final safeIndex = currentSliderindex >= ads.length
+                        ? 0
+                        : currentSliderindex;
 
-                    final data = ads![currentSliderindex];
+                    final data = ads[safeIndex];
+                    final imageUrl = data.adSliderImageUrl?.toString() ?? "";
+
+                    if (imageUrl.isEmpty || imageUrl == "null") {
+                      return const SizedBox.shrink();
+                    }
 
                     return AnimatedSwitcher(
                       duration: const Duration(milliseconds: 500),
 
                       child: Container(
-                        key: ValueKey(data.id),
+                        key: ValueKey(data.id ?? safeIndex),
                         margin: const EdgeInsets.symmetric(horizontal: 12),
 
                         decoration: BoxDecoration(
@@ -892,7 +1113,7 @@ class _HomepageState extends State<Homepage> {
 
                                 children: [
                                   CachedNetworkImage(
-                                    imageUrl: data.adSliderImageUrl.toString(),
+                                    imageUrl: imageUrl,
                                     fit: BoxFit.fill,
                                   ),
 
@@ -1060,7 +1281,7 @@ Widget premiumStatCard({
                           locale: 'en_US',
                           symbol: '',
                           decimalDigits: 2,
-                        ).format(double.parse(amount)),
+                        ).format(double.tryParse(amount) ?? 0.0),
 
                         maxLines: 1,
 
@@ -1218,7 +1439,7 @@ Widget premiumRow({
           locale: 'en_US',
           symbol: '',
           decimalDigits: 2,
-        ).format(double.parse(amount)),
+        ).format(double.tryParse(amount) ?? 0.0),
 
         style: TextStyle(
           color: color,

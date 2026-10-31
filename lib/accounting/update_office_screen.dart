@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../controllers/create_office_controller.dart';
+import 'controllers/create_office_controller.dart';
 import '../global controller/languages_controller.dart';
 import '../widgets/accountextfield.dart';
 import '../widgets/drawer.dart';

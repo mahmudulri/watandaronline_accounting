@@ -11,7 +11,7 @@ class CounterPartyController extends GetxController {
 
   var counterparties = CounterPartyModel().obs;
 
-  void fetchcounterpary() async {
+  Future fetchcounterpary() async {
     try {
       isLoading(true);
       await CounterpartyApi().fetchcounterpary(initialpage).then((value) {

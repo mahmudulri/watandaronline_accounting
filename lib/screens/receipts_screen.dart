@@ -180,7 +180,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                     0xffF0B953,
                                   ).withOpacity(.15),
                                 ),
-                                child: const Icon(
+                                child: const FaIcon(
                                   FontAwesomeIcons.chevronDown,
                                   color: Color(0xffF0B953),
                                   size: 12,

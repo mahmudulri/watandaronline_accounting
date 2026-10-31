@@ -14,7 +14,7 @@ class CategorisListController extends GetxController {
   final List<Map<String, dynamic>> socialArray = [];
   final List<Map<String, dynamic>> finalArrayCatList = [];
 
-  void fetchcategories() async {
+  Future fetchcategories() async {
     try {
       isLoading(true);
       await CategoriesListApi().fetchcategoriesList().then((value) {
@@ -28,26 +28,30 @@ class CategorisListController extends GetxController {
 
         // Build social array directly
         List<Map<String, dynamic>> socialCategoriesWithServices = value
-            .data!.servicecategories
-            .where((category) =>
-                category.type == 'social' &&
-                (category.services as List).isNotEmpty)
+            .data!
+            .servicecategories
+            .where(
+              (category) =>
+                  category.type == 'social' &&
+                  (category.services as List).isNotEmpty,
+            )
             .map((category) {
-          final firstService = (category.services as List).isNotEmpty
-              ? category.services!.first
-              : null;
-          final country = firstService?.company?.country;
+              final firstService = (category.services as List).isNotEmpty
+                  ? category.services!.first
+                  : null;
+              final country = firstService?.company?.country;
 
-          return {
-            'countryName': country?.countryName ?? "",
-            'countryId': country?.id ?? null,
-            'countryImage': country?.countryFlagImageUrl ?? "",
-            'phoneNumberLength': country?.phoneNumberLength ?? "",
-            'categoryId': category.id?.toString(),
-            'categoryName': category.categoryName.toString(),
-            "type": "social",
-          };
-        }).toList();
+              return {
+                'countryName': country?.countryName ?? "",
+                'countryId': country?.id ?? null,
+                'countryImage': country?.countryFlagImageUrl ?? "",
+                'phoneNumberLength': country?.phoneNumberLength ?? "",
+                'categoryId': category.id?.toString(),
+                'categoryName': category.categoryName.toString(),
+                "type": "social",
+              };
+            })
+            .toList();
 
         socialArray.addAll(socialCategoriesWithServices);
 
@@ -84,7 +88,8 @@ class CategorisListController extends GetxController {
                   // Safe cast using Map<String, dynamic>.from
                   final Map<String, dynamic> categories =
                       Map<String, dynamic>.from(
-                          nonsocial[country]['categories']);
+                        nonsocial[country]['categories'],
+                      );
 
                   categories.putIfAbsent(categoryId, () {
                     return {
@@ -105,15 +110,17 @@ class CategorisListController extends GetxController {
 
         // Convert nonsocial map to array
         nonsocial.forEach((countryName, countryValue) {
-          final Map<String, dynamic> valueMap =
-              Map<String, dynamic>.from(countryValue);
+          final Map<String, dynamic> valueMap = Map<String, dynamic>.from(
+            countryValue,
+          );
 
           final int? countryId = valueMap['country_id'];
           final String? countryImage = valueMap['countryImage'];
           final String? phoneNumberLength = valueMap['phone_number_length'];
 
-          final Map<String, dynamic> categories =
-              Map<String, dynamic>.from(valueMap['categories']);
+          final Map<String, dynamic> categories = Map<String, dynamic>.from(
+            valueMap['categories'],
+          );
 
           categories.forEach((categoryId, categoryValue) {
             nonsocialArray.add({

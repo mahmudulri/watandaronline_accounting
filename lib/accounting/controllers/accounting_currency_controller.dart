@@ -13,7 +13,7 @@ class AccountingCurrencyController extends GetxController {
     fetchCurrencyList();
   }
 
-  void fetchCurrencyList() async {
+  Future fetchCurrencyList() async {
     try {
       isLoading(true);
       await AccountingCurrencyApi().fetchCurrency().then((value) {
